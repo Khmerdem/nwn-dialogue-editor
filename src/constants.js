@@ -50,3 +50,10 @@ export const AUTOSAVE_CONFIG = {
   LOCAL_DEBOUNCE_MS: 2000,
 };
 
+export const LAYOUT_CONFIG = {
+  START_X: 100,
+  START_Y: 80,
+  NODE_WIDTH: 320,
+  HORIZONTAL_GAP: 60,
+  VERTICAL_GAP: 220,
+};
