@@ -1,10 +1,9 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
   Plus,
   User,
   Trash2,
   Download,
-  Check,
   CloudUpload,
   Key,
   ArrowLeft,
@@ -13,6 +12,7 @@ import {
   MessageSquare,
 } from 'lucide-react';
 import { CANVAS_CONFIG } from './constants';
+import { TokensPanel } from './TokensPanel';
 
 export function Sidebar({
   dialogueTitle,
@@ -32,29 +32,11 @@ export function Sidebar({
   patterns,
   onOpenHub,
   onRemovePattern,
-  tokens,
+  tokensByCategory,
   onAddToken,
   nodesCount,
   onAutoLayout,
 }) {
-  const [newToken, setNewToken] = useState('');
-  const [copiedToken, setCopiedToken] = useState(null);
-
-  const copyToken = (token) => {
-    navigator.clipboard.writeText(token);
-    setCopiedToken(token);
-    setTimeout(() => setCopiedToken(null), CANVAS_CONFIG.COPY_FEEDBACK_MS);
-  };
-
-  const handleTokenSubmit = (e) => {
-    e.preventDefault();
-    const formatted = newToken.trim();
-    if (formatted) {
-      onAddToken(formatted);
-    }
-    setNewToken('');
-  };
-
   return (
     <aside className="sidebar">
       <div>
@@ -181,31 +163,7 @@ export function Sidebar({
         )}
       </div>
 
-      <div>
-        <h2>Токены NWN (клик = копировать)</h2>
-        <div className="tokens-grid">
-          {tokens.map((tok) => (
-            <button
-              key={tok}
-              className="token-chip"
-              onClick={() => copyToken(tok)}
-              title="Скопировать токен"
-            >
-              {copiedToken === tok ? <Check size={10} style={{ display: 'inline' }} /> : tok}
-            </button>
-          ))}
-        </div>
-        <form className="token-input-row" onSubmit={handleTokenSubmit}>
-          <input
-            placeholder="<CustomToken>"
-            value={newToken}
-            onChange={(e) => setNewToken(e.target.value)}
-          />
-          <button type="submit" className="btn" style={{ padding: '4px 10px' }}>
-            +
-          </button>
-        </form>
-      </div>
+      <TokensPanel tokensByCategory={tokensByCategory} onAddToken={onAddToken} />
 
       <div style={{ marginTop: 'auto', paddingTop: '12px', borderTop: '1px solid #2d323e' }}>
         <button
