@@ -46,10 +46,24 @@ export const CANVAS_CONFIG = {
 
 export const DEFAULT_PATTERNS = [];
 
-export const DEFAULT_TOKENS = [
-  '<FirstName>', '<LastName>', '<FullName>', '<Sir/Madam>',
-  '<boy/girl>', '<man/woman>', '<he/she>', '<him/her>', '<Race>', '<Class>',
+export const TOKEN_CATEGORIES = [
+  { id: 'general', label: 'Общие' },
+  { id: 'skill', label: 'Навык' },
+  { id: 'ability', label: 'Хар-ка' },
+  { id: 'spell', label: 'Заклинание' },
+  { id: 'result', label: 'Результат' },
 ];
+
+export const DEFAULT_TOKENS_BY_CATEGORY = {
+  general: [
+    '<FirstName>', '<LastName>', '<FullName>', '<Sir/Madam>',
+    '<boy/girl>', '<man/woman>', '<he/she>', '<him/her>', '<Race>', '<Class>',
+  ],
+  skill: ['[Persuade DC 10]', '[Bluff DC 10]', '[Intimidate DC 10]', '[Lore DC 10]'],
+  ability: ['[Strength DC 10]', '[Dexterity DC 10]', '[Intelligence DC 10]', '[Wisdom DC 10]'],
+  spell: ['[Spell: Magic Missile]', '[Spell: Charm Person]', '[Spell: Detect Magic]'],
+  result: ['[Успех]', '[Провал]', '[Крит. успех]', '[Крит. провал]'],
+};
 
 export const AUTOSAVE_CONFIG = {
   LOCAL_DEBOUNCE_MS: 2000,
