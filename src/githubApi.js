@@ -1,17 +1,20 @@
 import { GITHUB_CONFIG } from './constants';
 
-const getFolderUrl = () =>
-  [
+const buildRepoContentsUrl = (folder, fileName = '') => {
+  const parts = [
     GITHUB_CONFIG.PROTOCOL,
     GITHUB_CONFIG.HOST,
     'repos',
     GITHUB_CONFIG.OWNER,
     GITHUB_CONFIG.REPO,
     'contents',
-    GITHUB_CONFIG.FOLDER,
-  ].join('/');
-
-const getFileUrl = (fileName) => `${getFolderUrl()}/${encodeURIComponent(fileName)}`;
+    folder,
+  ];
+  if (fileName) {
+    parts.push(encodeURIComponent(fileName));
+  }
+  return parts.join('/');
+};
 
 const buildHeaders = (token = '', hasBody = false) => {
   const headers = {
@@ -42,13 +45,15 @@ const decodeBase64ToUtf8 = (base64) => {
   );
 };
 
+export const stripExtension = (fileName) => fileName.replace(/\.json$/i, '');
+
 export const normalizeFileName = (rawTitle) => {
-  const clean = (rawTitle || GITHUB_CONFIG.DEFAULT_FILENAME).trim().replace(/\.json$/i, '');
+  const clean = stripExtension((rawTitle || GITHUB_CONFIG.DEFAULT_FILENAME).trim());
   return `${clean || GITHUB_CONFIG.DEFAULT_FILENAME}${GITHUB_CONFIG.FILE_EXTENSION}`;
 };
 
 export async function fetchDialogueList(token) {
-  const res = await fetch(getFolderUrl(), {
+  const res = await fetch(buildRepoContentsUrl(GITHUB_CONFIG.FOLDER), {
     method: 'GET',
     headers: buildHeaders(token),
   });
@@ -75,16 +80,14 @@ export async function fetchDialogueContent(fileUrl, token) {
   return JSON.parse(decodedText);
 }
 
-export async function saveDialogueToCloud(title, payload, token) {
-  const fileName = normalizeFileName(title);
-  const url = getFileUrl(fileName);
+async function putFileToFolder(folder, fileName, contentObj, token, commitMessage) {
+  const url = buildRepoContentsUrl(folder, fileName);
 
   let existingSha = null;
   const checkRes = await fetch(url, {
     method: 'GET',
     headers: buildHeaders(token),
   });
-
   if (checkRes.ok) {
     const existingData = await checkRes.json();
     existingSha = existingData.sha;
@@ -94,16 +97,117 @@ export async function saveDialogueToCloud(title, payload, token) {
     method: 'PUT',
     headers: buildHeaders(token, true),
     body: JSON.stringify({
-      message: `Update dialogue ${fileName}`,
-      content: encodeUtf8ToBase64(JSON.stringify(payload, null, 2)),
+      message: commitMessage,
+      content: encodeUtf8ToBase64(JSON.stringify(contentObj, null, 2)),
       ...(existingSha ? { sha: existingSha } : {}),
     }),
   });
 
   if (!putRes.ok) {
     const errData = await putRes.json().catch(() => ({}));
-    throw new Error(errData.message || 'Ошибка сохранения файла на GitHub');
+    throw new Error(errData.message || 'Ошибка записи файла на GitHub');
+  }
+}
+
+async function deleteFileFromFolder(folder, fileName, sha, token, commitMessage) {
+  const url = buildRepoContentsUrl(folder, fileName);
+  const delRes = await fetch(url, {
+    method: 'DELETE',
+    headers: buildHeaders(token, true),
+    body: JSON.stringify({
+      message: commitMessage,
+      sha,
+    }),
+  });
+
+  if (!delRes.ok) {
+    const errData = await delRes.json().catch(() => ({}));
+    throw new Error(errData.message || 'Ошибка удаления файла на GitHub');
+  }
+}
+
+export async function saveDialogueToCloud(title, payload, token) {
+  const fileName = normalizeFileName(title);
+  await putFileToFolder(
+    GITHUB_CONFIG.FOLDER,
+    fileName,
+    payload,
+    token,
+    `Update dialogue ${fileName}`
+  );
+  return fileName;
+}
+
+export async function renameDialogueInCloud(fileItem, newRawTitle, existingFiles, token) {
+  const newFileName = normalizeFileName(newRawTitle);
+  if (newFileName === fileItem.name) return;
+
+  const alreadyExists = existingFiles.some(
+    (f) => f.name.toLowerCase() === newFileName.toLowerCase()
+  );
+  if (alreadyExists) {
+    throw new Error(`Файл с именем "${stripExtension(newFileName)}" уже существует!`);
   }
 
-  return fileName;
+  const content = await fetchDialogueContent(fileItem.url, token);
+  content.title = stripExtension(newFileName);
+
+  await putFileToFolder(
+    GITHUB_CONFIG.FOLDER,
+    newFileName,
+    content,
+    token,
+    `Rename ${fileItem.name} to ${newFileName}`
+  );
+  await deleteFileFromFolder(
+    GITHUB_CONFIG.FOLDER,
+    fileItem.name,
+    fileItem.sha,
+    token,
+    `Remove old file ${fileItem.name} after rename`
+  );
+}
+
+export async function duplicateDialogueInCloud(fileItem, existingFiles, token) {
+  const baseName = stripExtension(fileItem.name).replace(/\s*\(\d+\)$/, '');
+  const existingLower = new Set(existingFiles.map((f) => f.name.toLowerCase()));
+
+  let counter = 1;
+  let candidateFileName = `${baseName} (${counter})${GITHUB_CONFIG.FILE_EXTENSION}`;
+  while (existingLower.has(candidateFileName.toLowerCase())) {
+    counter += 1;
+    candidateFileName = `${baseName} (${counter})${GITHUB_CONFIG.FILE_EXTENSION}`;
+  }
+
+  const content = await fetchDialogueContent(fileItem.url, token);
+  content.title = stripExtension(candidateFileName);
+
+  await putFileToFolder(
+    GITHUB_CONFIG.FOLDER,
+    candidateFileName,
+    content,
+    token,
+    `Duplicate ${fileItem.name} as ${candidateFileName}`
+  );
+}
+
+export async function moveDialogueToTrash(fileItem, token) {
+  const content = await fetchDialogueContent(fileItem.url, token);
+  const baseName = stripExtension(fileItem.name);
+  const trashFileName = `${baseName}_${Date.now()}${GITHUB_CONFIG.FILE_EXTENSION}`;
+
+  await putFileToFolder(
+    GITHUB_CONFIG.TRASH_FOLDER,
+    trashFileName,
+    content,
+    token,
+    `Move ${fileItem.name} to trash`
+  );
+  await deleteFileFromFolder(
+    GITHUB_CONFIG.FOLDER,
+    fileItem.name,
+    fileItem.sha,
+    token,
+    `Delete ${fileItem.name} (moved to trash)`
+  );
 }
