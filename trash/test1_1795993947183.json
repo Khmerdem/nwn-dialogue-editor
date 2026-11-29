@@ -1,0 +1,231 @@
+{
+  "title": "test1",
+  "updatedAt": "2026-11-29T23:01:15.176Z",
+  "patterns": [
+    {
+      "id": "pat_1795979945741",
+      "charName": "Андрей",
+      "charTag": "ANDREY"
+    }
+  ],
+  "tokens": {
+    "general": [
+      "<FirstName>",
+      "<LastName>",
+      "<FullName>",
+      "<Sir/Madam>",
+      "<boy/girl>",
+      "<man/woman>",
+      "<he/she>",
+      "<him/her>",
+      "<Race>",
+      "<Class>"
+    ],
+    "skill": [
+      "[Persuade DC 10]",
+      "[Bluff DC 10]",
+      "[Intimidate DC 10]",
+      "[Lore DC 10]"
+    ],
+    "ability": [
+      "[Strength DC 10]",
+      "[Dexterity DC 10]",
+      "[Intelligence DC 10]",
+      "[Wisdom DC 10]"
+    ],
+    "spell": [
+      "[Spell: Magic Missile]",
+      "[Spell: Charm Person]",
+      "[Spell: Detect Magic]"
+    ],
+    "result": [
+      "[Успех]",
+      "[Провал]",
+      "[Крит. успех]",
+      "[Крит. провал]"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "node_1795975196124",
+      "type": "npc",
+      "position": {
+        "x": 325.25014677855944,
+        "y": 59.99839850023584
+      },
+      "data": {
+        "charName": "Андрей",
+        "charTag": "ANDREY",
+        "text": "Я думаю в будущем для нашего сайта-хаба напишу редактор, чтобы вы в случае чего могли и сами добавлять модули, моды, редактировать и т.д."
+      }
+    },
+    {
+      "id": "node_1795979844269",
+      "type": "npc",
+      "position": {
+        "x": 325.30401840275294,
+        "y": 324.2995757588091
+      },
+      "data": {
+        "charName": "Андрей",
+        "charTag": "ANDREY",
+        "text": "А то получается что только у меня есть к нему доступ"
+      }
+    },
+    {
+      "id": "node_1795979882917",
+      "type": "player",
+      "position": {
+        "x": 142.1566742648851,
+        "y": 550.517354118391
+      },
+      "data": {
+        "condition": "",
+        "text": "Было бы здорово."
+      }
+    },
+    {
+      "id": "node_1795979908373",
+      "type": "player",
+      "position": {
+        "x": 509.48079942906907,
+        "y": 553.8078714944229
+      },
+      "data": {
+        "condition": "",
+        "text": "Да иди ты на хрен со своим сайтом и редакторами."
+      }
+    },
+    {
+      "id": "node_1795979946989",
+      "type": "npc",
+      "position": {
+        "x": 106.51111872475047,
+        "y": 784.1674727006499
+      },
+      "data": {
+        "charName": "Андрей",
+        "charTag": "ANDREY",
+        "text": "И ещё"
+      }
+    },
+    {
+      "id": "node_1795979961797",
+      "type": "npc",
+      "position": {
+        "x": 89.46064454834169,
+        "y": 1024.3546683484844
+      },
+      "data": {
+        "charName": "Андрей",
+        "charTag": "ANDREY",
+        "text": "Я для Равиля (сценарист Левора) написал сайт, в котором он может писать и редактировать диалоги (в ней удобнее, чем в родном редакторе диалогов)"
+      }
+    },
+    {
+      "id": "node_1795979999093",
+      "type": "npc",
+      "position": {
+        "x": 508.9820033594144,
+        "y": 790.3809596780974
+      },
+      "data": {
+        "charName": "Андрей",
+        "charTag": "ANDREY",
+        "text": "* Заплкал и убежал *"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "node_1795975196124",
+      "target": "node_1795979844269",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1795975196124-node_1795979844269"
+    },
+    {
+      "source": "node_1795979844269",
+      "target": "node_1795979882917",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1795979844269-node_1795979882917"
+    },
+    {
+      "source": "node_1795979844269",
+      "target": "node_1795979908373",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1795979844269-node_1795979908373"
+    },
+    {
+      "source": "node_1795979882917",
+      "target": "node_1795979946989",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1795979882917-node_1795979946989"
+    },
+    {
+      "source": "node_1795979946989",
+      "target": "node_1795979961797",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1795979946989-node_1795979961797"
+    },
+    {
+      "source": "node_1795979908373",
+      "target": "node_1795979999093",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1795979908373-node_1795979999093"
+    }
+  ]
+}
