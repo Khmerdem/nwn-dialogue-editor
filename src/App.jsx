@@ -10,7 +10,16 @@ import {
   MarkerType,
 } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
-import { Plus, User, Trash2, Download, Check, CloudUpload, Key } from 'lucide-react';
+import {
+  Plus,
+  User,
+  Trash2,
+  Download,
+  Check,
+  CloudUpload,
+  Key,
+  ArrowLeft,
+} from 'lucide-react';
 import {
   GITHUB_CONFIG,
   STORAGE_KEYS,
@@ -61,6 +70,7 @@ export default function App() {
   const [copiedToken, setCopiedToken] = useState(null);
   const [dialogueTitle, setDialogueTitle] = useState(GITHUB_CONFIG.DEFAULT_FILENAME);
   const [isLoadingCloud, setIsLoadingCloud] = useState(false);
+  const [isExitingToMenu, setIsExitingToMenu] = useState(false);
   const [cloudFiles, setCloudFiles] = useState([]);
 
   useEffect(() => {
@@ -88,6 +98,7 @@ export default function App() {
       refreshCloudList();
     }
   }, [screen, refreshCloudList]);
+
   const handleNodeDataChange = useCallback(
     (nodeId, field, value) => {
       setNodes((nds) =>
@@ -175,7 +186,6 @@ export default function App() {
       ),
     [setEdges]
   );
-
   const copyToken = (token) => {
     navigator.clipboard.writeText(token);
     setCopiedToken(token);
@@ -287,20 +297,34 @@ export default function App() {
     return null;
   };
 
-  const handleSaveCloud = async () => {
+  const handleSaveCloud = async (silent = false) => {
     let token = githubToken || configureGithubToken();
-    if (!token) return;
+    if (!token) return false;
 
     setIsLoadingCloud(true);
     try {
       const savedName = await saveDialogueToCloud(dialogueTitle, buildPayload(), token);
-      alert(`Файл "${savedName}" успешно сохранен в репозиторий!`);
+      if (!silent) {
+        alert(`Файл "${savedName}" успешно сохранен в репозиторий!`);
+      }
+      return true;
     } catch (err) {
       alert(`Не удалось сохранить в облако: ${err.message}`);
+      return false;
     } finally {
       setIsLoadingCloud(false);
     }
   };
+
+  const handleBackToMenu = async () => {
+    setIsExitingToMenu(true);
+    const saved = await handleSaveCloud(true);
+    setIsExitingToMenu(false);
+    if (saved) {
+      setScreen(SCREENS.MENU);
+    }
+  };
+
   if (screen === SCREENS.MENU) {
     return (
       <MainMenu
@@ -316,10 +340,22 @@ export default function App() {
     );
   }
 
+  const busy = isLoadingCloud || isExitingToMenu;
+
   return (
     <div className="app-layout">
       <aside className="sidebar">
         <div>
+          <button
+            className="btn"
+            style={{ width: '100%', marginBottom: '16px', justifyContent: 'center' }}
+            onClick={handleBackToMenu}
+            disabled={busy}
+            title="Сохранить диалог и вернуться в Главное меню"
+          >
+            <ArrowLeft size={15} /> {isExitingToMenu ? 'Сохранение и выход...' : 'В меню'}
+          </button>
+
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
             <h2 style={{ marginBottom: 0 }}>Файл персонажа (JSON)</h2>
             <button
@@ -341,8 +377,8 @@ export default function App() {
           <div className="btn-row">
             <button
               className="btn btn-primary"
-              onClick={handleSaveCloud}
-              disabled={isLoadingCloud}
+              onClick={() => handleSaveCloud(false)}
+              disabled={busy}
               title="Сохранить в облако на GitHub"
             >
               <CloudUpload size={14} /> Сохранить
@@ -350,6 +386,7 @@ export default function App() {
             <button
               className="btn"
               onClick={handleDownloadPc}
+              disabled={busy}
               title="Скачать JSON на компьютер"
             >
               <Download size={14} /> Скачать
