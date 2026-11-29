@@ -100,7 +100,10 @@ export function TokensPanel({ tokensByCategory, onAddToken }) {
         })}
       </div>
 
-      <div className="tokens-grid">
+       <div
+        className="tokens-grid"
+        style={{ maxHeight: '165px', overflowY: 'auto', paddingRight: '4px' }}
+      >
         {currentTokens.map((tok) => (
           <button
             key={tok}
