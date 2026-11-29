@@ -19,6 +19,7 @@ import {
   CloudUpload,
   Key,
   ArrowLeft,
+  LayoutGrid,
 } from 'lucide-react';
 import {
   GITHUB_CONFIG,
@@ -37,6 +38,7 @@ import {
 } from './githubApi';
 import { NODE_COMPONENTS } from './nodes';
 import { MainMenu } from './MainMenu';
+import { computeAutoLayout } from './autoLayout';
 
 const SCREENS = {
   MENU: 'menu',
@@ -104,7 +106,6 @@ export default function App() {
       refreshCloudList();
     }
   }, [screen, refreshCloudList]);
-
   const handleNodeDataChange = useCallback(
     (nodeId, field, value) => {
       setHasUnsavedChanges(true);
@@ -217,6 +218,13 @@ export default function App() {
     },
     [setEdges]
   );
+
+  const handleAutoLayout = () => {
+    if (nodes.length === 0) return;
+    setNodes((nds) => computeAutoLayout(nds, edges));
+    setHasUnsavedChanges(true);
+  };
+
   const copyToken = (token) => {
     navigator.clipboard.writeText(token);
     setCopiedToken(token);
@@ -344,7 +352,6 @@ export default function App() {
       setIsLoadingCloud(false);
     }
   };
-
   const handleDownloadPc = () => {
     const blob = new Blob([JSON.stringify(buildPayload(), null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
@@ -398,6 +405,7 @@ export default function App() {
       setScreen(SCREENS.MENU);
     }
   };
+
   if (screen === SCREENS.MENU) {
     return (
       <MainMenu
@@ -543,6 +551,18 @@ export default function App() {
               +
             </button>
           </form>
+        </div>
+
+        <div style={{ marginTop: 'auto', paddingTop: '12px', borderTop: '1px solid #2d323e' }}>
+          <button
+            className="btn"
+            style={{ width: '100%', justifyContent: 'center' }}
+            onClick={handleAutoLayout}
+            disabled={nodes.length === 0}
+            title="Автоматически выстроить все карточки в ровное дерево"
+          >
+            <LayoutGrid size={15} color="#fbbf24" /> Автоматическое выравнивание
+          </button>
         </div>
       </aside>
 
