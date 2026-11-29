@@ -1,8 +1,24 @@
-import React, { useRef, useState } from 'react';
-import { Plus, Upload, FileText, Key, RefreshCw, Search, X } from 'lucide-react';
+import React, { useRef, useState, useEffect } from 'react';
+import {
+  Plus,
+  Upload,
+  FileText,
+  Key,
+  RefreshCw,
+  Search,
+  X,
+  MoreHorizontal,
+  Edit2,
+  Copy,
+  Trash2,
+} from 'lucide-react';
 import { GITHUB_CONFIG } from './constants';
-
-const stripJsonExtension = (fileName) => fileName.replace(/\.json$/i, '');
+import {
+  stripExtension,
+  renameDialogueInCloud,
+  duplicateDialogueInCloud,
+  moveDialogueToTrash,
+} from './githubApi';
 
 export function MainMenu({
   cloudFiles,
@@ -16,11 +32,87 @@ export function MainMenu({
 }) {
   const fileInputRef = useRef(null);
   const [searchQuery, setSearchQuery] = useState('');
+  const [openMenuSha, setOpenMenuSha] = useState(null);
+  const [isActionRunning, setIsActionRunning] = useState(false);
+
+  // Закрытие выпадающего меню при клике в любое другое место экрана
+  useEffect(() => {
+    const handleOutsideClick = () => setOpenMenuSha(null);
+    window.addEventListener('click', handleOutsideClick);
+    return () => window.removeEventListener('click', handleOutsideClick);
+  }, []);
+
+  const ensureToken = () => githubToken || onConfigureToken();
+
+  const handleRename = async (e, file) => {
+    e.stopPropagation();
+    setOpenMenuSha(null);
+
+    const token = ensureToken();
+    if (!token) return;
+
+    const currentName = stripExtension(file.name);
+    const nextName = window.prompt('Введите новое название диалога:', currentName);
+    if (!nextName || nextName.trim() === currentName) return;
+
+    setIsActionRunning(true);
+    try {
+      await renameDialogueInCloud(file, nextName, cloudFiles, token);
+      await onRefresh();
+    } catch (err) {
+      alert(`Не удалось переименовать: ${err.message}`);
+    } finally {
+      setIsActionRunning(false);
+    }
+  };
+
+  const handleDuplicate = async (e, file) => {
+    e.stopPropagation();
+    setOpenMenuSha(null);
+
+    const token = ensureToken();
+    if (!token) return;
+
+    setIsActionRunning(true);
+    try {
+      await duplicateDialogueInCloud(file, cloudFiles, token);
+      await onRefresh();
+    } catch (err) {
+      alert(`Не удалось дублировать: ${err.message}`);
+    } finally {
+      setIsActionRunning(false);
+    }
+  };
+
+  const handleDelete = async (e, file) => {
+    e.stopPropagation();
+    setOpenMenuSha(null);
+
+    const token = ensureToken();
+    if (!token) return;
+
+    const confirmed = window.confirm(
+      `Переместить диалог «${stripExtension(file.name)}» в корзину?`
+    );
+    if (!confirmed) return;
+
+    setIsActionRunning(true);
+    try {
+      await moveDialogueToTrash(file, token);
+      await onRefresh();
+    } catch (err) {
+      alert(`Не удалось удалить: ${err.message}`);
+    } finally {
+      setIsActionRunning(false);
+    }
+  };
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
   const filteredFiles = cloudFiles.filter((file) =>
-    stripJsonExtension(file.name).toLowerCase().includes(normalizedQuery)
+    stripExtension(file.name).toLowerCase().includes(normalizedQuery)
   );
+
+  const busy = isLoading || isActionRunning;
 
   return (
     <div className="menu-screen">
@@ -36,7 +128,7 @@ export function MainMenu({
             <button
               className="btn"
               onClick={onRefresh}
-              disabled={isLoading}
+              disabled={busy}
               title="Обновить список файлов"
             >
               <RefreshCw size={15} /> Обновить
@@ -52,10 +144,10 @@ export function MainMenu({
         </header>
 
         <div className="menu-actions">
-          <button className="menu-action-btn primary" onClick={onCreateNew}>
+          <button className="menu-action-btn primary" onClick={onCreateNew} disabled={busy}>
             <Plus size={18} /> Создать диалог
           </button>
-          <button className="menu-action-btn" onClick={() => fileInputRef.current.click()}>
+          <button className="menu-action-btn" onClick={() => fileInputRef.current.click()} disabled={busy}>
             <Upload size={18} /> Загрузить диалог
           </button>
           <input
@@ -95,8 +187,8 @@ export function MainMenu({
             </div>
           </div>
 
-          {isLoading ? (
-            <div style={{ color: '#9aa5b1', fontSize: '14px' }}>Загрузка списка диалогов...</div>
+          {busy ? (
+            <div style={{ color: '#9aa5b1', fontSize: '14px' }}>Синхронизация с репозиторием...</div>
           ) : cloudFiles.length === 0 ? (
             <div
               style={{
@@ -125,20 +217,57 @@ export function MainMenu({
             </div>
           ) : (
             <div className="dialogues-grid">
-              {filteredFiles.map((file) => (
-                <div
-                  key={file.sha}
-                  className="dialogue-card"
-                  onClick={() => onSelectCloudFile(file)}
-                >
-                  <div className="dialogue-card-icon">
-                    <FileText size={24} />
+              {filteredFiles.map((file) => {
+                const isMenuOpen = openMenuSha === file.sha;
+                return (
+                  <div
+                    key={file.sha}
+                    className="dialogue-card"
+                    onClick={() => onSelectCloudFile(file)}
+                  >
+                    <button
+                      className={`card-menu-trigger ${isMenuOpen ? 'active' : ''}`}
+                      title="Действия с диалогом"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setOpenMenuSha(isMenuOpen ? null : file.sha);
+                      }}
+                    >
+                      <MoreHorizontal size={16} />
+                    </button>
+
+                    {isMenuOpen && (
+                      <div className="card-dropdown" onClick={(e) => e.stopPropagation()}>
+                        <button
+                          className="card-dropdown-item"
+                          onClick={(e) => handleRename(e, file)}
+                        >
+                          <Edit2 size={13} /> Переименовать
+                        </button>
+                        <button
+                          className="card-dropdown-item"
+                          onClick={(e) => handleDuplicate(e, file)}
+                        >
+                          <Copy size={13} /> Дублировать
+                        </button>
+                        <button
+                          className="card-dropdown-item danger"
+                          onClick={(e) => handleDelete(e, file)}
+                        >
+                          <Trash2 size={13} /> Удалить
+                        </button>
+                      </div>
+                    )}
+
+                    <div className="dialogue-card-icon">
+                      <FileText size={24} />
+                    </div>
+                    <div className="dialogue-card-name">
+                      {stripExtension(file.name)}
+                    </div>
                   </div>
-                  <div className="dialogue-card-name">
-                    {stripJsonExtension(file.name)}
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </div>
