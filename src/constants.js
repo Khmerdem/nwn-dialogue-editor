@@ -1,0 +1,46 @@
+export const GITHUB_CONFIG = {
+  OWNER: 'khmerdem',
+  REPO: 'nwn-dialogue-editor',
+  FOLDER: 'dialogues',
+  PROTOCOL: 'https:/',
+  HOST: 'api' + '.' + 'github' + '.' + 'com',
+  ACCEPT_HEADER: 'application/vnd.github+json',
+  FILE_EXTENSION: '.json',
+  DEFAULT_FILENAME: 'npc_dialogue_01',
+};
+
+export const STORAGE_KEYS = {
+  PATTERNS: 'nwn_patterns',
+  TOKENS: 'nwn_tokens',
+  GITHUB_TOKEN: 'nwn_gh_token',
+};
+
+export const NODE_TYPES = {
+  NPC: 'npc',
+  PLAYER: 'player',
+};
+
+export const CANVAS_CONFIG = {
+  NPC_START_X: 250,
+  NPC_START_Y: 150,
+  PLAYER_START_X: 250,
+  PLAYER_START_Y: 300,
+  RANDOM_OFFSET: 100,
+  GRID_GAP: 20,
+  COPY_FEEDBACK_MS: 1200,
+  EDGE_COLOR: '#94a3b8',
+  EDGE_WIDTH: 2,
+  NPC_MINIMAP_COLOR: '#d97706',
+  PLAYER_MINIMAP_COLOR: '#14b8a6',
+  MINIMAP_BG: '#1a1d24',
+  GRID_COLOR: '#2d323e',
+};
+
+export const DEFAULT_PATTERNS = [
+  { id: 'p1', charName: 'Капитан Стражи', charTag: 'guard_captain' },
+];
+
+export const DEFAULT_TOKENS = [
+  '<FirstName>', '<LastName>', '<FullName>', '<Sir/Madam>',
+  '<boy/girl>', '<man/woman>', '<he/she>', '<him/her>', '<Race>', '<Class>',
+];
