@@ -323,6 +323,17 @@ export default function App() {
     return null;
   };
 
+  const getGithubHeaders = (token = '') => {
+    const headers = {
+      Accept: 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
+    };
+    if (token) {
+      headers.Authorization = `Bearer ${token}`;
+    }
+    return headers;
+  };
+
   const saveToGithub = async () => {
     let token = githubToken;
     if (!token) {
@@ -335,10 +346,10 @@ export default function App() {
 
     setIsLoadingCloud(true);
     try {
-      // Проверяем, существует ли уже файл, чтобы получить его sha для перезаписи
       let existingSha = null;
       const checkRes = await fetch(apiUrl, {
-        headers: { Authorization: `Bearer ${token}` },
+        method: 'GET',
+        headers: getGithubHeaders(token),
       });
       if (checkRes.ok) {
         const existingData = await checkRes.json();
@@ -346,7 +357,6 @@ export default function App() {
       }
 
       const jsonText = JSON.stringify(buildPayload(), null, 2);
-      // Корректное кодирование UTF-8 (кириллицы) в Base64
       const base64Content = btoa(
         encodeURIComponent(jsonText).replace(/%([0-9A-F]{2})/g, (_, p1) =>
           String.fromCharCode('0x' + p1)
@@ -356,7 +366,7 @@ export default function App() {
       const putRes = await fetch(apiUrl, {
         method: 'PUT',
         headers: {
-          Authorization: `Bearer ${token}`,
+          ...getGithubHeaders(token),
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
@@ -383,8 +393,10 @@ export default function App() {
     setIsLoadingCloud(true);
     const apiUrl = `https://github.com{GITHUB_OWNER}/${GITHUB_REPO}/contents/${DIALOGUES_FOLDER}`;
     try {
-      const headers = githubToken ? { Authorization: `Bearer ${githubToken}` } : {};
-      const res = await fetch(apiUrl, { headers });
+      const res = await fetch(apiUrl, {
+        method: 'GET',
+        headers: getGithubHeaders(githubToken),
+      });
 
       if (res.status === 404) {
         setCloudFiles([]);
@@ -392,7 +404,8 @@ export default function App() {
         return;
       }
       if (!res.ok) {
-        throw new Error('Не удалось получить список файлов из репозитория');
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData.message || 'Не удалось получить список файлов');
       }
 
       const items = await res.json();
@@ -411,12 +424,13 @@ export default function App() {
   const loadFileFromGithub = async (fileItem) => {
     setIsLoadingCloud(true);
     try {
-      const headers = githubToken ? { Authorization: `Bearer ${githubToken}` } : {};
-      const res = await fetch(fileItem.url, { headers });
+      const res = await fetch(fileItem.url, {
+        method: 'GET',
+        headers: getGithubHeaders(githubToken),
+      });
       if (!res.ok) throw new Error('Ошибка скачивания файла');
       const data = await res.json();
 
-      // Декодируем Base64 обратно в UTF-8
       const binary = atob(data.content.replace(/\s/g, ''));
       const decodedText = decodeURIComponent(
         Array.from(binary)
