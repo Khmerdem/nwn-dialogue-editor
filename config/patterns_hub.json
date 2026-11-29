@@ -1,10 +1,15 @@
 {
-  "updatedAt": "2026-11-29T18:20:46.387Z",
+  "updatedAt": "2026-11-29T19:19:06.763Z",
   "patterns": [
     {
       "id": "pat_1795976445397",
       "charName": "Геркан",
       "charTag": "GERKAN"
+    },
+    {
+      "id": "pat_1795979945741",
+      "charName": "Андрей",
+      "charTag": "ANDREY"
     }
   ]
 }
