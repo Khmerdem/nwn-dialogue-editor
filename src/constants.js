@@ -45,3 +45,8 @@ export const DEFAULT_TOKENS = [
   '<FirstName>', '<LastName>', '<FullName>', '<Sir/Madam>',
   '<boy/girl>', '<man/woman>', '<he/she>', '<him/her>', '<Race>', '<Class>',
 ];
+
+export const AUTOSAVE_CONFIG = {
+  LOCAL_DEBOUNCE_MS: 2000,
+};
+
