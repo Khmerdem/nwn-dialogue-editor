@@ -16,7 +16,7 @@ import {
   NODE_TYPES,
   CANVAS_CONFIG,
   DEFAULT_PATTERNS,
-  DEFAULT_TOKENS,
+  DEFAULT_TOKENS_BY_CATEGORY,
 } from './constants';
 import {
   fetchDialogueList,
@@ -37,14 +37,24 @@ const SCREENS = {
   EDITOR: 'editor',
 };
 
+const normalizeTokenCategories = (rawTokens) => {
+  if (rawTokens && typeof rawTokens === 'object' && !Array.isArray(rawTokens)) {
+    return { ...DEFAULT_TOKENS_BY_CATEGORY, ...rawTokens };
+  }
+  if (Array.isArray(rawTokens)) {
+    return { ...DEFAULT_TOKENS_BY_CATEGORY, general: rawTokens };
+  }
+  return DEFAULT_TOKENS_BY_CATEGORY;
+};
+
 export default function App() {
   const [screen, setScreen] = useState(SCREENS.MENU);
   const [nodes, setNodes, onNodesChange] = useNodesState([]);
   const [edges, setEdges, onEdgesChange] = useEdgesState([]);
 
   const [patterns, setPatterns] = useState(DEFAULT_PATTERNS);
-  const [tokens, setTokens] = useState(() =>
-    getStoredJson(STORAGE_KEYS.TOKENS, DEFAULT_TOKENS)
+  const [tokensByCategory, setTokensByCategory] = useState(() =>
+    normalizeTokenCategories(getStoredJson(STORAGE_KEYS.TOKENS, null))
   );
   const [githubToken, setGithubToken] = useState(
     () => localStorage.getItem(STORAGE_KEYS.GITHUB_TOKEN) || ''
@@ -61,8 +71,8 @@ export default function App() {
   const [hubPatterns, setHubPatterns] = useState([]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.TOKENS, JSON.stringify(tokens));
-  }, [tokens]);
+    localStorage.setItem(STORAGE_KEYS.TOKENS, JSON.stringify(tokensByCategory));
+  }, [tokensByCategory]);
 
   const refreshCloudList = useCallback(async () => {
     setIsLoadingCloud(true);
@@ -207,7 +217,7 @@ export default function App() {
       title: dialogueTitle,
       updatedAt: new Date().toISOString(),
       patterns,
-      tokens,
+      tokens: tokensByCategory,
       nodes: nodes.map(({ id, type, position, data }) => ({
         id,
         type,
@@ -221,14 +231,14 @@ export default function App() {
       })),
       edges,
     }),
-    [dialogueTitle, patterns, tokens, nodes, edges]
+    [dialogueTitle, patterns, tokensByCategory, nodes, edges]
   );
 
   const applyDialogueData = useCallback(
     (parsed) => {
       if (parsed.title) setDialogueTitle(parsed.title);
       setPatterns(Array.isArray(parsed.patterns) ? parsed.patterns : DEFAULT_PATTERNS);
-      if (parsed.tokens) setTokens(parsed.tokens);
+      if (parsed.tokens) setTokensByCategory(normalizeTokenCategories(parsed.tokens));
       setNodes(parsed.nodes ? attachNodeCallbacks(parsed.nodes) : []);
       setEdges(parsed.edges || []);
       setHasUnsavedChanges(false);
@@ -267,6 +277,14 @@ export default function App() {
         (p) => p.id === hubPat.id || (p.charName === hubPat.charName && p.charTag === hubPat.charTag)
       );
       return exists ? prev : [...prev, hubPat];
+    });
+  };
+
+  const handleAddTokenToCategory = (categoryId, newToken) => {
+    setTokensByCategory((prev) => {
+      const list = prev[categoryId] || [];
+      if (list.includes(newToken)) return prev;
+      return { ...prev, [categoryId]: [...list, newToken] };
     });
   };
 
@@ -381,10 +399,8 @@ export default function App() {
           setPatterns(patterns.filter((p) => p.id !== id));
           setHasUnsavedChanges(true);
         }}
-        tokens={tokens}
-        onAddToken={(tok) => {
-          if (!tokens.includes(tok)) setTokens([...tokens, tok]);
-        }}
+        tokensByCategory={tokensByCategory}
+        onAddToken={handleAddTokenToCategory}
         nodesCount={nodes.length}
         onAutoLayout={() => {
           if (nodes.length === 0) return;
