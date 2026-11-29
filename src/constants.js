@@ -2,6 +2,7 @@ export const GITHUB_CONFIG = {
   OWNER: 'khmerdem',
   REPO: 'nwn-dialogue-editor',
   FOLDER: 'dialogues',
+  TRASH_FOLDER: 'trash',
   PROTOCOL: 'https:/',
   HOST: 'api' + '.' + 'github' + '.' + 'com',
   ACCEPT_HEADER: 'application/vnd.github+json',
