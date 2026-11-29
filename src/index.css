@@ -488,3 +488,81 @@ body, html, #root {
   background-color: rgba(255, 255, 255, 0.1);
 }
 
+/* --- МЕНЮ КАРТОЧКИ ДИАЛОГА (ТРИ ТОЧКИ) --- */
+.dialogue-card {
+  position: relative;
+}
+
+.card-menu-trigger {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background-color: rgba(18, 20, 23, 0.75);
+  color: #9aa5b1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s, background-color 0.15s, color 0.15s;
+}
+
+.dialogue-card:hover .card-menu-trigger,
+.card-menu-trigger.active {
+  opacity: 1;
+}
+
+.card-menu-trigger:hover,
+.card-menu-trigger.active {
+  background-color: #2f3644;
+  border-color: #4c566a;
+  color: #f5f7fa;
+}
+
+.card-dropdown {
+  position: absolute;
+  top: 38px;
+  right: 8px;
+  width: 155px;
+  background-color: #1e222b;
+  border: 1px solid #3e4c59;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 50;
+}
+
+.card-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 10px;
+  border: none;
+  background: none;
+  color: #e4e7eb;
+  font-size: 12px;
+  text-align: left;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.1s;
+}
+
+.card-dropdown-item:hover {
+  background-color: #2d3442;
+}
+
+.card-dropdown-item.danger {
+  color: #f87171;
+}
+
+.card-dropdown-item.danger:hover {
+  background-color: rgba(239, 68, 68, 0.15);
+}
