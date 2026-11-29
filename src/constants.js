@@ -56,8 +56,17 @@ export const TOKEN_CATEGORIES = [
 
 export const DEFAULT_TOKENS_BY_CATEGORY = {
   general: [
-    '<FirstName>', '<LastName>', '<FullName>', '<Sir/Madam>',
-    '<boy/girl>', '<man/woman>', '<he/she>', '<him/her>', '<Race>', '<Class>',
+    '<Boy/Girl>', '<boy/girl>', '<Brother/Sister>', '<brother/sister>',
+    '<Class>', '<class>', '<Day/Night>', '<day/night>',
+    '<FirstName>', '<FullName>', '<GameMonth>', '<GameTime>', '<GameYear>',
+    '<Good/Evil>', '<good/evil>', '<He/She>', '<he/she>',
+    '<Him/Her>', '<him/her>', '<His/Her>', '<his/hers>',
+    '<Lad/Lass>', '<Lord/Lady>', '<lord/lady>',
+    '<Male/Female>', '<male/female>', '<Man/Woman>', '<man/woman>',
+    '<Master/Mistress>', '<master/mistress>', '<QuarterDay>', '<quarterday>',
+    '<Race>', '<race>', '<Sir/Madam>', '<sir/madam>',
+    '<StartAction>', '<StartCheck>', '<StartHighlight>', '</Start>',
+    '<bitch/bastard>',
   ],
   skill: ['[Persuade DC 10]', '[Bluff DC 10]', '[Intimidate DC 10]', '[Lore DC 10]'],
   ability: ['[Strength DC 10]', '[Dexterity DC 10]', '[Intelligence DC 10]', '[Wisdom DC 10]'],
