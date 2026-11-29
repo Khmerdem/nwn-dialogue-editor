@@ -20,6 +20,7 @@ import {
   Key,
   ArrowLeft,
   LayoutGrid,
+  BookOpen,
 } from 'lucide-react';
 import {
   GITHUB_CONFIG,
@@ -35,10 +36,13 @@ import {
   fetchDialogueContent,
   saveDialogueToCloud,
   normalizeFileName,
+  fetchPatternsHub,
+  savePatternToHub,
 } from './githubApi';
 import { NODE_COMPONENTS } from './nodes';
 import { MainMenu } from './MainMenu';
 import { computeAutoLayout } from './autoLayout';
+import { PatternsHubModal } from './PatternsHubModal';
 
 const SCREENS = {
   MENU: 'menu',
@@ -62,9 +66,7 @@ export default function App() {
   const [nodes, setNodes, onNodesChange] = useNodesState([]);
   const [edges, setEdges, onEdgesChange] = useEdgesState([]);
 
-  const [patterns, setPatterns] = useState(() =>
-    getStoredJson(STORAGE_KEYS.PATTERNS, DEFAULT_PATTERNS)
-  );
+  const [patterns, setPatterns] = useState(DEFAULT_PATTERNS);
   const [tokens, setTokens] = useState(() =>
     getStoredJson(STORAGE_KEYS.TOKENS, DEFAULT_TOKENS)
   );
@@ -81,9 +83,9 @@ export default function App() {
   const [lastLocalSave, setLastLocalSave] = useState(null);
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
 
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.PATTERNS, JSON.stringify(patterns));
-  }, [patterns]);
+  const [isHubOpen, setIsHubOpen] = useState(false);
+  const [isHubLoading, setIsHubLoading] = useState(false);
+  const [hubPatterns, setHubPatterns] = useState([]);
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEYS.TOKENS, JSON.stringify(tokens));
@@ -106,6 +108,21 @@ export default function App() {
       refreshCloudList();
     }
   }, [screen, refreshCloudList]);
+
+  const configureGithubToken = useCallback(() => {
+    const entered = window.prompt(
+      `Введите GitHub Personal Access Token для репозитория ${GITHUB_CONFIG.REPO}:`,
+      githubToken
+    );
+    if (entered !== null) {
+      const trimmed = entered.trim();
+      setGithubToken(trimmed);
+      localStorage.setItem(STORAGE_KEYS.GITHUB_TOKEN, trimmed);
+      return trimmed;
+    }
+    return null;
+  }, [githubToken]);
+
   const handleNodeDataChange = useCallback(
     (nodeId, field, value) => {
       setHasUnsavedChanges(true);
@@ -118,17 +135,39 @@ export default function App() {
     [setNodes]
   );
 
-  const handleSavePattern = useCallback((charName, charTag) => {
-    if (!charName && !charTag) {
-      alert('Сначала заполните Имя или Тег персонажа!');
-      return;
-    }
-    setPatterns((prev) => {
-      const exists = prev.some((p) => p.charName === charName && p.charTag === charTag);
-      return exists ? prev : [...prev, { id: `pat_${Date.now()}`, charName, charTag }];
-    });
-  }, []);
+  const handleSavePattern = useCallback(
+    async (charName, charTag) => {
+      if (!charName && !charTag) {
+        alert('Сначала заполните Имя или Тег персонажа!');
+        return;
+      }
 
+      const newPattern = {
+        id: `pat_${Date.now()}`,
+        charName: (charName || '').trim(),
+        charTag: (charTag || '').trim(),
+      };
+
+      setHasUnsavedChanges(true);
+      setPatterns((prev) => {
+        const exists = prev.some(
+          (p) => p.charName === newPattern.charName && p.charTag === newPattern.charTag
+        );
+        return exists ? prev : [...prev, newPattern];
+      });
+
+      const token = githubToken || configureGithubToken();
+      if (!token) return;
+
+      try {
+        const updatedHub = await savePatternToHub(newPattern, token);
+        setHubPatterns(updatedHub);
+      } catch (err) {
+        alert(`Паттерн добавлен в диалог, но не сохранился в общий хаб: ${err.message}`);
+      }
+    },
+    [githubToken, configureGithubToken]
+  );
   const attachNodeCallbacks = useCallback(
     (rawNodes) =>
       rawNodes.map((node) => ({
@@ -225,6 +264,28 @@ export default function App() {
     setHasUnsavedChanges(true);
   };
 
+  const handleOpenHub = async () => {
+    setIsHubOpen(true);
+    setIsHubLoading(true);
+    try {
+      const list = await fetchPatternsHub(githubToken);
+      setHubPatterns(list);
+    } catch (err) {
+      alert(`Ошибка загрузки хаба паттернов: ${err.message}`);
+    } finally {
+      setIsHubLoading(false);
+    }
+  };
+
+  const handleAddPatternFromHub = (hubPat) => {
+    setHasUnsavedChanges(true);
+    setPatterns((prev) => {
+      const exists = prev.some(
+        (p) => p.id === hubPat.id || (p.charName === hubPat.charName && p.charTag === hubPat.charTag)
+      );
+      return exists ? prev : [...prev, hubPat];
+    });
+  };
   const copyToken = (token) => {
     navigator.clipboard.writeText(token);
     setCopiedToken(token);
@@ -265,7 +326,7 @@ export default function App() {
   const applyDialogueData = useCallback(
     (parsed) => {
       if (parsed.title) setDialogueTitle(parsed.title);
-      if (parsed.patterns) setPatterns(parsed.patterns);
+      setPatterns(Array.isArray(parsed.patterns) ? parsed.patterns : DEFAULT_PATTERNS);
       if (parsed.tokens) setTokens(parsed.tokens);
       setNodes(parsed.nodes ? attachNodeCallbacks(parsed.nodes) : []);
       setEdges(parsed.edges || []);
@@ -308,6 +369,7 @@ export default function App() {
     );
     if (name === null) return;
     setDialogueTitle(name.trim().replace(/\.json$/i, '') || GITHUB_CONFIG.DEFAULT_FILENAME);
+    setPatterns(DEFAULT_PATTERNS);
     setNodes([]);
     setEdges([]);
     setHasUnsavedChanges(false);
@@ -317,7 +379,7 @@ export default function App() {
   };
 
   const handleImportPc = (e) => {
-    const file = e.target.files?.[0];
+    const file = e.target.files?.;
     if (!file) return;
     const reader = new FileReader();
     reader.onload = (event) => {
@@ -352,6 +414,7 @@ export default function App() {
       setIsLoadingCloud(false);
     }
   };
+
   const handleDownloadPc = () => {
     const blob = new Blob([JSON.stringify(buildPayload(), null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
@@ -360,20 +423,6 @@ export default function App() {
     a.download = normalizeFileName(dialogueTitle);
     a.click();
     URL.revokeObjectURL(url);
-  };
-
-  const configureGithubToken = () => {
-    const entered = window.prompt(
-      `Введите GitHub Personal Access Token для репозитория ${GITHUB_CONFIG.REPO}:`,
-      githubToken
-    );
-    if (entered !== null) {
-      const trimmed = entered.trim();
-      setGithubToken(trimmed);
-      localStorage.setItem(STORAGE_KEYS.GITHUB_TOKEN, trimmed);
-      return trimmed;
-    }
-    return null;
   };
 
   const handleSaveCloud = async (silent = false) => {
@@ -405,7 +454,6 @@ export default function App() {
       setScreen(SCREENS.MENU);
     }
   };
-
   if (screen === SCREENS.MENU) {
     return (
       <MainMenu
@@ -499,32 +547,52 @@ export default function App() {
         </div>
 
         <div>
-          <h2>Паттерны персонажей ({patterns.length})</h2>
-          <div style={{ fontSize: '11px', color: '#9aa5b1', marginBottom: '8px' }}>
-            Кликните по паттерну, чтобы создать готовую ноду:
-          </div>
-          {patterns.map((pat) => (
-            <div
-              key={pat.id}
-              className="pattern-item"
-              onClick={() => addNpcNode(pat.charName, pat.charTag)}
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+            <h2 style={{ marginBottom: 0 }}>Паттерны ({patterns.length})</h2>
+            <button
+              className="btn"
+              style={{ padding: '4px 8px', fontSize: '11px' }}
+              onClick={handleOpenHub}
+              title="Открыть общий хаб паттернов"
             >
-              <div className="pattern-info">
-                <span className="pattern-name">{pat.charName || 'Без имени'}</span>
-                <span className="pattern-tag">{pat.charTag || 'no_tag'}</span>
-              </div>
-              <button
-                className="icon-btn"
-                title="Удалить паттерн"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setPatterns(patterns.filter((p) => p.id !== pat.id));
-                }}
-              >
-                <Trash2 size={14} />
-              </button>
+              <BookOpen size={12} color="#fbbf24" /> Из хаба
+            </button>
+          </div>
+
+          {patterns.length === 0 ? (
+            <div style={{ fontSize: '11px', color: '#9aa5b1', marginBottom: '4px' }}>
+              В этом диалоге пока нет паттернов. Нажмите «Из хаба» или сохраните с карточки.
             </div>
-          ))}
+          ) : (
+            <>
+              <div style={{ fontSize: '11px', color: '#9aa5b1', marginBottom: '8px' }}>
+                Кликните по паттерну, чтобы создать ноду:
+              </div>
+              {patterns.map((pat) => (
+                <div
+                  key={pat.id}
+                  className="pattern-item"
+                  onClick={() => addNpcNode(pat.charName, pat.charTag)}
+                >
+                  <div className="pattern-info">
+                    <span className="pattern-name">{pat.charName || 'Без имени'}</span>
+                    <span className="pattern-tag">{pat.charTag || 'no_tag'}</span>
+                  </div>
+                  <button
+                    className="icon-btn"
+                    title="Убрать паттерн из этого диалога"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setPatterns(patterns.filter((p) => p.id !== pat.id));
+                      setHasUnsavedChanges(true);
+                    }}
+                  >
+                    <Trash2 size={14} />
+                  </button>
+                </div>
+              ))}
+            </>
+          )}
         </div>
 
         <div>
@@ -589,6 +657,15 @@ export default function App() {
           />
         </ReactFlow>
       </main>
+
+      <PatternsHubModal
+        isOpen={isHubOpen}
+        isLoading={isHubLoading}
+        hubPatterns={hubPatterns}
+        activePatterns={patterns}
+        onClose={() => setIsHubOpen(false)}
+        onAddPatternToDialogue={handleAddPatternFromHub}
+      />
     </div>
   );
 }
