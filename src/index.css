@@ -592,3 +592,48 @@ body, html, #root {
   border-color: #c084fc;
 }
 
+/* --- КАСТОМНАЯ ПАНЕЛЬ УПРАВЛЕНИЯ ХОЛСТОМ --- */
+.canvas-toolbar {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+  background-color: #1a1d24;
+  border: 1px solid #3e4c59;
+  border-radius: 8px;
+  padding: 5px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+}
+
+.canvas-tool-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: #e4e7eb;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.canvas-tool-btn:hover {
+  background-color: #2d3442;
+  color: #ffffff;
+}
+
+.canvas-tool-btn.active {
+  background-color: rgba(251, 191, 36, 0.18);
+  border-color: #fbbf24;
+  color: #fbbf24;
+}
+
+.canvas-toolbar-divider {
+  width: 1px;
+  height: 20px;
+  background-color: #323f4b;
+  margin: 0 2px;
+}
+
