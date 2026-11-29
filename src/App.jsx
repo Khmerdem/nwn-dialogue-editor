@@ -21,9 +21,9 @@ import {
   Upload,
   Check,
   CloudUpload,
-  FolderOpen,
-  X,
+  FileText,
   Key,
+  RefreshCw,
 } from 'lucide-react';
 
 const GITHUB_OWNER = 'khmerdem';
@@ -107,6 +107,7 @@ const DEFAULT_TOKENS = [
   '<boy/girl>', '<man/woman>', '<he/she>', '<him/her>', '<Race>', '<Class>',
 ];
 export default function App() {
+  const [screen, setScreen] = useState('menu');
   const [nodes, setNodes, onNodesChange] = useNodesState([]);
   const [edges, setEdges, onEdgesChange] = useEdgesState([]);
 
@@ -127,11 +128,9 @@ export default function App() {
   const [dialogueTitle, setDialogueTitle] = useState('npc_dialogue_01');
   const fileInputRef = useRef(null);
 
-  // Состояния для работы с GitHub
   const [githubToken, setGithubToken] = useState(() => localStorage.getItem('nwn_gh_token') || '');
   const [isLoadingCloud, setIsLoadingCloud] = useState(false);
   const [cloudFiles, setCloudFiles] = useState([]);
-  const [isCloudModalOpen, setIsCloudModalOpen] = useState(false);
 
   useEffect(() => {
     localStorage.setItem('nwn_patterns', JSON.stringify(patterns));
@@ -140,6 +139,49 @@ export default function App() {
   useEffect(() => {
     localStorage.setItem('nwn_tokens', JSON.stringify(tokens));
   }, [tokens]);
+
+  const getGithubHeaders = (token = '') => {
+    const headers = {
+      Accept: 'application/vnd.github+json',
+    };
+    if (token) {
+      headers.Authorization = 'Bearer ' + token;
+    }
+    return headers;
+  };
+
+  const fetchCloudDialogues = useCallback(async () => {
+    setIsLoadingCloud(true);
+    const apiUrl = ['https:/', '://github.com', 'repos', GITHUB_OWNER, GITHUB_REPO, 'contents', DIALOGUES_FOLDER].join('/');
+    try {
+      const res = await fetch(apiUrl, {
+        method: 'GET',
+        headers: getGithubHeaders(githubToken),
+      });
+      if (res.status === 404) {
+        setCloudFiles([]);
+        return;
+      }
+      if (!res.ok) {
+        throw new Error('Не удалось загрузить список');
+      }
+      const items = await res.json();
+      const jsonList = Array.isArray(items)
+        ? items.filter((item) => item.type === 'file' && item.name.endsWith('.json'))
+        : [];
+      setCloudFiles(jsonList);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setIsLoadingCloud(false);
+    }
+  }, [githubToken]);
+
+  useEffect(() => {
+    if (screen === 'menu') {
+      fetchCloudDialogues();
+    }
+  }, [screen, fetchCloudDialogues]);
 
   const handleNodeDataChange = useCallback(
     (nodeId, field, value) => {
@@ -166,7 +208,7 @@ export default function App() {
     setPatterns((prev) => {
       const exists = prev.some((p) => p.charName === charName && p.charTag === charTag);
       if (exists) return prev;
-      return [...prev, { id: `pat_${Date.now()}`, charName, charTag }];
+      return [...prev, { id: 'pat_' + Date.now(), charName, charTag }];
     });
   }, []);
 
@@ -185,7 +227,7 @@ export default function App() {
   );
 
   const addNpcNode = (charName = '', charTag = '') => {
-    const id = `node_${Date.now()}`;
+    const id = 'node_' + Date.now();
     const newNode = {
       id,
       type: 'npc',
@@ -202,7 +244,7 @@ export default function App() {
   };
 
   const addPlayerNode = () => {
-    const id = `node_${Date.now()}`;
+    const id = 'node_' + Date.now();
     const newNode = {
       id,
       type: 'player',
@@ -232,7 +274,6 @@ export default function App() {
       ),
     [setEdges]
   );
-
   const copyToken = (token) => {
     navigator.clipboard.writeText(token);
     setCopiedToken(token);
@@ -276,30 +317,32 @@ export default function App() {
     if (parsed.title) setDialogueTitle(parsed.title);
     if (parsed.patterns) setPatterns(parsed.patterns);
     if (parsed.tokens) setTokens(parsed.tokens);
-    if (parsed.nodes) setNodes(attachCallbacks(parsed.nodes));
-    if (parsed.edges) setEdges(parsed.edges);
+    setNodes(parsed.nodes ? attachCallbacks(parsed.nodes) : []);
+    setEdges(parsed.edges || []);
   };
 
-  // --- ЛОКАЛЬНЫЕ ФАЙЛЫ (ПК) ---
-  const downloadToPc = () => {
-    const payload = buildPayload();
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${dialogueTitle || 'nwn_dialogue'}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
+  const handleCreateNewDialogue = () => {
+    const name = window.prompt('Введите название нового файла диалога (например, hilltop_smith):', 'npc_dialogue_01');
+    if (name === null) return;
+    const cleanName = name.trim().replace(/\.json$/i, '') || 'npc_dialogue_01';
+    setDialogueTitle(cleanName);
+    setNodes([]);
+    setEdges([]);
+    setScreen('editor');
   };
 
-  const uploadFromPc = (e) => {
+  const handleImportFromPc = (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
     const reader = new FileReader();
     reader.onload = (event) => {
       try {
         const parsed = JSON.parse(event.target.result);
+        if (!parsed.title) {
+          parsed.title = file.name.replace(/\.json$/i, '');
+        }
         applyLoadedData(parsed);
+        setScreen('editor');
       } catch (err) {
         alert('Ошибка чтения JSON файла!');
       }
@@ -308,7 +351,43 @@ export default function App() {
     e.target.value = '';
   };
 
-  // --- ОБЛАКО GITHUB ---
+  const loadFileFromGithub = async (fileItem) => {
+    setIsLoadingCloud(true);
+    try {
+      const res = await fetch(fileItem.url, {
+        method: 'GET',
+        headers: getGithubHeaders(githubToken),
+      });
+      if (!res.ok) throw new Error('Ошибка скачивания файла');
+      const data = await res.json();
+
+      const binary = atob(data.content.replace(/\s/g, ''));
+      const decodedText = decodeURIComponent(
+        Array.from(binary)
+          .map((c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
+          .join('')
+      );
+
+      applyLoadedData(JSON.parse(decodedText));
+      setScreen('editor');
+    } catch (err) {
+      alert('Ошибка открытия файла: ' + err.message);
+    } finally {
+      setIsLoadingCloud(false);
+    }
+  };
+
+  const downloadToPc = () => {
+    const payload = buildPayload();
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = (dialogueTitle || 'nwn_dialogue') + '.json';
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
   const askForToken = () => {
     const entered = window.prompt(
       'Введите GitHub Personal Access Token (с правами Contents: Read & Write для репозитория nwn-dialogue-editor):',
@@ -323,17 +402,6 @@ export default function App() {
     return null;
   };
 
-  const getGithubHeaders = (token = '') => {
-    const headers = {
-      Accept: 'application/vnd.github+json',
-      'X-GitHub-Api-Version': '2022-11-28',
-    };
-    if (token) {
-      headers.Authorization = `Bearer ${token}`;
-    }
-    return headers;
-  };
-
   const saveToGithub = async () => {
     let token = githubToken;
     if (!token) {
@@ -341,8 +409,8 @@ export default function App() {
       if (!token) return;
     }
 
-    const fileName = `${(dialogueTitle || 'nwn_dialogue').replace(/\.json$/i, '')}.json`;
-    const apiUrl = ['https:/', 'api.github.com', 'repos', GITHUB_OWNER, GITHUB_REPO, 'contents', DIALOGUES_FOLDER, encodeURIComponent(fileName)].join('/');
+    const fileName = (dialogueTitle || 'nwn_dialogue').replace(/\.json$/i, '') + '.json';
+    const apiUrl = ['https:/', '://github.com', 'repos', GITHUB_OWNER, GITHUB_REPO, 'contents', DIALOGUES_FOLDER, encodeURIComponent(fileName)].join('/');
 
     setIsLoadingCloud(true);
     try {
@@ -381,71 +449,94 @@ export default function App() {
         throw new Error(errData.message || 'Ошибка сохранения на GitHub');
       }
 
-      alert(`Файл "${fileName}" успешно сохранен в репозиторий!`);
+      alert('Файл "' + fileName + '" успешно сохранен в репозиторий!');
     } catch (err) {
-      alert(`Не удалось сохранить в облако: ${err.message}`);
+      alert('Не удалось сохранить в облако: ' + err.message);
     } finally {
       setIsLoadingCloud(false);
     }
   };
+  if (screen === 'menu') {
+    return (
+      <div className="menu-screen">
+        <div className="menu-container">
+          <header className="menu-header">
+            <div>
+              <h1 className="menu-title">NWN Dialogue Node Editor</h1>
+              <div className="menu-subtitle">
+                Редактор диалогов Neverwinter Nights • Репозиторий: {GITHUB_OWNER}/{GITHUB_REPO}
+              </div>
+            </div>
+            <div style={{ display: 'flex', gap: '8px' }}>
+              <button
+                className="btn"
+                onClick={fetchCloudDialogues}
+                disabled={isLoadingCloud}
+                title="Обновить список файлов"
+              >
+                <RefreshCw size={15} /> Обновить
+              </button>
+              <button
+                className="btn"
+                onClick={askForToken}
+                title="Настроить GitHub Token"
+              >
+                <Key size={15} color={githubToken ? '#34d399' : '#9aa5b1'} /> Токен
+              </button>
+            </div>
+          </header>
 
-  const openCloudList = async () => {
-    setIsLoadingCloud(true);
-    const apiUrl = ['https:/', 'api.github.com', 'repos', GITHUB_OWNER, GITHUB_REPO, 'contents', DIALOGUES_FOLDER].join('/');
-    try {
-      const res = await fetch(apiUrl, {
-        method: 'GET',
-        headers: getGithubHeaders(githubToken),
-      });
+          <div className="menu-actions">
+            <button className="menu-action-btn primary" onClick={handleCreateNewDialogue}>
+              <Plus size={18} /> Создать диалог
+            </button>
+            <button className="menu-action-btn" onClick={() => fileInputRef.current.click()}>
+              <Upload size={18} /> Загрузить диалог
+            </button>
+            <input
+              type="file"
+              accept=".json"
+              ref={fileInputRef}
+              style={{ display: 'none' }}
+              onChange={handleImportFromPc}
+            />
+          </div>
 
-      if (res.status === 404) {
-        setCloudFiles([]);
-        setIsCloudModalOpen(true);
-        return;
-      }
-      if (!res.ok) {
-        const errData = await res.json().catch(() => ({}));
-        throw new Error(errData.message || 'Не удалось получить список файлов');
-      }
+          <div>
+            <h2 style={{ fontSize: '14px', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#9aa5b1', marginBottom: '16px' }}>
+              Диалоги в репозитории ({cloudFiles.length})
+            </h2>
 
-      const items = await res.json();
-      const jsonList = Array.isArray(items)
-        ? items.filter((item) => item.type === 'file' && item.name.endsWith('.json'))
-        : [];
-      setCloudFiles(jsonList);
-      setIsCloudModalOpen(true);
-    } catch (err) {
-      alert(`Ошибка доступа к GitHub: ${err.message}`);
-    } finally {
-      setIsLoadingCloud(false);
-    }
-  };
+            {isLoadingCloud ? (
+              <div style={{ color: '#9aa5b1', fontSize: '14px' }}>Загрузка списка диалогов...</div>
+            ) : cloudFiles.length === 0 ? (
+              <div style={{ color: '#9aa5b1', fontSize: '14px', backgroundColor: '#1a1d24', padding: '24px', borderRadius: '8px', border: '1px solid #2d323e' }}>
+                В папке dialogues/ пока нет сохраненных диалогов. Нажмите «Создать диалог», чтобы начать первый!
+              </div>
+            ) : (
+              <div className="dialogues-grid">
+                {cloudFiles.map((file) => (
+                  <div
+                    key={file.sha}
+                    className="dialogue-card"
+                    onClick={() => loadFileFromGithub(file)}
+                  >
+                    <div className="dialogue-card-icon">
+                      <FileText size={24} />
+                    </div>
+                    <div className="dialogue-card-name">
+                      {file.name.replace(/\.json$/i, '')}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  }
 
-  const loadFileFromGithub = async (fileItem) => {
-    setIsLoadingCloud(true);
-    try {
-      const res = await fetch(fileItem.url, {
-        method: 'GET',
-        headers: getGithubHeaders(githubToken),
-      });
-      if (!res.ok) throw new Error('Ошибка скачивания файла');
-      const data = await res.json();
-
-      const binary = atob(data.content.replace(/\s/g, ''));
-      const decodedText = decodeURIComponent(
-        Array.from(binary)
-          .map((c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
-          .join('')
-      );
-
-      applyLoadedData(JSON.parse(decodedText));
-      setIsCloudModalOpen(false);
-    } catch (err) {
-      alert(`Ошибка открытия файла: ${err.message}`);
-    } finally {
-      setIsLoadingCloud(false);
-    }
-  };
   return (
     <div className="app-layout">
       <aside className="sidebar">
@@ -468,8 +559,7 @@ export default function App() {
             placeholder="Название файла..."
           />
 
-          {/* ВЕРХНИЙ РЯД: ОБЛАКО GITHUB */}
-          <div className="btn-row" style={{ marginBottom: '8px' }}>
+          <div className="btn-row">
             <button
               className="btn btn-primary"
               onClick={saveToGithub}
@@ -480,33 +570,11 @@ export default function App() {
             </button>
             <button
               className="btn"
-              onClick={openCloudList}
-              disabled={isLoadingCloud}
-              title="Открыть список файлов из GitHub"
+              onClick={downloadToPc}
+              title="Скачать JSON на компьютер"
             >
-              <FolderOpen size={14} /> Открыть
-            </button>
-          </div>
-
-          {/* НИЖНИЙ РЯД: КОМПЬЮТЕР (ПК) */}
-          <div className="btn-row">
-            <button className="btn" onClick={downloadToPc} title="Скачать JSON на компьютер">
               <Download size={14} /> Скачать
             </button>
-            <button
-              className="btn"
-              onClick={() => fileInputRef.current.click()}
-              title="Загрузить JSON с компьютера"
-            >
-              <Upload size={14} /> Загрузить
-            </button>
-            <input
-              type="file"
-              accept=".json"
-              ref={fileInputRef}
-              style={{ display: 'none' }}
-              onChange={uploadFromPc}
-            />
           </div>
         </div>
 
@@ -597,59 +665,6 @@ export default function App() {
           />
         </ReactFlow>
       </main>
-
-      {/* МОДАЛЬНОЕ ОКНО СПИСКА ФАЙЛОВ В ОБЛАКЕ */}
-      {isCloudModalOpen && (
-        <div
-          style={{
-            position: 'fixed',
-            inset: 0,
-            backgroundColor: 'rgba(0,0,0,0.7)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            zIndex: 100,
-          }}
-          onClick={() => setIsCloudModalOpen(false)}
-        >
-          <div
-            style={{
-              backgroundColor: '#1a1d24',
-              border: '1px solid #323f4b',
-              borderRadius: '8px',
-              width: '400px',
-              maxWidth: '90vw',
-              padding: '16px',
-            }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-              <h3 style={{ fontSize: '15px', color: '#f5f7fa' }}>Файлы в репозитории (dialogues/)</h3>
-              <button className="icon-btn" onClick={() => setIsCloudModalOpen(false)}>
-                <X size={16} />
-              </button>
-            </div>
-            {cloudFiles.length === 0 ? (
-              <div style={{ fontSize: '13px', color: '#9aa5b1', padding: '12px 0' }}>
-                В папке dialogues/ пока нет ни одного файла. Нажмите «Сохранить», чтобы создать первый!
-              </div>
-            ) : (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', maxHeight: '300px', overflowY: 'auto' }}>
-                {cloudFiles.map((file) => (
-                  <button
-                    key={file.sha}
-                    className="btn"
-                    style={{ justifyContent: 'flex-start', fontFamily: 'monospace' }}
-                    onClick={() => loadFileFromGithub(file)}
-                  >
-                    {file.name}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-        </div>
-      )}
     </div>
   );
 }
