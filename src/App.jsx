@@ -2,12 +2,12 @@ import React, { useState, useCallback, useEffect } from 'react';
 import {
   ReactFlow,
   MiniMap,
-  Controls,
   Background,
   useNodesState,
   useEdgesState,
   addEdge,
   MarkerType,
+  SelectionMode,
 } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import {
@@ -29,8 +29,10 @@ import { NODE_COMPONENTS } from './nodes';
 import { MainMenu } from './MainMenu';
 import { Sidebar } from './Sidebar';
 import { PatternsHubModal } from './PatternsHubModal';
+import { CanvasToolbar, TOOL_MODES } from './CanvasToolbar';
 import { computeAutoLayout } from './autoLayout';
 import { useDialogueStorage, getStoredJson } from './useDialogueStorage';
+import { useCanvasClipboard } from './useCanvasClipboard';
 
 const SCREENS = {
   MENU: 'menu',
@@ -51,6 +53,9 @@ export default function App() {
   const [screen, setScreen] = useState(SCREENS.MENU);
   const [nodes, setNodes, onNodesChange] = useNodesState([]);
   const [edges, setEdges, onEdgesChange] = useEdgesState([]);
+
+  const [toolMode, setToolMode] = useState(TOOL_MODES.SELECT);
+  const [isCanvasLocked, setIsCanvasLocked] = useState(false);
 
   const [patterns, setPatterns] = useState(DEFAULT_PATTERNS);
   const [tokensByCategory, setTokensByCategory] = useState(() =>
@@ -257,6 +262,16 @@ export default function App() {
     onRestoreSuccess: handleRestoreSuccess,
   });
 
+  useCanvasClipboard({
+    isActive: screen === SCREENS.EDITOR && !isCanvasLocked,
+    nodes,
+    edges,
+    setNodes,
+    setEdges,
+    attachNodeCallbacks,
+    setHasUnsavedChanges,
+  });
+
   const handleOpenHub = async () => {
     setIsHubOpen(true);
     setIsHubLoading(true);
@@ -277,14 +292,6 @@ export default function App() {
         (p) => p.id === hubPat.id || (p.charName === hubPat.charName && p.charTag === hubPat.charTag)
       );
       return exists ? prev : [...prev, hubPat];
-    });
-  };
-
-  const handleAddTokenToCategory = (categoryId, newToken) => {
-    setTokensByCategory((prev) => {
-      const list = prev[categoryId] || [];
-      if (list.includes(newToken)) return prev;
-      return { ...prev, [categoryId]: [...list, newToken] };
     });
   };
 
@@ -361,6 +368,8 @@ export default function App() {
     );
   }
 
+  const isSelectMode = toolMode === TOOL_MODES.SELECT;
+
   return (
     <div className="app-layout">
       <Sidebar
@@ -400,7 +409,6 @@ export default function App() {
           setHasUnsavedChanges(true);
         }}
         tokensByCategory={tokensByCategory}
-        onAddToken={handleAddTokenToCategory}
         nodesCount={nodes.length}
         onAutoLayout={() => {
           if (nodes.length === 0) return;
@@ -417,11 +425,22 @@ export default function App() {
           onEdgesChange={handleEdgesChangeWrapped}
           onConnect={onConnect}
           nodeTypes={NODE_COMPONENTS}
+          selectionOnDrag={isSelectMode}
+          selectionMode={SelectionMode.Partial}
+          panOnDrag={isSelectMode ? [1] : true}
+          nodesDraggable={!isCanvasLocked}
+          nodesConnectable={!isCanvasLocked}
+          elementsSelectable={!isCanvasLocked}
           fitView
-          deleteKeyCode={['Backspace', 'Delete']}
+          deleteKeyCode={isCanvasLocked ? [] : ['Backspace', 'Delete']}
         >
           <Background color={CANVAS_CONFIG.GRID_COLOR} gap={CANVAS_CONFIG.GRID_GAP} />
-          <Controls />
+          <CanvasToolbar
+            toolMode={toolMode}
+            onChangeToolMode={setToolMode}
+            isLocked={isCanvasLocked}
+            onToggleLock={() => setIsCanvasLocked((prev) => !prev)}
+          />
           <MiniMap
             nodeColor={(n) => {
               if (n.type === NODE_TYPES.PLAYER) return CANVAS_CONFIG.PLAYER_MINIMAP_COLOR;
