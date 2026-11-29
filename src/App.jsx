@@ -379,7 +379,7 @@ export default function App() {
   };
 
   const handleImportPc = (e) => {
-    const file = e.target.files?.;
+    const file = e.target.files && e.target.files.item(0);
     if (!file) return;
     const reader = new FileReader();
     reader.onload = (event) => {
