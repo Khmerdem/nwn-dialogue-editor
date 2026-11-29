@@ -1,0 +1,301 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body, html, #root {
+  width: 100%;
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #121417;
+  color: #e4e7eb;
+  overflow: hidden;
+}
+
+.app-layout {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* Левая панель */
+.sidebar {
+  width: 310px;
+  background-color: #1a1d24;
+  border-right: 1px solid #2d323e;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  gap: 20px;
+  overflow-y: auto;
+  z-index: 10;
+}
+
+.sidebar h2 {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #9aa5b1;
+  margin-bottom: 8px;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #323f4b;
+  background-color: #242933;
+  color: #f5f7fa;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.btn:hover {
+  background-color: #2f3644;
+  border-color: #4c566a;
+}
+
+.btn-primary {
+  background-color: #2563eb;
+  border-color: #3b82f6;
+}
+
+.btn-primary:hover {
+  background-color: #1d4ed8;
+}
+
+.btn-player {
+  background-color: #0d9488;
+  border-color: #14b8a6;
+}
+
+.btn-player:hover {
+  background-color: #0f766e;
+}
+
+.btn-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.btn-row {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-row .btn {
+  flex: 1;
+}
+
+/* Карточки паттернов в сайдбаре */
+.pattern-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #242933;
+  border: 1px solid #323f4b;
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.pattern-item:hover {
+  border-color: #d97706;
+}
+
+.pattern-info {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.pattern-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #fbbf24;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pattern-tag {
+  font-size: 11px;
+  color: #9aa5b1;
+  font-family: monospace;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  color: #9aa5b1;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+}
+
+.icon-btn:hover {
+  color: #ef4444;
+  background-color: rgba(239, 68, 68, 0.1);
+}
+
+/* Токены */
+.tokens-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.token-chip {
+  background-color: #242933;
+  border: 1px solid #3e4c59;
+  color: #7dd3fc;
+  font-family: monospace;
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.token-chip:hover {
+  background-color: #0369a1;
+  color: #ffffff;
+}
+
+.token-input-row {
+  display: flex;
+  gap: 6px;
+}
+
+.token-input-row input {
+  flex: 1;
+  background-color: #121417;
+  border: 1px solid #323f4b;
+  color: #fff;
+  padding: 6px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-family: monospace;
+}
+
+/* Кастомные ноды на полотне */
+.canvas-wrapper {
+  flex: 1;
+  height: 100%;
+  position: relative;
+}
+
+.custom-node {
+  width: 300px;
+  background-color: #1e222b;
+  border: 2px solid #d97706;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.custom-node.player-node {
+  border-color: #14b8a6;
+}
+
+.node-header {
+  background-color: #292e3a;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #363d4d;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fbbf24;
+}
+
+.player-node .node-header {
+  background-color: #133835;
+  color: #5eead4;
+}
+
+.node-body {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.node-row {
+  display: flex;
+  gap: 6px;
+}
+
+.node-input {
+  width: 100%;
+  background-color: #121417;
+  border: 1px solid #323f4b;
+  border-radius: 4px;
+  padding: 6px 8px;
+  color: #f5f7fa;
+  font-size: 12px;
+}
+
+.node-input:focus {
+  outline: none;
+  border-color: #60a5fa;
+}
+
+.node-textarea {
+  width: 100%;
+  min-height: 75px;
+  resize: vertical;
+  background-color: #121417;
+  border: 1px solid #323f4b;
+  border-radius: 4px;
+  padding: 6px 8px;
+  color: #f5f7fa;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.node-textarea:focus {
+  outline: none;
+  border-color: #60a5fa;
+}
+
+.save-pattern-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: 1px solid #4b5563;
+  color: #d1d5db;
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.save-pattern-btn:hover {
+  background-color: #d97706;
+  border-color: #d97706;
+  color: #fff;
+}
+
+/* Точки крепления стрелок */
+.react-flow__handle {
+  width: 12px !important;
+  height: 12px !important;
+  background-color: #f59e0b !important;
+  border: 2px solid #121417 !important;
+}
+
+.player-node .react-flow__handle {
+  background-color: #14b8a6 !important;
+}
