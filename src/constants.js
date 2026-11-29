@@ -21,6 +21,7 @@ export const STORAGE_KEYS = {
 export const NODE_TYPES = {
   NPC: 'npc',
   PLAYER: 'player',
+  COMMENT: 'comment',
 };
 
 export const CANVAS_CONFIG = {
