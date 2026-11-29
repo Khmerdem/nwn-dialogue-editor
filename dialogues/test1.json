@@ -1,7 +1,13 @@
 {
   "title": "test1",
-  "updatedAt": "2026-11-29T18:00:06.860Z",
-  "patterns": [],
+  "updatedAt": "2026-11-29T18:19:28.472Z",
+  "patterns": [
+    {
+      "id": "pat_1795975326477",
+      "charName": "Геркан",
+      "charTag": "GERKAN"
+    }
+  ],
   "tokens": [
     "<FirstName>",
     "<LastName>",
@@ -23,8 +29,8 @@
         "y": 247.97259356399928
       },
       "data": {
-        "charName": "",
-        "charTag": "",
+        "charName": "Геркан",
+        "charTag": "GERKAN",
         "text": ""
       }
     }
