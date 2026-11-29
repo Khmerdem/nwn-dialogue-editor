@@ -342,7 +342,7 @@ export default function App() {
     }
 
     const fileName = `${(dialogueTitle || 'nwn_dialogue').replace(/\.json$/i, '')}.json`;
-    const apiUrl = `https://github.com{GITHUB_OWNER}/${GITHUB_REPO}/contents/${DIALOGUES_FOLDER}/${encodeURIComponent(fileName)}`;
+    const apiUrl = 'https://github.com' + GITHUB_OWNER + '/' + GITHUB_REPO + '/contents/' + DIALOGUES_FOLDER + '/' + encodeURIComponent(fileName);
 
     setIsLoadingCloud(true);
     try {
@@ -370,7 +370,7 @@ export default function App() {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          message: `Update dialogue ${fileName}`,
+          message: 'Update dialogue ' + fileName,
           content: base64Content,
           ...(existingSha ? { sha: existingSha } : {}),
         }),
@@ -391,7 +391,7 @@ export default function App() {
 
   const openCloudList = async () => {
     setIsLoadingCloud(true);
-    const apiUrl = `https://github.com{GITHUB_OWNER}/${GITHUB_REPO}/contents/${DIALOGUES_FOLDER}`;
+    const apiUrl = 'https://github.com' + GITHUB_OWNER + '/' + GITHUB_REPO + '/contents/' + DIALOGUES_FOLDER;
     try {
       const res = await fetch(apiUrl, {
         method: 'GET',
