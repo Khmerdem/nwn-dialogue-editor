@@ -15,10 +15,16 @@ import {
 import { GITHUB_CONFIG } from './constants';
 import {
   stripExtension,
+  fetchDialogueList,
   renameDialogueInCloud,
   duplicateDialogueInCloud,
   moveDialogueToTrash,
 } from './githubApi';
+
+const SYNC_POLL_INTERVAL_MS = 600;
+const SYNC_MAX_ATTEMPTS = 10;
+
+const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export function MainMenu({
   cloudFiles,
@@ -35,7 +41,6 @@ export function MainMenu({
   const [openMenuSha, setOpenMenuSha] = useState(null);
   const [isActionRunning, setIsActionRunning] = useState(false);
 
-  // Закрытие выпадающего меню при клике в любое другое место экрана
   useEffect(() => {
     const handleOutsideClick = () => setOpenMenuSha(null);
     window.addEventListener('click', handleOutsideClick);
@@ -43,6 +48,18 @@ export function MainMenu({
   }, []);
 
   const ensureToken = () => githubToken || onConfigureToken();
+
+  // Ждем, пока GitHub API реально обновит список файлов
+  const waitForRepoSync = async (token, predicate) => {
+    for (let attempt = 0; attempt < SYNC_MAX_ATTEMPTS; attempt += 1) {
+      await delay(SYNC_POLL_INTERVAL_MS);
+      const freshList = await fetchDialogueList(token);
+      if (predicate(freshList)) {
+        break;
+      }
+    }
+    await onRefresh();
+  };
 
   const handleRename = async (e, file) => {
     e.stopPropagation();
@@ -58,7 +75,7 @@ export function MainMenu({
     setIsActionRunning(true);
     try {
       await renameDialogueInCloud(file, nextName, cloudFiles, token);
-      await onRefresh();
+      await waitForRepoSync(token, (list) => !list.some((f) => f.sha === file.sha));
     } catch (err) {
       alert(`Не удалось переименовать: ${err.message}`);
     } finally {
@@ -73,10 +90,11 @@ export function MainMenu({
     const token = ensureToken();
     if (!token) return;
 
+    const prevCount = cloudFiles.length;
     setIsActionRunning(true);
     try {
       await duplicateDialogueInCloud(file, cloudFiles, token);
-      await onRefresh();
+      await waitForRepoSync(token, (list) => list.length > prevCount);
     } catch (err) {
       alert(`Не удалось дублировать: ${err.message}`);
     } finally {
@@ -99,7 +117,7 @@ export function MainMenu({
     setIsActionRunning(true);
     try {
       await moveDialogueToTrash(file, token);
-      await onRefresh();
+      await waitForRepoSync(token, (list) => !list.some((f) => f.sha === file.sha));
     } catch (err) {
       alert(`Не удалось удалить: ${err.message}`);
     } finally {
