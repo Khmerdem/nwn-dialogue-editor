@@ -566,3 +566,29 @@ body, html, #root {
 .card-dropdown-item.danger:hover {
   background-color: rgba(239, 68, 68, 0.15);
 }
+
+/* --- КАРТОЧКА КОММЕНТАРИЯ (ЗАМЕТКА) --- */
+.custom-node.comment-node {
+  border-color: #9333ea;
+  border-style: dashed;
+  background-color: #1f1929;
+  width: 260px;
+}
+
+.custom-node.comment-node .node-header {
+  background-color: rgba(147, 51, 234, 0.2);
+  border-bottom-color: rgba(147, 51, 234, 0.35);
+  color: #d8b4fe;
+}
+
+.custom-node.comment-node .node-textarea {
+  background-color: #15111c;
+  border-color: #4c1d95;
+  color: #f3e8ff;
+  min-height: 75px;
+}
+
+.custom-node.comment-node .node-textarea:focus {
+  border-color: #c084fc;
+}
+
