@@ -1,18 +1,7 @@
 {
   "title": "test1",
-  "updatedAt": "2026-11-29T15:23:52.449Z",
-  "patterns": [
-    {
-      "id": "pat_1795956485465",
-      "charName": "Алистер",
-      "charTag": ""
-    },
-    {
-      "id": "pat_1795959065609",
-      "charName": "Геркан",
-      "charTag": "Gerk"
-    }
-  ],
+  "updatedAt": "2026-11-29T17:17:02.988Z",
+  "patterns": [],
   "tokens": [
     "<FirstName>",
     "<LastName>",
@@ -27,16 +16,16 @@
   ],
   "nodes": [
     {
-      "id": "node_1795965826195",
+      "id": "node_1795972477212",
       "type": "npc",
       "position": {
-        "x": 293.8946439810314,
-        "y": 189.56791513148283
+        "x": 325.4215625443314,
+        "y": 172.85409514636297
       },
       "data": {
-        "charName": "Алистер",
-        "charTag": "п454",
-        "text": "кркркркр"
+        "charName": "Геркан",
+        "charTag": "GARKIN",
+        "text": "Эй, малыш, иди-ка сюда."
       }
     }
   ],
