@@ -21,6 +21,7 @@ import {
   ArrowLeft,
   LayoutGrid,
   BookOpen,
+  MessageSquare,
 } from 'lucide-react';
 import {
   GITHUB_CONFIG,
@@ -108,7 +109,6 @@ export default function App() {
       refreshCloudList();
     }
   }, [screen, refreshCloudList]);
-
   const configureGithubToken = useCallback(() => {
     const entered = window.prompt(
       `Введите GitHub Personal Access Token для репозитория ${GITHUB_CONFIG.REPO}:`,
@@ -168,6 +168,7 @@ export default function App() {
     },
     [githubToken, configureGithubToken]
   );
+
   const attachNodeCallbacks = useCallback(
     (rawNodes) =>
       rawNodes.map((node) => ({
@@ -239,6 +240,22 @@ export default function App() {
     setNodes((nds) => [...nds, newNode]);
   };
 
+  const addCommentNode = () => {
+    setHasUnsavedChanges(true);
+    const newNode = {
+      id: `node_${Date.now()}`,
+      type: NODE_TYPES.COMMENT,
+      position: {
+        x: CANVAS_CONFIG.COMMENT_START_X + Math.random() * CANVAS_CONFIG.RANDOM_OFFSET,
+        y: CANVAS_CONFIG.COMMENT_START_Y + Math.random() * CANVAS_CONFIG.RANDOM_OFFSET,
+      },
+      data: {
+        text: '',
+        onChange: handleNodeDataChange,
+      },
+    };
+    setNodes((nds) => [...nds, newNode]);
+  };
   const onConnect = useCallback(
     (params) => {
       setHasUnsavedChanges(true);
@@ -286,6 +303,7 @@ export default function App() {
       return exists ? prev : [...prev, hubPat];
     });
   };
+
   const copyToken = (token) => {
     navigator.clipboard.writeText(token);
     setCopiedToken(token);
@@ -543,6 +561,13 @@ export default function App() {
             <button className="btn btn-player" onClick={addPlayerNode}>
               <User size={15} /> Вариант Игрока
             </button>
+            <button
+              className="btn"
+              style={{ borderColor: '#9333ea', color: '#d8b4fe' }}
+              onClick={addCommentNode}
+            >
+              <MessageSquare size={15} color={CANVAS_CONFIG.COMMENT_MINIMAP_COLOR} /> Комментарий
+            </button>
           </div>
         </div>
 
@@ -648,11 +673,11 @@ export default function App() {
           <Background color={CANVAS_CONFIG.GRID_COLOR} gap={CANVAS_CONFIG.GRID_GAP} />
           <Controls />
           <MiniMap
-            nodeColor={(n) =>
-              n.type === NODE_TYPES.PLAYER
-                ? CANVAS_CONFIG.PLAYER_MINIMAP_COLOR
-                : CANVAS_CONFIG.NPC_MINIMAP_COLOR
-            }
+            nodeColor={(n) => {
+              if (n.type === NODE_TYPES.PLAYER) return CANVAS_CONFIG.PLAYER_MINIMAP_COLOR;
+              if (n.type === NODE_TYPES.COMMENT) return CANVAS_CONFIG.COMMENT_MINIMAP_COLOR;
+              return CANVAS_CONFIG.NPC_MINIMAP_COLOR;
+            }}
             style={{ backgroundColor: CANVAS_CONFIG.MINIMAP_BG }}
           />
         </ReactFlow>
