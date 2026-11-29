@@ -53,8 +53,10 @@ export const normalizeFileName = (rawTitle) => {
 };
 
 export async function fetchDialogueList(token) {
-  const res = await fetch(buildRepoContentsUrl(GITHUB_CONFIG.FOLDER), {
+  const urlWithNoCache = `${buildRepoContentsUrl(GITHUB_CONFIG.FOLDER)}?t=${Date.now()}`;
+  const res = await fetch(urlWithNoCache, {
     method: 'GET',
+    cache: 'no-store',
     headers: buildHeaders(token),
   });
 
@@ -66,6 +68,7 @@ export async function fetchDialogueList(token) {
     ? items.filter((item) => item.type === 'file' && item.name.endsWith(GITHUB_CONFIG.FILE_EXTENSION))
     : [];
 }
+
 
 export async function fetchDialogueContent(fileUrl, token) {
   const res = await fetch(fileUrl, {
