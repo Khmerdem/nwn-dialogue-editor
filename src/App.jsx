@@ -152,7 +152,8 @@ export default function App() {
 
   const fetchCloudDialogues = useCallback(async () => {
     setIsLoadingCloud(true);
-    const apiUrl = ['https:/', '://github.com', 'repos', GITHUB_OWNER, GITHUB_REPO, 'contents', DIALOGUES_FOLDER].join('/');
+    const apiUrl = ['https:/', 'api.github.com', 'repos', GITHUB_OWNER, GITHUB_REPO, 'contents', DIALOGUES_FOLDER].join('/');
+
     try {
       const res = await fetch(apiUrl, {
         method: 'GET',
@@ -410,7 +411,7 @@ export default function App() {
     }
 
     const fileName = (dialogueTitle || 'nwn_dialogue').replace(/\.json$/i, '') + '.json';
-    const apiUrl = ['https:/', '://github.com', 'repos', GITHUB_OWNER, GITHUB_REPO, 'contents', DIALOGUES_FOLDER, encodeURIComponent(fileName)].join('/');
+    const apiUrl = ['https:/', 'api.github.com', 'repos', GITHUB_OWNER, GITHUB_REPO, 'contents', DIALOGUES_FOLDER, encodeURIComponent(fileName)].join('/');
 
     setIsLoadingCloud(true);
     try {
