@@ -1,0 +1,86 @@
+{
+  "title": "npc_dialogue_01",
+  "updatedAt": "2026-11-29T23:14:10.224Z",
+  "patterns": [],
+  "tokens": {
+    "general": [
+      "<FirstName>",
+      "<LastName>",
+      "<FullName>",
+      "<Sir/Madam>",
+      "<boy/girl>",
+      "<man/woman>",
+      "<he/she>",
+      "<him/her>",
+      "<Race>",
+      "<Class>"
+    ],
+    "skill": [
+      "[Persuade DC 10]",
+      "[Bluff DC 10]",
+      "[Intimidate DC 10]",
+      "[Lore DC 10]"
+    ],
+    "ability": [
+      "[Strength DC 10]",
+      "[Dexterity DC 10]",
+      "[Intelligence DC 10]",
+      "[Wisdom DC 10]"
+    ],
+    "spell": [
+      "[Spell: Magic Missile]",
+      "[Spell: Charm Person]",
+      "[Spell: Detect Magic]"
+    ],
+    "result": [
+      "[Успех]",
+      "[Провал]",
+      "[Крит. успех]",
+      "[Крит. провал]"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "node_1795994001704",
+      "type": "npc",
+      "position": {
+        "x": 285.4236026274905,
+        "y": 206.82534555327322
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": ""
+      }
+    },
+    {
+      "id": "node_1795994002223",
+      "type": "player",
+      "position": {
+        "x": 257.05443741192374,
+        "y": 524.1247354770226
+      },
+      "data": {
+        "condition": "",
+        "text": ""
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "node_1795994001704",
+      "target": "node_1795994002223",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1795994001704-node_1795994002223"
+    }
+  ]
+}
