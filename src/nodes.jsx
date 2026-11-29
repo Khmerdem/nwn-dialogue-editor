@@ -1,6 +1,6 @@
 import React from 'react';
 import { Handle, Position } from '@xyflow/react';
-import { Bookmark, User } from 'lucide-react';
+import { Bookmark, User, MessageSquare } from 'lucide-react';
 import { NODE_TYPES } from './constants';
 
 export function NpcNode({ id, data }) {
@@ -73,7 +73,31 @@ export function PlayerNode({ id, data }) {
   );
 }
 
+export function CommentNode({ id, data }) {
+  return (
+    <div className="custom-node comment-node">
+      <Handle type="target" position={Position.Top} id="top" />
+      <Handle type="source" position={Position.Left} id="left" />
+      <div className="node-header">
+        <span>КОММЕНТАРИЙ</span>
+        <MessageSquare size={13} />
+      </div>
+      <div className="node-body">
+        <textarea
+          className="node-textarea nodrag"
+          placeholder="Заметка сценариста, пометка по квесту..."
+          value={data.text || ''}
+          onChange={(e) => data.onChange(id, 'text', e.target.value)}
+        />
+      </div>
+      <Handle type="source" position={Position.Right} id="right" />
+      <Handle type="source" position={Position.Bottom} id="bottom" />
+    </div>
+  );
+}
+
 export const NODE_COMPONENTS = {
   [NODE_TYPES.NPC]: NpcNode,
   [NODE_TYPES.PLAYER]: PlayerNode,
+  [NODE_TYPES.COMMENT]: CommentNode,
 };
