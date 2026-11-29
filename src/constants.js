@@ -39,7 +39,7 @@ export const CANVAS_CONFIG = {
   GRID_COLOR: '#2d323e',
 };
 
-export const DEFAULT_PATTERNS = [];)
+export const DEFAULT_PATTERNS = [];
 
 export const DEFAULT_TOKENS = [
   '<FirstName>', '<LastName>', '<FullName>', '<Sir/Madam>',
