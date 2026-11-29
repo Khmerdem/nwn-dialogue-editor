@@ -1,6 +1,8 @@
-import React, { useRef } from 'react';
-import { Plus, Upload, FileText, Key, RefreshCw } from 'lucide-react';
+import React, { useRef, useState } from 'react';
+import { Plus, Upload, FileText, Key, RefreshCw, Search, X } from 'lucide-react';
 import { GITHUB_CONFIG } from './constants';
+
+const stripJsonExtension = (fileName) => fileName.replace(/\.json$/i, '');
 
 export function MainMenu({
   cloudFiles,
@@ -13,6 +15,12 @@ export function MainMenu({
   onSelectCloudFile,
 }) {
   const fileInputRef = useRef(null);
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const filteredFiles = cloudFiles.filter((file) =>
+    stripJsonExtension(file.name).toLowerCase().includes(normalizedQuery)
+  );
 
   return (
     <div className="menu-screen">
@@ -60,17 +68,32 @@ export function MainMenu({
         </div>
 
         <div>
-          <h2
-            style={{
-              fontSize: '14px',
-              textTransform: 'uppercase',
-              letterSpacing: '0.05em',
-              color: '#9aa5b1',
-              marginBottom: '16px',
-            }}
-          >
-            Диалоги в репозитории ({cloudFiles.length})
-          </h2>
+          <div className="menu-section-header">
+            <h2 className="menu-section-title">
+              Диалоги в репозитории ({filteredFiles.length}
+              {normalizedQuery ? ` из ${cloudFiles.length}` : ''})
+            </h2>
+
+            <div className="search-box">
+              <Search size={15} className="search-icon" />
+              <input
+                className="search-input"
+                type="text"
+                placeholder="Поиск по названию диалога..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+              />
+              {searchQuery && (
+                <button
+                  className="search-clear-btn"
+                  onClick={() => setSearchQuery('')}
+                  title="Очистить поиск"
+                >
+                  <X size={14} />
+                </button>
+              )}
+            </div>
+          </div>
 
           {isLoading ? (
             <div style={{ color: '#9aa5b1', fontSize: '14px' }}>Загрузка списка диалогов...</div>
@@ -87,9 +110,22 @@ export function MainMenu({
             >
               В папке {GITHUB_CONFIG.FOLDER}/ пока нет сохраненных диалогов. Нажмите «Создать диалог», чтобы начать первый!
             </div>
+          ) : filteredFiles.length === 0 ? (
+            <div
+              style={{
+                color: '#9aa5b1',
+                fontSize: '14px',
+                backgroundColor: '#1a1d24',
+                padding: '24px',
+                borderRadius: '8px',
+                border: '1px solid #2d323e',
+              }}
+            >
+              По запросу «{searchQuery}» ничего не найдено.
+            </div>
           ) : (
             <div className="dialogues-grid">
-              {cloudFiles.map((file) => (
+              {filteredFiles.map((file) => (
                 <div
                   key={file.sha}
                   className="dialogue-card"
@@ -99,7 +135,7 @@ export function MainMenu({
                     <FileText size={24} />
                   </div>
                   <div className="dialogue-card-name">
-                    {file.name.replace(/\.json$/i, '')}
+                    {stripJsonExtension(file.name)}
                   </div>
                 </div>
               ))}
