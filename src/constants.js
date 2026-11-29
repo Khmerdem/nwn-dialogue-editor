@@ -3,6 +3,8 @@ export const GITHUB_CONFIG = {
   REPO: 'nwn-dialogue-editor',
   FOLDER: 'dialogues',
   TRASH_FOLDER: 'trash',
+  CONFIG_FOLDER: 'config',
+  PATTERNS_HUB_FILE: 'patterns_hub.json',
   PROTOCOL: 'https:/',
   HOST: 'api' + '.' + 'github' + '.' + 'com',
   ACCEPT_HEADER: 'application/vnd.github+json',
