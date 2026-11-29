@@ -12,7 +12,23 @@ import {
   MarkerType,
 } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
-import { Plus, User, Bookmark, Trash2, Download, Upload, Check } from 'lucide-react';
+import {
+  Plus,
+  User,
+  Bookmark,
+  Trash2,
+  Download,
+  Upload,
+  Check,
+  CloudUpload,
+  FolderOpen,
+  X,
+  Key,
+} from 'lucide-react';
+
+const GITHUB_OWNER = 'khmerdem';
+const GITHUB_REPO = 'nwn-dialogue-editor';
+const DIALOGUES_FOLDER = 'dialogues';
 
 function NpcNode({ id, data }) {
   return (
@@ -93,22 +109,29 @@ const DEFAULT_TOKENS = [
 export default function App() {
   const [nodes, setNodes, onNodesChange] = useNodesState([]);
   const [edges, setEdges, onEdgesChange] = useEdgesState([]);
-  
+
   const [patterns, setPatterns] = useState(() => {
     const saved = localStorage.getItem('nwn_patterns');
-    return saved ? JSON.parse(saved) : [
-      { id: 'p1', charName: 'Капитан Стражи', charTag: 'guard_captain' }
-    ];
+    return saved
+      ? JSON.parse(saved)
+      : [{ id: 'p1', charName: 'Капитан Стражи', charTag: 'guard_captain' }];
   });
 
   const [tokens, setTokens] = useState(() => {
     const saved = localStorage.getItem('nwn_tokens');
     return saved ? JSON.parse(saved) : DEFAULT_TOKENS;
   });
+
   const [newToken, setNewToken] = useState('');
   const [copiedToken, setCopiedToken] = useState(null);
   const [dialogueTitle, setDialogueTitle] = useState('npc_dialogue_01');
   const fileInputRef = useRef(null);
+
+  // Состояния для работы с GitHub
+  const [githubToken, setGithubToken] = useState(() => localStorage.getItem('nwn_gh_token') || '');
+  const [isLoadingCloud, setIsLoadingCloud] = useState(false);
+  const [cloudFiles, setCloudFiles] = useState([]);
+  const [isCloudModalOpen, setIsCloudModalOpen] = useState(false);
 
   useEffect(() => {
     localStorage.setItem('nwn_patterns', JSON.stringify(patterns));
@@ -118,19 +141,22 @@ export default function App() {
     localStorage.setItem('nwn_tokens', JSON.stringify(tokens));
   }, [tokens]);
 
-  const handleNodeDataChange = useCallback((nodeId, field, value) => {
-    setNodes((nds) =>
-      nds.map((node) => {
-        if (node.id === nodeId) {
-          return {
-            ...node,
-            data: { ...node.data, [field]: value },
-          };
-        }
-        return node;
-      })
-    );
-  }, [setNodes]);
+  const handleNodeDataChange = useCallback(
+    (nodeId, field, value) => {
+      setNodes((nds) =>
+        nds.map((node) => {
+          if (node.id === nodeId) {
+            return {
+              ...node,
+              data: { ...node.data, [field]: value },
+            };
+          }
+          return node;
+        })
+      );
+    },
+    [setNodes]
+  );
 
   const handleSavePattern = useCallback((charName, charTag) => {
     if (!charName && !charTag) {
@@ -144,16 +170,19 @@ export default function App() {
     });
   }, []);
 
-  const attachCallbacks = useCallback((rawNodes) => {
-    return rawNodes.map((n) => ({
-      ...n,
-      data: {
-        ...n.data,
-        onChange: handleNodeDataChange,
-        onSavePattern: handleSavePattern,
-      },
-    }));
-  }, [handleNodeDataChange, handleSavePattern]);
+  const attachCallbacks = useCallback(
+    (rawNodes) => {
+      return rawNodes.map((n) => ({
+        ...n,
+        data: {
+          ...n.data,
+          onChange: handleNodeDataChange,
+          onSavePattern: handleSavePattern,
+        },
+      }));
+    },
+    [handleNodeDataChange, handleSavePattern]
+  );
 
   const addNpcNode = (charName = '', charTag = '') => {
     const id = `node_${Date.now()}`;
@@ -220,7 +249,7 @@ export default function App() {
     setNewToken('');
   };
 
-  const exportToJson = () => {
+  const buildPayload = () => {
     const cleanNodes = nodes.map(({ id, type, position, data }) => ({
       id,
       type,
@@ -233,7 +262,7 @@ export default function App() {
       },
     }));
 
-    const payload = {
+    return {
       title: dialogueTitle,
       updatedAt: new Date().toISOString(),
       patterns,
@@ -241,7 +270,19 @@ export default function App() {
       nodes: cleanNodes,
       edges,
     };
+  };
 
+  const applyLoadedData = (parsed) => {
+    if (parsed.title) setDialogueTitle(parsed.title);
+    if (parsed.patterns) setPatterns(parsed.patterns);
+    if (parsed.tokens) setTokens(parsed.tokens);
+    if (parsed.nodes) setNodes(attachCallbacks(parsed.nodes));
+    if (parsed.edges) setEdges(parsed.edges);
+  };
+
+  // --- ЛОКАЛЬНЫЕ ФАЙЛЫ (ПК) ---
+  const downloadToPc = () => {
+    const payload = buildPayload();
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -251,18 +292,14 @@ export default function App() {
     URL.revokeObjectURL(url);
   };
 
-  const importFromJson = (e) => {
+  const uploadFromPc = (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
     const reader = new FileReader();
     reader.onload = (event) => {
       try {
         const parsed = JSON.parse(event.target.result);
-        if (parsed.title) setDialogueTitle(parsed.title);
-        if (parsed.patterns) setPatterns(parsed.patterns);
-        if (parsed.tokens) setTokens(parsed.tokens);
-        if (parsed.nodes) setNodes(attachCallbacks(parsed.nodes));
-        if (parsed.edges) setEdges(parsed.edges);
+        applyLoadedData(parsed);
       } catch (err) {
         alert('Ошибка чтения JSON файла!');
       }
@@ -270,11 +307,145 @@ export default function App() {
     reader.readAsText(file);
     e.target.value = '';
   };
+
+  // --- ОБЛАКО GITHUB ---
+  const askForToken = () => {
+    const entered = window.prompt(
+      'Введите GitHub Personal Access Token (с правами Contents: Read & Write для репозитория nwn-dialogue-editor):',
+      githubToken
+    );
+    if (entered !== null) {
+      const trimmed = entered.trim();
+      setGithubToken(trimmed);
+      localStorage.setItem('nwn_gh_token', trimmed);
+      return trimmed;
+    }
+    return null;
+  };
+
+  const saveToGithub = async () => {
+    let token = githubToken;
+    if (!token) {
+      token = askForToken();
+      if (!token) return;
+    }
+
+    const fileName = `${(dialogueTitle || 'nwn_dialogue').replace(/\.json$/i, '')}.json`;
+    const apiUrl = `https://github.com{GITHUB_OWNER}/${GITHUB_REPO}/contents/${DIALOGUES_FOLDER}/${encodeURIComponent(fileName)}`;
+
+    setIsLoadingCloud(true);
+    try {
+      // Проверяем, существует ли уже файл, чтобы получить его sha для перезаписи
+      let existingSha = null;
+      const checkRes = await fetch(apiUrl, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (checkRes.ok) {
+        const existingData = await checkRes.json();
+        existingSha = existingData.sha;
+      }
+
+      const jsonText = JSON.stringify(buildPayload(), null, 2);
+      // Корректное кодирование UTF-8 (кириллицы) в Base64
+      const base64Content = btoa(
+        encodeURIComponent(jsonText).replace(/%([0-9A-F]{2})/g, (_, p1) =>
+          String.fromCharCode('0x' + p1)
+        )
+      );
+
+      const putRes = await fetch(apiUrl, {
+        method: 'PUT',
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          message: `Update dialogue ${fileName}`,
+          content: base64Content,
+          ...(existingSha ? { sha: existingSha } : {}),
+        }),
+      });
+
+      if (!putRes.ok) {
+        const errData = await putRes.json();
+        throw new Error(errData.message || 'Ошибка сохранения на GitHub');
+      }
+
+      alert(`Файл "${fileName}" успешно сохранен в репозиторий!`);
+    } catch (err) {
+      alert(`Не удалось сохранить в облако: ${err.message}`);
+    } finally {
+      setIsLoadingCloud(false);
+    }
+  };
+
+  const openCloudList = async () => {
+    setIsLoadingCloud(true);
+    const apiUrl = `https://github.com{GITHUB_OWNER}/${GITHUB_REPO}/contents/${DIALOGUES_FOLDER}`;
+    try {
+      const headers = githubToken ? { Authorization: `Bearer ${githubToken}` } : {};
+      const res = await fetch(apiUrl, { headers });
+
+      if (res.status === 404) {
+        setCloudFiles([]);
+        setIsCloudModalOpen(true);
+        return;
+      }
+      if (!res.ok) {
+        throw new Error('Не удалось получить список файлов из репозитория');
+      }
+
+      const items = await res.json();
+      const jsonList = Array.isArray(items)
+        ? items.filter((item) => item.type === 'file' && item.name.endsWith('.json'))
+        : [];
+      setCloudFiles(jsonList);
+      setIsCloudModalOpen(true);
+    } catch (err) {
+      alert(`Ошибка доступа к GitHub: ${err.message}`);
+    } finally {
+      setIsLoadingCloud(false);
+    }
+  };
+
+  const loadFileFromGithub = async (fileItem) => {
+    setIsLoadingCloud(true);
+    try {
+      const headers = githubToken ? { Authorization: `Bearer ${githubToken}` } : {};
+      const res = await fetch(fileItem.url, { headers });
+      if (!res.ok) throw new Error('Ошибка скачивания файла');
+      const data = await res.json();
+
+      // Декодируем Base64 обратно в UTF-8
+      const binary = atob(data.content.replace(/\s/g, ''));
+      const decodedText = decodeURIComponent(
+        Array.from(binary)
+          .map((c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
+          .join('')
+      );
+
+      applyLoadedData(JSON.parse(decodedText));
+      setIsCloudModalOpen(false);
+    } catch (err) {
+      alert(`Ошибка открытия файла: ${err.message}`);
+    } finally {
+      setIsLoadingCloud(false);
+    }
+  };
   return (
     <div className="app-layout">
       <aside className="sidebar">
         <div>
-          <h2>Файл персонажа (JSON)</h2>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+            <h2 style={{ marginBottom: 0 }}>Файл персонажа (JSON)</h2>
+            <button
+              className="icon-btn"
+              title="Настроить GitHub Token для сохранения"
+              onClick={askForToken}
+            >
+              <Key size={13} color={githubToken ? '#34d399' : '#9aa5b1'} />
+            </button>
+          </div>
           <input
             className="node-input"
             style={{ marginBottom: '8px', fontFamily: 'monospace' }}
@@ -282,19 +453,45 @@ export default function App() {
             onChange={(e) => setDialogueTitle(e.target.value)}
             placeholder="Название файла..."
           />
-          <div className="btn-row">
-            <button className="btn btn-primary" onClick={exportToJson}>
-              <Download size={14} /> Сохранить
+
+          {/* ВЕРХНИЙ РЯД: ОБЛАКО GITHUB */}
+          <div className="btn-row" style={{ marginBottom: '8px' }}>
+            <button
+              className="btn btn-primary"
+              onClick={saveToGithub}
+              disabled={isLoadingCloud}
+              title="Сохранить в папку dialogues/ на GitHub"
+            >
+              <CloudUpload size={14} /> Сохранить
             </button>
-            <button className="btn" onClick={() => fileInputRef.current.click()}>
-              <Upload size={14} /> Открыть
+            <button
+              className="btn"
+              onClick={openCloudList}
+              disabled={isLoadingCloud}
+              title="Открыть список файлов из GitHub"
+            >
+              <FolderOpen size={14} /> Открыть
+            </button>
+          </div>
+
+          {/* НИЖНИЙ РЯД: КОМПЬЮТЕР (ПК) */}
+          <div className="btn-row">
+            <button className="btn" onClick={downloadToPc} title="Скачать JSON на компьютер">
+              <Download size={14} /> Скачать
+            </button>
+            <button
+              className="btn"
+              onClick={() => fileInputRef.current.click()}
+              title="Загрузить JSON с компьютера"
+            >
+              <Upload size={14} /> Загрузить
             </button>
             <input
               type="file"
               accept=".json"
               ref={fileInputRef}
               style={{ display: 'none' }}
-              onChange={importFromJson}
+              onChange={uploadFromPc}
             />
           </div>
         </div>
@@ -386,6 +583,59 @@ export default function App() {
           />
         </ReactFlow>
       </main>
+
+      {/* МОДАЛЬНОЕ ОКНО СПИСКА ФАЙЛОВ В ОБЛАКЕ */}
+      {isCloudModalOpen && (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            backgroundColor: 'rgba(0,0,0,0.7)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            zIndex: 100,
+          }}
+          onClick={() => setIsCloudModalOpen(false)}
+        >
+          <div
+            style={{
+              backgroundColor: '#1a1d24',
+              border: '1px solid #323f4b',
+              borderRadius: '8px',
+              width: '400px',
+              maxWidth: '90vw',
+              padding: '16px',
+            }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
+              <h3 style={{ fontSize: '15px', color: '#f5f7fa' }}>Файлы в репозитории (dialogues/)</h3>
+              <button className="icon-btn" onClick={() => setIsCloudModalOpen(false)}>
+                <X size={16} />
+              </button>
+            </div>
+            {cloudFiles.length === 0 ? (
+              <div style={{ fontSize: '13px', color: '#9aa5b1', padding: '12px 0' }}>
+                В папке dialogues/ пока нет ни одного файла. Нажмите «Сохранить», чтобы создать первый!
+              </div>
+            ) : (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', maxHeight: '300px', overflowY: 'auto' }}>
+                {cloudFiles.map((file) => (
+                  <button
+                    key={file.sha}
+                    className="btn"
+                    style={{ justifyContent: 'flex-start', fontFamily: 'monospace' }}
+                    onClick={() => loadFileFromGithub(file)}
+                  >
+                    {file.name}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
