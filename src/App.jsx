@@ -27,6 +27,7 @@ import {
   CANVAS_CONFIG,
   DEFAULT_PATTERNS,
   DEFAULT_TOKENS,
+  AUTOSAVE_CONFIG,
 } from './constants';
 import {
   fetchDialogueList,
@@ -51,6 +52,9 @@ const getStoredJson = (key, fallback) => {
   }
 };
 
+const formatTime = (date) =>
+  date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
 export default function App() {
   const [screen, setScreen] = useState(SCREENS.MENU);
   const [nodes, setNodes, onNodesChange] = useNodesState([]);
@@ -72,6 +76,8 @@ export default function App() {
   const [isLoadingCloud, setIsLoadingCloud] = useState(false);
   const [isExitingToMenu, setIsExitingToMenu] = useState(false);
   const [cloudFiles, setCloudFiles] = useState([]);
+  const [lastLocalSave, setLastLocalSave] = useState(null);
+  const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEYS.PATTERNS, JSON.stringify(patterns));
@@ -101,6 +107,7 @@ export default function App() {
 
   const handleNodeDataChange = useCallback(
     (nodeId, field, value) => {
+      setHasUnsavedChanges(true);
       setNodes((nds) =>
         nds.map((node) =>
           node.id === nodeId ? { ...node, data: { ...node.data, [field]: value } } : node
@@ -134,7 +141,28 @@ export default function App() {
     [handleNodeDataChange, handleSavePattern]
   );
 
+  const handleNodesChangeWrapped = useCallback(
+    (changes) => {
+      if (changes.some((c) => c.type !== 'select')) {
+        setHasUnsavedChanges(true);
+      }
+      onNodesChange(changes);
+    },
+    [onNodesChange]
+  );
+
+  const handleEdgesChangeWrapped = useCallback(
+    (changes) => {
+      if (changes.some((c) => c.type !== 'select')) {
+        setHasUnsavedChanges(true);
+      }
+      onEdgesChange(changes);
+    },
+    [onEdgesChange]
+  );
+
   const addNpcNode = (charName = '', charTag = '') => {
+    setHasUnsavedChanges(true);
     const newNode = {
       id: `node_${Date.now()}`,
       type: NODE_TYPES.NPC,
@@ -154,6 +182,7 @@ export default function App() {
   };
 
   const addPlayerNode = () => {
+    setHasUnsavedChanges(true);
     const newNode = {
       id: `node_${Date.now()}`,
       type: NODE_TYPES.PLAYER,
@@ -171,7 +200,8 @@ export default function App() {
   };
 
   const onConnect = useCallback(
-    (params) =>
+    (params) => {
+      setHasUnsavedChanges(true);
       setEdges((eds) =>
         addEdge(
           {
@@ -183,7 +213,8 @@ export default function App() {
           },
           eds
         )
-      ),
+      );
+    },
     [setEdges]
   );
   const copyToken = (token) => {
@@ -201,32 +232,66 @@ export default function App() {
     setNewToken('');
   };
 
-  const buildPayload = () => ({
-    title: dialogueTitle,
-    updatedAt: new Date().toISOString(),
-    patterns,
-    tokens,
-    nodes: nodes.map(({ id, type, position, data }) => ({
-      id,
-      type,
-      position,
-      data: {
-        charName: data.charName,
-        charTag: data.charTag,
-        condition: data.condition,
-        text: data.text,
-      },
-    })),
-    edges,
-  });
+  const buildPayload = useCallback(
+    () => ({
+      title: dialogueTitle,
+      updatedAt: new Date().toISOString(),
+      patterns,
+      tokens,
+      nodes: nodes.map(({ id, type, position, data }) => ({
+        id,
+        type,
+        position,
+        data: {
+          charName: data.charName,
+          charTag: data.charTag,
+          condition: data.condition,
+          text: data.text,
+        },
+      })),
+      edges,
+    }),
+    [dialogueTitle, patterns, tokens, nodes, edges]
+  );
 
-  const applyDialogueData = (parsed) => {
-    if (parsed.title) setDialogueTitle(parsed.title);
-    if (parsed.patterns) setPatterns(parsed.patterns);
-    if (parsed.tokens) setTokens(parsed.tokens);
-    setNodes(parsed.nodes ? attachNodeCallbacks(parsed.nodes) : []);
-    setEdges(parsed.edges || []);
-  };
+  const applyDialogueData = useCallback(
+    (parsed) => {
+      if (parsed.title) setDialogueTitle(parsed.title);
+      if (parsed.patterns) setPatterns(parsed.patterns);
+      if (parsed.tokens) setTokens(parsed.tokens);
+      setNodes(parsed.nodes ? attachNodeCallbacks(parsed.nodes) : []);
+      setEdges(parsed.edges || []);
+      setHasUnsavedChanges(false);
+    },
+    [attachNodeCallbacks, setNodes, setEdges]
+  );
+
+  useEffect(() => {
+    const draft = getStoredJson(STORAGE_KEYS.AUTOSAVE_DRAFT, null);
+    if (draft && (draft.nodes?.length > 0 || draft.edges?.length > 0)) {
+      const shouldRestore = window.confirm(
+        `Найден несохраненный локальный черновик «${draft.title || GITHUB_CONFIG.DEFAULT_FILENAME}». Восстановить его?`
+      );
+      if (shouldRestore) {
+        applyDialogueData(draft);
+        setHasUnsavedChanges(true);
+        setScreen(SCREENS.EDITOR);
+      } else {
+        localStorage.removeItem(STORAGE_KEYS.AUTOSAVE_DRAFT);
+      }
+    }
+  }, [applyDialogueData]);
+
+  useEffect(() => {
+    if (screen !== SCREENS.EDITOR || !hasUnsavedChanges) return undefined;
+
+    const timer = setTimeout(() => {
+      localStorage.setItem(STORAGE_KEYS.AUTOSAVE_DRAFT, JSON.stringify(buildPayload()));
+      setLastLocalSave(formatTime(new Date()));
+    }, AUTOSAVE_CONFIG.LOCAL_DEBOUNCE_MS);
+
+    return () => clearTimeout(timer);
+  }, [screen, hasUnsavedChanges, buildPayload]);
 
   const handleCreateNew = () => {
     const name = window.prompt(
@@ -237,6 +302,9 @@ export default function App() {
     setDialogueTitle(name.trim().replace(/\.json$/i, '') || GITHUB_CONFIG.DEFAULT_FILENAME);
     setNodes([]);
     setEdges([]);
+    setHasUnsavedChanges(false);
+    setLastLocalSave(null);
+    localStorage.removeItem(STORAGE_KEYS.AUTOSAVE_DRAFT);
     setScreen(SCREENS.EDITOR);
   };
 
@@ -251,6 +319,8 @@ export default function App() {
           parsed.title = file.name.replace(/\.json$/i, '');
         }
         applyDialogueData(parsed);
+        setLastLocalSave(null);
+        localStorage.removeItem(STORAGE_KEYS.AUTOSAVE_DRAFT);
         setScreen(SCREENS.EDITOR);
       } catch {
         alert('Ошибка чтения JSON файла!');
@@ -265,6 +335,8 @@ export default function App() {
     try {
       const data = await fetchDialogueContent(fileItem.url, githubToken);
       applyDialogueData(data);
+      setLastLocalSave(null);
+      localStorage.removeItem(STORAGE_KEYS.AUTOSAVE_DRAFT);
       setScreen(SCREENS.EDITOR);
     } catch (err) {
       alert(`Ошибка открытия файла: ${err.message}`);
@@ -304,6 +376,8 @@ export default function App() {
     setIsLoadingCloud(true);
     try {
       const savedName = await saveDialogueToCloud(dialogueTitle, buildPayload(), token);
+      localStorage.removeItem(STORAGE_KEYS.AUTOSAVE_DRAFT);
+      setHasUnsavedChanges(false);
       if (!silent) {
         alert(`Файл "${savedName}" успешно сохранен в репозиторий!`);
       }
@@ -324,7 +398,6 @@ export default function App() {
       setScreen(SCREENS.MENU);
     }
   };
-
   if (screen === SCREENS.MENU) {
     return (
       <MainMenu
@@ -370,7 +443,10 @@ export default function App() {
             className="node-input"
             style={{ marginBottom: '8px', fontFamily: 'monospace' }}
             value={dialogueTitle}
-            onChange={(e) => setDialogueTitle(e.target.value)}
+            onChange={(e) => {
+              setDialogueTitle(e.target.value);
+              setHasUnsavedChanges(true);
+            }}
             placeholder="Название файла..."
           />
 
@@ -391,6 +467,14 @@ export default function App() {
             >
               <Download size={14} /> Скачать
             </button>
+          </div>
+
+          <div style={{ fontSize: '11px', color: '#9aa5b1', marginTop: '8px', minHeight: '16px' }}>
+            {lastLocalSave
+              ? `Черновик в браузере: ${lastLocalSave}`
+              : hasUnsavedChanges
+              ? 'Сохранение черновика...'
+              : 'Все изменения сохранены'}
           </div>
         </div>
 
@@ -466,8 +550,8 @@ export default function App() {
         <ReactFlow
           nodes={nodes}
           edges={edges}
-          onNodesChange={onNodesChange}
-          onEdgesChange={onEdgesChange}
+          onNodesChange={handleNodesChangeWrapped}
+          onEdgesChange={handleEdgesChangeWrapped}
           onConnect={onConnect}
           nodeTypes={NODE_COMPONENTS}
           fitView
