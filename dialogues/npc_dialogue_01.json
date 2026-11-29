@@ -1,0 +1,44 @@
+{
+  "title": "npc_dialogue_01",
+  "updatedAt": "2026-11-29T15:23:52.449Z",
+  "patterns": [
+    {
+      "id": "pat_1795956485465",
+      "charName": "Алистер",
+      "charTag": ""
+    },
+    {
+      "id": "pat_1795959065609",
+      "charName": "Геркан",
+      "charTag": "Gerk"
+    }
+  ],
+  "tokens": [
+    "<FirstName>",
+    "<LastName>",
+    "<FullName>",
+    "<Sir/Madam>",
+    "<boy/girl>",
+    "<man/woman>",
+    "<he/she>",
+    "<him/her>",
+    "<Race>",
+    "<Class>"
+  ],
+  "nodes": [
+    {
+      "id": "node_1795965826195",
+      "type": "npc",
+      "position": {
+        "x": 293.8946439810314,
+        "y": 189.56791513148283
+      },
+      "data": {
+        "charName": "Алистер",
+        "charTag": "п454",
+        "text": "кркркркр"
+      }
+    }
+  ],
+  "edges": []
+}
