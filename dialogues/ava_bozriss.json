@@ -1,0 +1,287 @@
+{
+  "title": "ava_bozriss",
+  "updatedAt": "2026-11-30T15:13:17.455Z",
+  "patterns": [],
+  "tokens": {
+    "general": [
+      "<Boy/Girl>",
+      "<boy/girl>",
+      "<Brother/Sister>",
+      "<brother/sister>",
+      "<Class>",
+      "<class>",
+      "<Day/Night>",
+      "<day/night>",
+      "<FirstName>",
+      "<FullName>",
+      "<GameMonth>",
+      "<GameTime>",
+      "<GameYear>",
+      "<Good/Evil>",
+      "<good/evil>",
+      "<He/She>",
+      "<he/she>",
+      "<Him/Her>",
+      "<him/her>",
+      "<His/Her>",
+      "<his/hers>",
+      "<Lad/Lass>",
+      "<Lord/Lady>",
+      "<lord/lady>",
+      "<Male/Female>",
+      "<male/female>",
+      "<Man/Woman>",
+      "<man/woman>",
+      "<Master/Mistress>",
+      "<master/mistress>",
+      "<QuarterDay>",
+      "<quarterday>",
+      "<Race>",
+      "<race>",
+      "<Sir/Madam>",
+      "<sir/madam>",
+      "<StartAction>",
+      "<StartCheck>",
+      "<StartHighlight>",
+      "</Start>",
+      "<bitch/bastard>"
+    ],
+    "skill": [
+      "<CUSTOM3103>[Сочувствие животным]</Start>",
+      "<CUSTOM3103>[Оценка]</Start>",
+      "<CUSTOM3103>[Обман]</Start>",
+      "<CUSTOM3103>[Концетрация]</Start>",
+      "<CUSTOM3103>[Создание брони]</Start>",
+      "<CUSTOM3103>[Изготовление ловушек]</Start>",
+      "<CUSTOM3103>[Создание оружия]</Start>",
+      "<CUSTOM3103>[Обезвреживание ловушек]</Start>",
+      "<CUSTOM3103>[Дисциплина]</Start>",
+      "<CUSTOM3103>[Лечение]</Start>",
+      "<CUSTOM3103>[Маскировка]</Start>",
+      "<CUSTOM3103>[Запугивание]</Start>",
+      "<CUSTOM3103>[Тонкий слух]</Start>",
+      "<CUSTOM3103>[Знание]</Start>",
+      "<CUSTOM3103>[Тихое передвижение]</Start>",
+      "<CUSTOM3103>[Взлом замков]</Start>",
+      "<CUSTOM3103>[Парирование]</Start>",
+      "<CUSTOM3103>[Артистизм]</Start>",
+      "<CUSTOM3103>[Убеждение]</Start>",
+      "<CUSTOM3103>[Карманное воровство]</Start>",
+      "<CUSTOM3103>[Верховая езда]</Start>",
+      "<CUSTOM3103>[Поиск]</Start>",
+      "<CUSTOM3103>[Установка ловушек]</Start>",
+      "<CUSTOM3103>[Колдовство]</Start>",
+      "<CUSTOM3103>[Выслеживание]</Start>",
+      "<CUSTOM3103>[Насмешка]</Start>",
+      "<CUSTOM3103>[Акробатика]</Start>",
+      "<CUSTOM3103>[Использование магических устройств]</Start>"
+    ],
+    "ability": [
+      "<CUSTOM3103>[Сила]</Start>",
+      "<CUSTOM3103>[Ловкость]</Start>",
+      "<CUSTOM3103>[Телосложение]</Start>",
+      "<CUSTOM3103>[Интеллект]</Start>",
+      "<CUSTOM3103>[Мудрость]</Start>",
+      "<CUSTOM3103>[Харизма]</Start>"
+    ],
+    "spell": [
+      "[Spell: Magic Missile]",
+      "[Spell: Charm Person]",
+      "[Spell: Detect Magic]"
+    ],
+    "result": [
+      "<StartAction>[Успех]</Start>",
+      "<StartCheck>[Провал]</Start>"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "node_e_0",
+      "type": "npc",
+      "position": {
+        "x": 100,
+        "y": 80
+      },
+      "data": {
+        "charName": "Ава",
+        "charTag": "AVA_BORZIS",
+        "text": "Легионеры? Поверить не могу. Что случилось?",
+        "branchValue": "1"
+      }
+    },
+    {
+      "id": "node_r_0",
+      "type": "player",
+      "position": {
+        "x": 100,
+        "y": 300
+      },
+      "data": {
+        "condition": "",
+        "text": "Здесь живёт Эванс Бозрис?"
+      }
+    },
+    {
+      "id": "node_e_1",
+      "type": "npc",
+      "position": {
+        "x": 100,
+        "y": 520
+      },
+      "data": {
+        "charName": "Ава",
+        "charTag": "AVA_BORZIS",
+        "text": "Да, он дома.",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_e_2",
+      "type": "npc",
+      "position": {
+        "x": 100,
+        "y": 740
+      },
+      "data": {
+        "charName": "Эванс",
+        "charTag": "EVANS",
+        "text": "Кто-то пришёл?",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_e_3",
+      "type": "npc",
+      "position": {
+        "x": 100,
+        "y": 960
+      },
+      "data": {
+        "charName": "Ава",
+        "charTag": "AVA_BORZIS",
+        "text": "Это к тебе. Легионеры.",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_e_4",
+      "type": "npc",
+      "position": {
+        "x": 100,
+        "y": 1180
+      },
+      "data": {
+        "charName": "Эванс",
+        "charTag": "EVANS",
+        "text": "Что значит легионеры?",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_e_5",
+      "type": "npc",
+      "position": {
+        "x": 100,
+        "y": 1400
+      },
+      "data": {
+        "charName": "Ава",
+        "charTag": "AVA_BORZIS",
+        "text": "У тебя хочу спросить! Что ты натворил?!",
+        "branchValue": null
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_imp_1_node_e_4_node_e_5",
+      "source": "node_e_4",
+      "target": "node_e_5",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_2_node_e_3_node_e_4",
+      "source": "node_e_3",
+      "target": "node_e_4",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_3_node_e_2_node_e_3",
+      "source": "node_e_2",
+      "target": "node_e_3",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_4_node_e_1_node_e_2",
+      "source": "node_e_1",
+      "target": "node_e_2",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_5_node_r_0_node_e_1",
+      "source": "node_r_0",
+      "target": "node_e_1",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_6_node_e_0_node_r_0",
+      "source": "node_e_0",
+      "target": "node_r_0",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    }
+  ]
+}
