@@ -36,6 +36,9 @@ const SCREENS = {
   EDITOR: 'editor',
 };
 
+const NODE_HALF_WIDTH = 150;
+const NODE_HALF_HEIGHT = 70;
+
 const normalizeTokenCategories = (rawTokens) => {
   if (rawTokens && typeof rawTokens === 'object' && !Array.isArray(rawTokens)) {
     return { ...DEFAULT_TOKENS_BY_CATEGORY, ...rawTokens };
@@ -46,8 +49,9 @@ const normalizeTokenCategories = (rawTokens) => {
   return DEFAULT_TOKENS_BY_CATEGORY;
 };
 
-function CanvasNavigationBridge({ navRef }) {
-  const { setCenter } = useReactFlow();
+function CanvasNavigationBridge({ navRef, centerGetterRef }) {
+  const { setCenter, screenToFlowPosition } = useReactFlow();
+
   useEffect(() => {
     navRef.current = (targetNode) => {
       const width = targetNode.measured?.width || 300;
@@ -58,7 +62,22 @@ function CanvasNavigationBridge({ navRef }) {
         { zoom: 1.1, duration: 350 }
       );
     };
-  }, [setCenter, navRef]);
+
+    centerGetterRef.current = () => {
+      const wrapper = document.querySelector('.canvas-wrapper');
+      if (!wrapper) return null;
+      const rect = wrapper.getBoundingClientRect();
+      const flowCenter = screenToFlowPosition({
+        x: rect.left + rect.width / 2,
+        y: rect.top + rect.height / 2,
+      });
+      return {
+        x: Math.round(flowCenter.x - NODE_HALF_WIDTH),
+        y: Math.round(flowCenter.y - NODE_HALF_HEIGHT),
+      };
+    };
+  }, [setCenter, screenToFlowPosition, navRef, centerGetterRef]);
+
   return null;
 }
 
@@ -72,6 +91,7 @@ export default function App() {
   const [searchMatchIds, setSearchMatchIds] = useState(() => new Set());
   const [contextMenu, setContextMenu] = useState(null);
   const focusNodeCameraRef = useRef(null);
+  const getViewportCenterRef = useRef(null);
 
   const [patterns, setPatterns] = useState(DEFAULT_PATTERNS);
   const [tokensByCategory, setTokensByCategory] = useState(() =>
@@ -121,16 +141,21 @@ export default function App() {
     [onEdgesChange]
   );
 
-  const createNode = (type, startX, startY, extraData = {}) => {
+  const createNode = (type, fallbackX, fallbackY, extraData = {}) => {
     setHasUnsavedChanges(true);
+    const viewportCenter = getViewportCenterRef.current ? getViewportCenterRef.current() : null;
+    const baseX = viewportCenter ? viewportCenter.x : fallbackX;
+    const baseY = viewportCenter ? viewportCenter.y : fallbackY;
+    const jitter = (Math.random() - 0.5) * CANVAS_CONFIG.RANDOM_OFFSET;
+
     setNodes((nds) => [
       ...nds,
       {
         id: `node_${Date.now()}`,
         type,
         position: {
-          x: startX + Math.random() * CANVAS_CONFIG.RANDOM_OFFSET,
-          y: startY + Math.random() * CANVAS_CONFIG.RANDOM_OFFSET,
+          x: Math.round(baseX + jitter),
+          y: Math.round(baseY + jitter),
         },
         data: { text: '', onChange: handleNodeDataChange, ...extraData },
       },
@@ -414,7 +439,7 @@ export default function App() {
           deleteKeyCode={isCanvasLocked ? [] : ['Backspace', 'Delete']}
         >
           <Background color={CANVAS_CONFIG.GRID_COLOR} gap={CANVAS_CONFIG.GRID_GAP} />
-          <CanvasNavigationBridge navRef={focusNodeCameraRef} />
+          <CanvasNavigationBridge navRef={focusNodeCameraRef} centerGetterRef={getViewportCenterRef} />
           <NodeSearchBar nodes={nodes} onHighlightChange={setSearchMatchIds} />
           <CanvasToolbar
             toolMode={toolMode}
