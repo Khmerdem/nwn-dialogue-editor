@@ -13,6 +13,7 @@ import {
   ChevronDown,
   ChevronRight,
   Link2,
+  FileOutput,
 } from 'lucide-react';
 import { CANVAS_CONFIG } from './constants';
 import { TokensPanel } from './TokensPanel';
@@ -27,6 +28,7 @@ export function Sidebar({
   onBackToMenu,
   onSaveCloud,
   onDownloadPc,
+  onExportDlg,
   lastLocalSave,
   hasUnsavedChanges,
   onAddNpc,
@@ -74,7 +76,7 @@ export function Sidebar({
           placeholder="Название файла..."
         />
 
-        <div className="btn-row">
+        <div className="btn-row" style={{ marginBottom: '6px' }}>
           <button
             className="btn btn-primary"
             onClick={onSaveCloud}
@@ -89,9 +91,24 @@ export function Sidebar({
             disabled={busy}
             title="Скачать JSON на компьютер"
           >
-            <Download size={14} /> Скачать
+            <Download size={14} /> JSON
           </button>
         </div>
+
+        <button
+          className="btn"
+          style={{
+            width: '100%',
+            justifyContent: 'center',
+            borderColor: '#fbbf24',
+            color: '#fbbf24',
+          }}
+          onClick={onExportDlg}
+          disabled={busy || nodesCount === 0}
+          title="Скомпилировать диалог в формат Neverwinter Nights (.dlg)"
+        >
+          <FileOutput size={14} /> Экспорт .dlg (NWN)
+        </button>
 
         <div style={{ fontSize: '11px', color: '#9aa5b1', marginTop: '8px', minHeight: '16px' }}>
           {lastLocalSave
