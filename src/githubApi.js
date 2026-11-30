@@ -3,6 +3,9 @@ import { GITHUB_CONFIG } from './constants';
 export const stripExtension = (fileName) =>
   (fileName || '').trim().replace(/\.json$/i, '');
 
+const extractFileName = (fileOrName) =>
+  typeof fileOrName === 'string' ? fileOrName : fileOrName?.name || '';
+
 export const normalizeFileName = (rawTitle) => {
   const clean = stripExtension(rawTitle || GITHUB_CONFIG.DEFAULT_FILENAME);
   return `${clean || GITHUB_CONFIG.DEFAULT_FILENAME}${GITHUB_CONFIG.FILE_EXTENSION}`;
@@ -114,7 +117,6 @@ export async function putFileToFolder(folder, fileName, payloadObj, token, commi
     throw new Error(errInfo.message || `Ошибка записи файла (${putRes.status})`);
   }
 }
-
 export async function saveDialogueToCloud(rawTitle, payloadObj, token) {
   if (!token) {
     throw new Error('Не указан GitHub Personal Access Token!');
@@ -132,8 +134,9 @@ export async function saveDialogueToCloud(rawTitle, payloadObj, token) {
   return fileName;
 }
 
-export async function renameDialogueInCloud(oldFileName, newRawTitle, token) {
+export async function renameDialogueInCloud(oldFileOrName, newRawTitle, token) {
   if (!token) throw new Error('Не указан GitHub Personal Access Token!');
+  const oldFileName = extractFileName(oldFileOrName);
   const newFileName = normalizeFileName(newRawTitle);
   if (oldFileName === newFileName) return newFileName;
 
@@ -168,8 +171,9 @@ export async function renameDialogueInCloud(oldFileName, newRawTitle, token) {
   return newFileName;
 }
 
-export async function duplicateDialogueInCloud(sourceFileName, newRawTitle, token) {
+export async function duplicateDialogueInCloud(sourceFileOrName, newRawTitle, token) {
   if (!token) throw new Error('Не указан GitHub Personal Access Token!');
+  const sourceFileName = extractFileName(sourceFileOrName);
   const newFileName = normalizeFileName(newRawTitle);
 
   const sourceUrl = buildRepoContentsUrl(GITHUB_CONFIG.FOLDER, sourceFileName);
@@ -196,11 +200,12 @@ export async function duplicateDialogueInCloud(sourceFileName, newRawTitle, toke
   return newFileName;
 }
 
-export async function moveDialogueToTrash(fileName, token) {
+export async function moveDialogueToTrash(fileOrName, token) {
   if (!token) {
     throw new Error('Не указан GitHub Personal Access Token!');
   }
 
+  const fileName = extractFileName(fileOrName);
   const sourceUrl = buildRepoContentsUrl(GITHUB_CONFIG.FOLDER, fileName);
   const headers = {
     ...buildHeaders(token),
