@@ -1,6 +1,6 @@
 {
   "title": "alaster_raven",
-  "updatedAt": "2026-11-30T16:24:37.489Z",
+  "updatedAt": "2026-11-30T16:27:36.512Z",
   "patterns": [],
   "tokens": {
     "general": [
@@ -99,7 +99,7 @@
       "id": "node_e_62",
       "type": "npc",
       "position": {
-        "x": 275,
+        "x": 4175,
         "y": 14519
       },
       "data": {
@@ -113,7 +113,7 @@
       "id": "node_r_80",
       "type": "player",
       "position": {
-        "x": 80,
+        "x": 3980,
         "y": 14795
       },
       "data": {
@@ -125,7 +125,7 @@
       "id": "node_e_63",
       "type": "npc",
       "position": {
-        "x": 80,
+        "x": 3980,
         "y": 15067
       },
       "data": {
@@ -139,7 +139,7 @@
       "id": "node_r_81",
       "type": "player",
       "position": {
-        "x": 80,
+        "x": 3980,
         "y": 15339
       },
       "data": {
@@ -151,7 +151,7 @@
       "id": "node_e_64",
       "type": "npc",
       "position": {
-        "x": 80,
+        "x": 3980,
         "y": 15632
       },
       "data": {
@@ -165,7 +165,7 @@
       "id": "node_r_82",
       "type": "player",
       "position": {
-        "x": 80,
+        "x": 3980,
         "y": 15904
       },
       "data": {
@@ -177,7 +177,7 @@
       "id": "node_e_65",
       "type": "npc",
       "position": {
-        "x": 80,
+        "x": 3980,
         "y": 16176
       },
       "data": {
@@ -191,7 +191,7 @@
       "id": "node_r_83",
       "type": "player",
       "position": {
-        "x": 80,
+        "x": 3980,
         "y": 16448
       },
       "data": {
@@ -203,7 +203,7 @@
       "id": "node_e_66",
       "type": "npc",
       "position": {
-        "x": 80,
+        "x": 3980,
         "y": 16720
       },
       "data": {
@@ -217,7 +217,7 @@
       "id": "node_r_79",
       "type": "player",
       "position": {
-        "x": 470,
+        "x": 4370,
         "y": 14795
       },
       "data": {
@@ -1239,7 +1239,7 @@
       "id": "node_e_35",
       "type": "npc",
       "position": {
-        "x": 80,
+        "x": 4175,
         "y": 9744
       },
       "data": {
@@ -1253,7 +1253,7 @@
       "id": "node_r_40",
       "type": "player",
       "position": {
-        "x": 80,
+        "x": 4175,
         "y": 10020
       },
       "data": {
@@ -1265,7 +1265,7 @@
       "id": "node_e_36",
       "type": "npc",
       "position": {
-        "x": 80,
+        "x": 4175,
         "y": 10292
       },
       "data": {
@@ -1279,7 +1279,7 @@
       "id": "node_r_41",
       "type": "player",
       "position": {
-        "x": 80,
+        "x": 4175,
         "y": 10585
       },
       "data": {
@@ -1291,7 +1291,7 @@
       "id": "node_e_37",
       "type": "npc",
       "position": {
-        "x": 80,
+        "x": 4175,
         "y": 10857
       },
       "data": {
@@ -1305,7 +1305,7 @@
       "id": "node_e_32",
       "type": "npc",
       "position": {
-        "x": 275,
+        "x": 4175,
         "y": 8856
       },
       "data": {
@@ -1319,7 +1319,7 @@
       "id": "node_r_38",
       "type": "player",
       "position": {
-        "x": 80,
+        "x": 3980,
         "y": 9132
       },
       "data": {
@@ -1331,7 +1331,7 @@
       "id": "node_e_34",
       "type": "npc",
       "position": {
-        "x": 80,
+        "x": 3980,
         "y": 9404
       },
       "data": {
@@ -1345,7 +1345,7 @@
       "id": "node_r_36",
       "type": "player",
       "position": {
-        "x": 470,
+        "x": 4370,
         "y": 9132
       },
       "data": {
@@ -1357,7 +1357,7 @@
       "id": "node_e_33",
       "type": "npc",
       "position": {
-        "x": 470,
+        "x": 4370,
         "y": 9404
       },
       "data": {
@@ -1371,7 +1371,7 @@
       "id": "node_e_29",
       "type": "npc",
       "position": {
-        "x": 275,
+        "x": 4175,
         "y": 7929
       },
       "data": {
@@ -1385,7 +1385,7 @@
       "id": "node_r_33",
       "type": "player",
       "position": {
-        "x": 275,
+        "x": 4175,
         "y": 8244
       },
       "data": {
@@ -1397,7 +1397,7 @@
       "id": "node_e_31",
       "type": "npc",
       "position": {
-        "x": 80,
+        "x": 3980,
         "y": 8516
       },
       "data": {
@@ -1411,7 +1411,7 @@
       "id": "node_e_30",
       "type": "npc",
       "position": {
-        "x": 470,
+        "x": 4370,
         "y": 8516
       },
       "data": {
@@ -1425,7 +1425,7 @@
       "id": "node_e_24",
       "type": "npc",
       "position": {
-        "x": 470,
+        "x": 4175,
         "y": 6458
       },
       "data": {
@@ -1439,7 +1439,7 @@
       "id": "node_r_31",
       "type": "player",
       "position": {
-        "x": 80,
+        "x": 3785,
         "y": 6734
       },
       "data": {
@@ -1451,7 +1451,7 @@
       "id": "node_e_28",
       "type": "npc",
       "position": {
-        "x": 80,
+        "x": 3785,
         "y": 7009
       },
       "data": {
@@ -1465,7 +1465,7 @@
       "id": "node_r_32",
       "type": "player",
       "position": {
-        "x": 80,
+        "x": 3785,
         "y": 7281
       },
       "data": {
@@ -1477,7 +1477,7 @@
       "id": "node_r_29",
       "type": "player",
       "position": {
-        "x": 470,
+        "x": 4175,
         "y": 6734
       },
       "data": {
@@ -1489,7 +1489,7 @@
       "id": "node_e_27",
       "type": "npc",
       "position": {
-        "x": 470,
+        "x": 4175,
         "y": 7009
       },
       "data": {
@@ -1503,7 +1503,7 @@
       "id": "node_r_26",
       "type": "player",
       "position": {
-        "x": 860,
+        "x": 4565,
         "y": 6734
       },
       "data": {
@@ -1515,7 +1515,7 @@
       "id": "node_e_25",
       "type": "npc",
       "position": {
-        "x": 860,
+        "x": 4565,
         "y": 7009
       },
       "data": {
@@ -1529,7 +1529,7 @@
       "id": "node_r_27",
       "type": "player",
       "position": {
-        "x": 860,
+        "x": 4565,
         "y": 7281
       },
       "data": {
@@ -1541,7 +1541,7 @@
       "id": "node_e_26",
       "type": "npc",
       "position": {
-        "x": 860,
+        "x": 4565,
         "y": 7553
       },
       "data": {
@@ -1555,7 +1555,7 @@
       "id": "node_e_0",
       "type": "npc",
       "position": {
-        "x": 1250,
+        "x": 4175,
         "y": 80
       },
       "data": {
@@ -1569,7 +1569,7 @@
       "id": "node_e_1",
       "type": "npc",
       "position": {
-        "x": 1250,
+        "x": 4175,
         "y": 359
       },
       "data": {
@@ -1583,7 +1583,7 @@
       "id": "node_r_1",
       "type": "player",
       "position": {
-        "x": 1250,
+        "x": 4175,
         "y": 631
       },
       "data": {
@@ -1595,7 +1595,7 @@
       "id": "node_e_2",
       "type": "npc",
       "position": {
-        "x": 1250,
+        "x": 4175,
         "y": 903
       },
       "data": {
@@ -1609,7 +1609,7 @@
       "id": "node_r_2",
       "type": "player",
       "position": {
-        "x": 1250,
+        "x": 4175,
         "y": 1175
       },
       "data": {
@@ -1621,7 +1621,7 @@
       "id": "node_e_3",
       "type": "npc",
       "position": {
-        "x": 1250,
+        "x": 4175,
         "y": 1447
       },
       "data": {
@@ -1635,7 +1635,7 @@
       "id": "node_r_24",
       "type": "player",
       "position": {
-        "x": 80,
+        "x": 3005,
         "y": 1719
       },
       "data": {
@@ -1647,7 +1647,7 @@
       "id": "node_e_22",
       "type": "npc",
       "position": {
-        "x": 80,
+        "x": 3005,
         "y": 1994
       },
       "data": {
@@ -1661,7 +1661,7 @@
       "id": "node_r_25",
       "type": "player",
       "position": {
-        "x": 80,
+        "x": 3005,
         "y": 2269
       },
       "data": {
@@ -1673,7 +1673,7 @@
       "id": "node_e_23",
       "type": "npc",
       "position": {
-        "x": 80,
+        "x": 3005,
         "y": 2541
       },
       "data": {
@@ -1687,7 +1687,7 @@
       "id": "node_r_4",
       "type": "player",
       "position": {
-        "x": 1445,
+        "x": 4370,
         "y": 2269
       },
       "data": {
@@ -1699,7 +1699,7 @@
       "id": "node_e_5",
       "type": "npc",
       "position": {
-        "x": 1445,
+        "x": 4370,
         "y": 2541
       },
       "data": {
@@ -1713,7 +1713,7 @@
       "id": "node_r_22",
       "type": "player",
       "position": {
-        "x": 470,
+        "x": 3395,
         "y": 2816
       },
       "data": {
@@ -1725,7 +1725,7 @@
       "id": "node_e_21",
       "type": "npc",
       "position": {
-        "x": 470,
+        "x": 3395,
         "y": 3088
       },
       "data": {
@@ -1739,7 +1739,7 @@
       "id": "node_r_23",
       "type": "player",
       "position": {
-        "x": 470,
+        "x": 3395,
         "y": 3363
       },
       "data": {
@@ -1751,7 +1751,7 @@
       "id": "node_r_19",
       "type": "player",
       "position": {
-        "x": 860,
+        "x": 3785,
         "y": 2816
       },
       "data": {
@@ -1763,7 +1763,7 @@
       "id": "node_e_19",
       "type": "npc",
       "position": {
-        "x": 860,
+        "x": 3785,
         "y": 3088
       },
       "data": {
@@ -1777,7 +1777,7 @@
       "id": "node_r_20",
       "type": "player",
       "position": {
-        "x": 860,
+        "x": 3785,
         "y": 3363
       },
       "data": {
@@ -1789,7 +1789,7 @@
       "id": "node_e_20",
       "type": "npc",
       "position": {
-        "x": 860,
+        "x": 3785,
         "y": 3635
       },
       "data": {
@@ -1803,7 +1803,7 @@
       "id": "node_r_5",
       "type": "player",
       "position": {
-        "x": 1835,
+        "x": 4760,
         "y": 2816
       },
       "data": {
@@ -1815,7 +1815,7 @@
       "id": "node_e_6",
       "type": "npc",
       "position": {
-        "x": 1835,
+        "x": 4760,
         "y": 3088
       },
       "data": {
@@ -1829,7 +1829,7 @@
       "id": "node_r_18",
       "type": "player",
       "position": {
-        "x": 1445,
+        "x": 4370,
         "y": 3363
       },
       "data": {
@@ -1841,7 +1841,7 @@
       "id": "node_e_18",
       "type": "npc",
       "position": {
-        "x": 1250,
+        "x": 4175,
         "y": 3635
       },
       "data": {
@@ -1855,7 +1855,7 @@
       "id": "node_r_6",
       "type": "player",
       "position": {
-        "x": 2225,
+        "x": 5150,
         "y": 3363
       },
       "data": {
@@ -1867,7 +1867,7 @@
       "id": "node_e_7",
       "type": "npc",
       "position": {
-        "x": 2225,
+        "x": 5150,
         "y": 3635
       },
       "data": {
@@ -1881,7 +1881,7 @@
       "id": "node_e_8",
       "type": "npc",
       "position": {
-        "x": 2225,
+        "x": 5150,
         "y": 3928
       },
       "data": {
@@ -1895,7 +1895,7 @@
       "id": "node_e_9",
       "type": "npc",
       "position": {
-        "x": 2225,
+        "x": 5150,
         "y": 4205
       },
       "data": {
@@ -1909,7 +1909,7 @@
       "id": "node_e_10",
       "type": "npc",
       "position": {
-        "x": 2225,
+        "x": 5150,
         "y": 4480
       },
       "data": {
@@ -1923,7 +1923,7 @@
       "id": "node_e_11",
       "type": "npc",
       "position": {
-        "x": 2225,
+        "x": 5150,
         "y": 4752
       },
       "data": {
@@ -1937,7 +1937,7 @@
       "id": "node_r_13",
       "type": "player",
       "position": {
-        "x": 2030,
+        "x": 4955,
         "y": 5027
       },
       "data": {
@@ -1949,7 +1949,7 @@
       "id": "node_e_13",
       "type": "npc",
       "position": {
-        "x": 2030,
+        "x": 4955,
         "y": 5299
       },
       "data": {
@@ -1963,7 +1963,7 @@
       "id": "node_e_14",
       "type": "npc",
       "position": {
-        "x": 2030,
+        "x": 4955,
         "y": 5574
       },
       "data": {
@@ -1977,7 +1977,7 @@
       "id": "node_e_15",
       "type": "npc",
       "position": {
-        "x": 2030,
+        "x": 4955,
         "y": 5846
       },
       "data": {
@@ -1991,7 +1991,7 @@
       "id": "node_e_16",
       "type": "npc",
       "position": {
-        "x": 2030,
+        "x": 4955,
         "y": 6121
       },
       "data": {
@@ -2005,7 +2005,7 @@
       "id": "node_r_11",
       "type": "player",
       "position": {
-        "x": 2420,
+        "x": 5345,
         "y": 5027
       },
       "data": {
@@ -2017,7 +2017,7 @@
       "id": "node_e_12",
       "type": "npc",
       "position": {
-        "x": 2420,
+        "x": 5345,
         "y": 5299
       },
       "data": {
@@ -2031,7 +2031,7 @@
       "id": "node_link_e_12_0",
       "type": "link",
       "position": {
-        "x": 2420,
+        "x": 5345,
         "y": 5574
       },
       "data": {
@@ -2044,7 +2044,7 @@
       "id": "node_link_e_18_0",
       "type": "link",
       "position": {
-        "x": 1250,
+        "x": 4175,
         "y": 3928
       },
       "data": {
@@ -2059,7 +2059,7 @@
       "id": "node_e_17",
       "type": "npc",
       "position": {
-        "x": 1640,
+        "x": 4565,
         "y": 3635
       },
       "data": {
@@ -2073,7 +2073,7 @@
       "id": "node_link_e_17_0",
       "type": "link",
       "position": {
-        "x": 1640,
+        "x": 4565,
         "y": 3928
       },
       "data": {
@@ -2088,7 +2088,7 @@
       "id": "node_link_e_23_0",
       "type": "link",
       "position": {
-        "x": 80,
+        "x": 3005,
         "y": 2816
       },
       "data": {
@@ -2101,7 +2101,7 @@
       "id": "node_r_3",
       "type": "player",
       "position": {
-        "x": 1445,
+        "x": 4370,
         "y": 1719
       },
       "data": {
@@ -2113,7 +2113,7 @@
       "id": "node_e_4",
       "type": "npc",
       "position": {
-        "x": 1445,
+        "x": 4370,
         "y": 1994
       },
       "data": {
