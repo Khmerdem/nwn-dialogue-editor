@@ -46,7 +46,6 @@ export function computeAutoLayout(nodes, edges) {
     incomingCount.set(edge.target, (incomingCount.get(edge.target) || 0) + 1);
   }
 
-  // Сортируем дочерние ветки слева направо для сохранения привычного порядка
   for (const [, targets] of childrenMap.entries()) {
     targets.sort((idA, idB) => {
       const a = nodeMap.get(idA);
@@ -78,19 +77,20 @@ export function computeAutoLayout(nodes, edges) {
   }
 
   const visitedGlobal = new Set();
-  const positionedMap = new Map();
+  const componentBlocks = [];
   let currentBlockTopY = START_Y;
 
-  function layoutComponentFromRoot(rootNode) {
+  function buildComponentBlock(rootNode) {
     if (visitedGlobal.has(rootNode.id)) return;
 
-    // 1. Строим чистое остовное дерево этой ветки (без циклов и дублирующих входов)
     const treeChildren = new Map();
     const depthMap = new Map();
     const levelMaxHeight = [];
+    const componentNodeIds = [];
 
     function buildSpanningTree(nodeId, depth) {
       visitedGlobal.add(nodeId);
+      componentNodeIds.push(nodeId);
       depthMap.set(nodeId, depth);
 
       const h = estimateNodeHeight(nodeMap.get(nodeId));
@@ -116,7 +116,6 @@ export function computeAutoLayout(nodes, edges) {
 
     buildSpanningTree(rootNode.id, 0);
 
-    // 2. Считаем ширину каждого поддерева снизу вверх
     const subtreeWidthMap = new Map();
 
     function measureSubtreeWidth(nodeId) {
@@ -139,7 +138,6 @@ export function computeAutoLayout(nodes, edges) {
 
     measureSubtreeWidth(rootNode.id);
 
-    // 3. Считаем точные Y-координаты для каждого уровня глубины
     const levelTopY = [];
     let accY = currentBlockTopY;
     for (let d = 0; d < levelMaxHeight.length; d += 1) {
@@ -147,15 +145,16 @@ export function computeAutoLayout(nodes, edges) {
       accY += (levelMaxHeight[d] || 120) + VERTICAL_GAP;
     }
 
-    // 4. Расставляем X-координаты: каждый ребёнок в своей полосе, родитель строго по центру над ними
+    const localPositions = new Map();
+
     function assignCoordinates(nodeId, slotLeftX) {
       const mySubtreeWidth = subtreeWidthMap.get(nodeId) || NODE_WIDTH;
       const depth = depthMap.get(nodeId) || 0;
       const myX = slotLeftX + (mySubtreeWidth - NODE_WIDTH) / 2;
 
-      positionedMap.set(nodeId, {
-        x: Math.round(myX),
-        y: Math.round(levelTopY[depth]),
+      localPositions.set(nodeId, {
+        x: myX,
+        y: levelTopY[depth],
       });
 
       const kids = treeChildren.get(nodeId) || [];
@@ -169,18 +168,39 @@ export function computeAutoLayout(nodes, edges) {
 
     assignCoordinates(rootNode.id, START_X);
 
-    // Сдвигаем верхнюю границу следующей стартовой ветки строго под текущую
+    componentBlocks.push({
+      rootId: rootNode.id,
+      rootX: localPositions.get(rootNode.id).x,
+      localPositions,
+    });
+
     currentBlockTopY = accY + (BRANCH_BLOCK_GAP - VERTICAL_GAP);
   }
 
   for (const root of orderedRoots) {
-    layoutComponentFromRoot(root);
+    buildComponentBlock(root);
   }
 
-  // Доразмещаем оставшиеся изолированные узлы, если такие есть
   for (const node of nodes) {
     if (!visitedGlobal.has(node.id)) {
-      layoutComponentFromRoot(node);
+      buildComponentBlock(node);
+    }
+  }
+
+  // Находим самую правую позицию корня среди всех веток, чтобы выстроить все корни (1, 2, 3...) строго по одной вертикальной линии без уезда в отрицательные X
+  const alignedRootX = componentBlocks.reduce(
+    (maxX, block) => Math.max(maxX, block.rootX),
+    START_X
+  );
+
+  const positionedMap = new Map();
+  for (const block of componentBlocks) {
+    const shiftX = alignedRootX - block.rootX;
+    for (const [nodeId, pos] of block.localPositions.entries()) {
+      positionedMap.set(nodeId, {
+        x: Math.round(pos.x + shiftX),
+        y: Math.round(pos.y),
+      });
     }
   }
 
