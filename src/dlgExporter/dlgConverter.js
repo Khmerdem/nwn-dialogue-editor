@@ -212,17 +212,25 @@ export function convertGraphToDlgStruct(nodes, edges) {
     return replyIdx;
   }
 
-  // Определяем стартовые ветки (StartingList): сортируем 30 -> 1, чтобы ветка 1 была в самом низу Авроры
+   // Определяем стартовые ветки (StartingList): сортируем 30 -> 1, чтобы ветка 1 была в самом низу Авроры
   const npcNodes = activeNodes.filter((n) => n.type === NODE_TYPES.NPC);
   const numberedStarts = npcNodes
     .filter((n) => n.data?.branchValue && !Number.isNaN(Number(n.data.branchValue)))
     .sort((a, b) => Number(b.data.branchValue) - Number(a.data.branchValue));
 
-  const fallbackStarts = npcNodes
+  const rootNpcNodes = npcNodes
     .filter((n) => (incomingCount.get(n.id) || 0) === 0)
     .sort((a, b) => a.position.y - b.position.y);
 
-  const startNodes = numberedStarts.length > 0 ? numberedStarts : fallbackStarts;
+  const topByPosition = [...npcNodes].sort((a, b) => a.position.y - b.position.y);
+
+  const startNodes =
+    numberedStarts.length > 0
+      ? numberedStarts
+      : rootNpcNodes.length > 0
+      ? rootNpcNodes
+      : topByPosition.slice(0, 1);
+
   const startingList = startNodes.map((startNode, idx) => {
     const entryIdx = processNpcNode(startNode.id);
     return buildLinkRefStruct(entryIdx, false, idx);
