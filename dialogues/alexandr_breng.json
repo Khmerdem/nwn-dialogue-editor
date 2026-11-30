@@ -1,0 +1,563 @@
+{
+  "title": "alexandr_breng",
+  "updatedAt": "2026-11-30T16:29:13.848Z",
+  "patterns": [],
+  "tokens": {
+    "general": [
+      "<Boy/Girl>",
+      "<boy/girl>",
+      "<Brother/Sister>",
+      "<brother/sister>",
+      "<Class>",
+      "<class>",
+      "<Day/Night>",
+      "<day/night>",
+      "<FirstName>",
+      "<FullName>",
+      "<GameMonth>",
+      "<GameTime>",
+      "<GameYear>",
+      "<Good/Evil>",
+      "<good/evil>",
+      "<He/She>",
+      "<he/she>",
+      "<Him/Her>",
+      "<him/her>",
+      "<His/Her>",
+      "<his/hers>",
+      "<Lad/Lass>",
+      "<Lord/Lady>",
+      "<lord/lady>",
+      "<Male/Female>",
+      "<male/female>",
+      "<Man/Woman>",
+      "<man/woman>",
+      "<Master/Mistress>",
+      "<master/mistress>",
+      "<QuarterDay>",
+      "<quarterday>",
+      "<Race>",
+      "<race>",
+      "<Sir/Madam>",
+      "<sir/madam>",
+      "<StartAction>",
+      "<StartCheck>",
+      "<StartHighlight>",
+      "</Start>",
+      "<bitch/bastard>"
+    ],
+    "skill": [
+      "<CUSTOM3103>[Сочувствие животным]</Start>",
+      "<CUSTOM3103>[Оценка]</Start>",
+      "<CUSTOM3103>[Обман]</Start>",
+      "<CUSTOM3103>[Концетрация]</Start>",
+      "<CUSTOM3103>[Создание брони]</Start>",
+      "<CUSTOM3103>[Изготовление ловушек]</Start>",
+      "<CUSTOM3103>[Создание оружия]</Start>",
+      "<CUSTOM3103>[Обезвреживание ловушек]</Start>",
+      "<CUSTOM3103>[Дисциплина]</Start>",
+      "<CUSTOM3103>[Лечение]</Start>",
+      "<CUSTOM3103>[Маскировка]</Start>",
+      "<CUSTOM3103>[Запугивание]</Start>",
+      "<CUSTOM3103>[Тонкий слух]</Start>",
+      "<CUSTOM3103>[Знание]</Start>",
+      "<CUSTOM3103>[Тихое передвижение]</Start>",
+      "<CUSTOM3103>[Взлом замков]</Start>",
+      "<CUSTOM3103>[Парирование]</Start>",
+      "<CUSTOM3103>[Артистизм]</Start>",
+      "<CUSTOM3103>[Убеждение]</Start>",
+      "<CUSTOM3103>[Карманное воровство]</Start>",
+      "<CUSTOM3103>[Верховая езда]</Start>",
+      "<CUSTOM3103>[Поиск]</Start>",
+      "<CUSTOM3103>[Установка ловушек]</Start>",
+      "<CUSTOM3103>[Колдовство]</Start>",
+      "<CUSTOM3103>[Выслеживание]</Start>",
+      "<CUSTOM3103>[Насмешка]</Start>",
+      "<CUSTOM3103>[Акробатика]</Start>",
+      "<CUSTOM3103>[Использование магических устройств]</Start>"
+    ],
+    "ability": [
+      "<CUSTOM3103>[Сила]</Start>",
+      "<CUSTOM3103>[Ловкость]</Start>",
+      "<CUSTOM3103>[Телосложение]</Start>",
+      "<CUSTOM3103>[Интеллект]</Start>",
+      "<CUSTOM3103>[Мудрость]</Start>",
+      "<CUSTOM3103>[Харизма]</Start>"
+    ],
+    "spell": [
+      "[Spell: Magic Missile]",
+      "[Spell: Charm Person]",
+      "[Spell: Detect Magic]"
+    ],
+    "result": [
+      "<StartAction>[Успех]</Start>",
+      "<StartCheck>[Провал]</Start>"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "node_e_13",
+      "type": "npc",
+      "position": {
+        "x": 80,
+        "y": 3935
+      },
+      "data": {
+        "charName": "",
+        "charTag": "BRENG",
+        "text": "Не могу сказать, что я рад вам, но кажется нам обоим некуда деваться. Я лорд Александр Бренг, командир Алмазного легиона и с этого момента ваш начальник. В портовом районе орудует убийца, ваша задача его разыскать и доложить страже.",
+        "branchValue": "2"
+      }
+    },
+    {
+      "id": "node_e_14",
+      "type": "npc",
+      "position": {
+        "x": 80,
+        "y": 4286
+      },
+      "data": {
+        "charName": "",
+        "charTag": "INV_DIAMSOLD1",
+        "text": "Господин! Привёл заключенного по вашему приказу!",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_e_15",
+      "type": "npc",
+      "position": {
+        "x": 80,
+        "y": 4558
+      },
+      "data": {
+        "charName": "",
+        "charTag": "BRENG",
+        "text": "Прекрасно, Харальд, возвращайтесь к своим обязанностям.",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_e_0",
+      "type": "npc",
+      "position": {
+        "x": 80,
+        "y": 80
+      },
+      "data": {
+        "charName": "",
+        "charTag": "BRENG",
+        "text": "Господин хамаярх, это честь для меня приветствовать вас здесь. Кто вас сопровождает?",
+        "branchValue": "1"
+      }
+    },
+    {
+      "id": "node_e_1",
+      "type": "npc",
+      "position": {
+        "x": 80,
+        "y": 359
+      },
+      "data": {
+        "charName": "",
+        "charTag": "ALAMOND",
+        "text": "Знакомься, Бренг, это <FirstName>.  Я привёл тебе этого юношу, чтобы он помог решить некоторые вопросы в городе.",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_e_2",
+      "type": "npc",
+      "position": {
+        "x": 80,
+        "y": 652
+      },
+      "data": {
+        "charName": "",
+        "charTag": "BRENG",
+        "text": "Ваше преосвященство, я слышал это имя. Насколько мне известно, он подозреваемый.",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_e_3",
+      "type": "npc",
+      "position": {
+        "x": 80,
+        "y": 927
+      },
+      "data": {
+        "charName": "",
+        "charTag": "ALAMOND",
+        "text": "Уже нет.",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_e_4",
+      "type": "npc",
+      "position": {
+        "x": 80,
+        "y": 1199
+      },
+      "data": {
+        "charName": "",
+        "charTag": "BRENG",
+        "text": "Преступники не служат в легионе! За всю историю города такого никогда не было!",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_e_5",
+      "type": "npc",
+      "position": {
+        "x": 80,
+        "y": 1474
+      },
+      "data": {
+        "charName": "",
+        "charTag": "ALAMOND",
+        "text": "Этот раз будет первым. В твоей ситуации нельзя отказываться от лишней пары рук. ",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_e_6",
+      "type": "npc",
+      "position": {
+        "x": 80,
+        "y": 1749
+      },
+      "data": {
+        "charName": "",
+        "charTag": "BRENG",
+        "text": "Господин хамаярх, у меня ситуация под контролем.",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_e_7",
+      "type": "npc",
+      "position": {
+        "x": 80,
+        "y": 2021
+      },
+      "data": {
+        "charName": "",
+        "charTag": "ALAMOND",
+        "text": "Не сомневаюсь. Как и в том, что ты сейчас оспариваешь моё решение.",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_e_8",
+      "type": "npc",
+      "position": {
+        "x": 80,
+        "y": 2293
+      },
+      "data": {
+        "charName": "",
+        "charTag": "BRENG",
+        "text": "Никак нет.",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_e_9",
+      "type": "npc",
+      "position": {
+        "x": 80,
+        "y": 2565
+      },
+      "data": {
+        "charName": "",
+        "charTag": "ALAMOND",
+        "text": "Хорошо. Найди ему помощника. Если справится, отпустишь. В ином случае разберешься сам.",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_e_10",
+      "type": "npc",
+      "position": {
+        "x": 80,
+        "y": 2840
+      },
+      "data": {
+        "charName": "",
+        "charTag": "BRENG",
+        "text": "Да, господин.",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_e_11",
+      "type": "npc",
+      "position": {
+        "x": 80,
+        "y": 3112
+      },
+      "data": {
+        "charName": "",
+        "charTag": "ALAMOND",
+        "text": "Тогда я ухожу, Бренг. Проблемы города это твои проблемы. Не забывай об этом.",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_e_12",
+      "type": "npc",
+      "position": {
+        "x": 80,
+        "y": 3387
+      },
+      "data": {
+        "charName": "",
+        "charTag": "BRENG",
+        "text": "Харальд! Приведи сюда Маркуса! ",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_link_e_12_0",
+      "type": "link",
+      "position": {
+        "x": 80,
+        "y": 3659
+      },
+      "data": {
+        "links": [
+          "alexandr_breng#node_e_13"
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_imp_1_node_e_14_node_e_15",
+      "source": "node_e_14",
+      "target": "node_e_15",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_2_node_e_13_node_e_14",
+      "source": "node_e_13",
+      "target": "node_e_14",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_3_node_e_12_node_link_e_12_0",
+      "source": "node_e_12",
+      "target": "node_link_e_12_0",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_4_node_e_11_node_e_12",
+      "source": "node_e_11",
+      "target": "node_e_12",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_5_node_e_10_node_e_11",
+      "source": "node_e_10",
+      "target": "node_e_11",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_6_node_e_9_node_e_10",
+      "source": "node_e_9",
+      "target": "node_e_10",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_7_node_e_8_node_e_9",
+      "source": "node_e_8",
+      "target": "node_e_9",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_8_node_e_7_node_e_8",
+      "source": "node_e_7",
+      "target": "node_e_8",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_9_node_e_6_node_e_7",
+      "source": "node_e_6",
+      "target": "node_e_7",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_10_node_e_5_node_e_6",
+      "source": "node_e_5",
+      "target": "node_e_6",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_11_node_e_4_node_e_5",
+      "source": "node_e_4",
+      "target": "node_e_5",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_12_node_e_3_node_e_4",
+      "source": "node_e_3",
+      "target": "node_e_4",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_13_node_e_2_node_e_3",
+      "source": "node_e_2",
+      "target": "node_e_3",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_14_node_e_1_node_e_2",
+      "source": "node_e_1",
+      "target": "node_e_2",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_15_node_e_0_node_e_1",
+      "source": "node_e_0",
+      "target": "node_e_1",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    }
+  ]
+}
