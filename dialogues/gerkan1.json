@@ -1,6 +1,6 @@
 {
   "title": "gerkan1",
-  "updatedAt": "2026-11-30T16:06:40.296Z",
+  "updatedAt": "2026-11-30T16:14:00.480Z",
   "patterns": [],
   "tokens": {
     "general": [
@@ -3573,8 +3573,8 @@
       "id": "node_e_0",
       "type": "npc",
       "position": {
-        "x": 470.5507877284571,
-        "y": 88.41704283897538
+        "x": 80,
+        "y": 80
       },
       "data": {
         "charName": "",
