@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   Plus,
   User,
@@ -10,6 +10,8 @@ import {
   LayoutGrid,
   BookOpen,
   MessageSquare,
+  ChevronDown,
+  ChevronRight,
 } from 'lucide-react';
 import { CANVAS_CONFIG } from './constants';
 import { TokensPanel } from './TokensPanel';
@@ -33,10 +35,12 @@ export function Sidebar({
   onOpenHub,
   onRemovePattern,
   tokensByCategory,
-  onAddToken,
   nodesCount,
   onAutoLayout,
 }) {
+  const [isCreateCollapsed, setIsCreateCollapsed] = useState(false);
+  const [isPatternsCollapsed, setIsPatternsCollapsed] = useState(false);
+
   return (
     <aside className="sidebar">
       <div>
@@ -97,27 +101,47 @@ export function Sidebar({
       </div>
 
       <div>
-        <h2>Создать элемент</h2>
-        <div className="btn-group">
-          <button className="btn" onClick={() => onAddNpc()}>
-            <Plus size={15} color={CANVAS_CONFIG.NPC_MINIMAP_COLOR} /> Пустая реплика НПС
-          </button>
-          <button className="btn btn-player" onClick={onAddPlayer}>
-            <User size={15} /> Вариант Игрока
-          </button>
-          <button
-            className="btn"
-            style={{ borderColor: '#9333ea', color: '#d8b4fe' }}
-            onClick={onAddComment}
-          >
-            <MessageSquare size={15} color={CANVAS_CONFIG.COMMENT_MINIMAP_COLOR} /> Комментарий
-          </button>
-        </div>
+        <button
+          type="button"
+          className="sidebar-section-toggle"
+          onClick={() => setIsCreateCollapsed((prev) => !prev)}
+          title={isCreateCollapsed ? 'Развернуть раздел' : 'Свернуть раздел'}
+        >
+          <span>Создать элемент</span>
+          {isCreateCollapsed ? <ChevronRight size={14} /> : <ChevronDown size={14} />}
+        </button>
+
+        {!isCreateCollapsed && (
+          <div className="btn-group">
+            <button className="btn" onClick={() => onAddNpc()}>
+              <Plus size={15} color={CANVAS_CONFIG.NPC_MINIMAP_COLOR} /> Пустая реплика НПС
+            </button>
+            <button className="btn btn-player" onClick={onAddPlayer}>
+              <User size={15} /> Вариант Игрока
+            </button>
+            <button
+              className="btn"
+              style={{ borderColor: '#9333ea', color: '#d8b4fe' }}
+              onClick={onAddComment}
+            >
+              <MessageSquare size={15} color={CANVAS_CONFIG.COMMENT_MINIMAP_COLOR} /> Комментарий
+            </button>
+          </div>
+        )}
       </div>
 
       <div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-          <h2 style={{ marginBottom: 0 }}>Паттерны ({patterns.length})</h2>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px', gap: '6px' }}>
+          <button
+            type="button"
+            className="sidebar-section-toggle"
+            style={{ marginBottom: 0, width: 'auto', flex: 1 }}
+            onClick={() => setIsPatternsCollapsed((prev) => !prev)}
+            title={isPatternsCollapsed ? 'Развернуть раздел' : 'Свернуть раздел'}
+          >
+            <span>Паттерны ({patterns.length})</span>
+            {isPatternsCollapsed ? <ChevronRight size={14} /> : <ChevronDown size={14} />}
+          </button>
           <button
             className="btn"
             style={{ padding: '4px 8px', fontSize: '11px' }}
@@ -128,42 +152,46 @@ export function Sidebar({
           </button>
         </div>
 
-        {patterns.length === 0 ? (
-          <div style={{ fontSize: '11px', color: '#9aa5b1', marginBottom: '4px' }}>
-            В этом диалоге пока нет паттернов. Нажмите «Из хаба» или сохраните с карточки.
-          </div>
-        ) : (
+        {!isPatternsCollapsed && (
           <>
-            <div style={{ fontSize: '11px', color: '#9aa5b1', marginBottom: '8px' }}>
-              Кликните по паттерну, чтобы создать ноду:
-            </div>
-            {patterns.map((pat) => (
-              <div
-                key={pat.id}
-                className="pattern-item"
-                onClick={() => onAddNpc(pat.charName, pat.charTag)}
-              >
-                <div className="pattern-info">
-                  <span className="pattern-name">{pat.charName || 'Без имени'}</span>
-                  <span className="pattern-tag">{pat.charTag || 'no_tag'}</span>
-                </div>
-                <button
-                  className="icon-btn"
-                  title="Убрать паттерн из этого диалога"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onRemovePattern(pat.id);
-                  }}
-                >
-                  <Trash2 size={14} />
-                </button>
+            {patterns.length === 0 ? (
+              <div style={{ fontSize: '11px', color: '#9aa5b1', marginBottom: '4px' }}>
+                В этом диалоге пока нет паттернов. Нажмите «Из хаба» или сохраните с карточки.
               </div>
-            ))}
+            ) : (
+              <>
+                <div style={{ fontSize: '11px', color: '#9aa5b1', marginBottom: '8px' }}>
+                  Кликните по паттерну, чтобы создать ноду:
+                </div>
+                {patterns.map((pat) => (
+                  <div
+                    key={pat.id}
+                    className="pattern-item"
+                    onClick={() => onAddNpc(pat.charName, pat.charTag)}
+                  >
+                    <div className="pattern-info">
+                      <span className="pattern-name">{pat.charName || 'Без имени'}</span>
+                      <span className="pattern-tag">{pat.charTag || 'no_tag'}</span>
+                    </div>
+                    <button
+                      className="icon-btn"
+                      title="Убрать паттерн из этого диалога"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onRemovePattern(pat.id);
+                      }}
+                    >
+                      <Trash2 size={14} />
+                    </button>
+                  </div>
+                ))}
+              </>
+            )}
           </>
         )}
       </div>
 
-      <TokensPanel tokensByCategory={tokensByCategory} onAddToken={onAddToken} />
+      <TokensPanel tokensByCategory={tokensByCategory} />
 
       <div style={{ marginTop: 'auto', paddingTop: '12px', borderTop: '1px solid #2d323e' }}>
         <button
