@@ -22,6 +22,7 @@ export const NODE_TYPES = {
   NPC: 'npc',
   PLAYER: 'player',
   COMMENT: 'comment',
+  LINK: 'link',
 };
 
 export const CANVAS_CONFIG = {
@@ -41,6 +42,9 @@ export const CANVAS_CONFIG = {
   COMMENT_START_X: 300,
   COMMENT_START_Y: 200,
   COMMENT_MINIMAP_COLOR: '#a855f7',
+  LINK_START_X: 350,
+  LINK_START_Y: 250,
+  LINK_MINIMAP_COLOR: '#38bdf8',
 
 };
 
@@ -122,3 +126,23 @@ export const LAYOUT_CONFIG = {
   HORIZONTAL_GAP: 60,
   VERTICAL_GAP: 220,
 };
+
+export const NPC_COLORS = [
+  { id: 'red', label: 'Красный', border: '#ef4444', bg: '#27171a', headerBg: 'rgba(239, 68, 68, 0.22)' },
+  { id: 'blue', label: 'Синий', border: '#3b82f6', bg: '#161f2e', headerBg: 'rgba(59, 130, 246, 0.22)' },
+  { id: 'yellow', label: 'Желтый', border: '#eab308', bg: '#262215', headerBg: 'rgba(234, 179, 8, 0.22)' },
+  { id: 'green', label: 'Зеленый', border: '#22c55e', bg: '#15241c', headerBg: 'rgba(34, 197, 94, 0.22)' },
+  { id: 'purple', label: 'Фиолетовый', border: '#a855f7', bg: '#21172b', headerBg: 'rgba(168, 85, 247, 0.22)' },
+  { id: 'gray', label: 'Серый', border: '#64748b', bg: '#1c2026', headerBg: 'rgba(100, 116, 139, 0.22)' },
+];
+
+export const MAX_LINKS_PER_NODE = 10;
+
+export const BRANCH_VALUES = [
+  { id: 'start', label: 'Старт диалога', isCrown: true },
+  ...Array.from({ length: 30 }, (_, idx) => ({
+    id: String(idx + 1),
+    label: `Старт ветки ${idx + 1}`,
+    isCrown: false,
+  })),
+];
