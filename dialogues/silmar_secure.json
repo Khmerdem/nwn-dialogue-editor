@@ -1,0 +1,786 @@
+{
+  "title": "silmar_secure",
+  "updatedAt": "2026-11-30T16:40:33.329Z",
+  "patterns": [],
+  "tokens": {
+    "general": [
+      "<Boy/Girl>",
+      "<boy/girl>",
+      "<Brother/Sister>",
+      "<brother/sister>",
+      "<Class>",
+      "<class>",
+      "<Day/Night>",
+      "<day/night>",
+      "<FirstName>",
+      "<FullName>",
+      "<GameMonth>",
+      "<GameTime>",
+      "<GameYear>",
+      "<Good/Evil>",
+      "<good/evil>",
+      "<He/She>",
+      "<he/she>",
+      "<Him/Her>",
+      "<him/her>",
+      "<His/Her>",
+      "<his/hers>",
+      "<Lad/Lass>",
+      "<Lord/Lady>",
+      "<lord/lady>",
+      "<Male/Female>",
+      "<male/female>",
+      "<Man/Woman>",
+      "<man/woman>",
+      "<Master/Mistress>",
+      "<master/mistress>",
+      "<QuarterDay>",
+      "<quarterday>",
+      "<Race>",
+      "<race>",
+      "<Sir/Madam>",
+      "<sir/madam>",
+      "<StartAction>",
+      "<StartCheck>",
+      "<StartHighlight>",
+      "</Start>",
+      "<bitch/bastard>"
+    ],
+    "skill": [
+      "<CUSTOM3103>[Сочувствие животным]</Start>",
+      "<CUSTOM3103>[Оценка]</Start>",
+      "<CUSTOM3103>[Обман]</Start>",
+      "<CUSTOM3103>[Концетрация]</Start>",
+      "<CUSTOM3103>[Создание брони]</Start>",
+      "<CUSTOM3103>[Изготовление ловушек]</Start>",
+      "<CUSTOM3103>[Создание оружия]</Start>",
+      "<CUSTOM3103>[Обезвреживание ловушек]</Start>",
+      "<CUSTOM3103>[Дисциплина]</Start>",
+      "<CUSTOM3103>[Лечение]</Start>",
+      "<CUSTOM3103>[Маскировка]</Start>",
+      "<CUSTOM3103>[Запугивание]</Start>",
+      "<CUSTOM3103>[Тонкий слух]</Start>",
+      "<CUSTOM3103>[Знание]</Start>",
+      "<CUSTOM3103>[Тихое передвижение]</Start>",
+      "<CUSTOM3103>[Взлом замков]</Start>",
+      "<CUSTOM3103>[Парирование]</Start>",
+      "<CUSTOM3103>[Артистизм]</Start>",
+      "<CUSTOM3103>[Убеждение]</Start>",
+      "<CUSTOM3103>[Карманное воровство]</Start>",
+      "<CUSTOM3103>[Верховая езда]</Start>",
+      "<CUSTOM3103>[Поиск]</Start>",
+      "<CUSTOM3103>[Установка ловушек]</Start>",
+      "<CUSTOM3103>[Колдовство]</Start>",
+      "<CUSTOM3103>[Выслеживание]</Start>",
+      "<CUSTOM3103>[Насмешка]</Start>",
+      "<CUSTOM3103>[Акробатика]</Start>",
+      "<CUSTOM3103>[Использование магических устройств]</Start>"
+    ],
+    "ability": [
+      "<CUSTOM3103>[Сила]</Start>",
+      "<CUSTOM3103>[Ловкость]</Start>",
+      "<CUSTOM3103>[Телосложение]</Start>",
+      "<CUSTOM3103>[Интеллект]</Start>",
+      "<CUSTOM3103>[Мудрость]</Start>",
+      "<CUSTOM3103>[Харизма]</Start>"
+    ],
+    "spell": [
+      "[Spell: Magic Missile]",
+      "[Spell: Charm Person]",
+      "[Spell: Detect Magic]"
+    ],
+    "result": [
+      "<StartAction>[Успех]</Start>",
+      "<StartCheck>[Провал]</Start>"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "node_e_12",
+      "type": "npc",
+      "position": {
+        "x": 1055,
+        "y": 4080
+      },
+      "data": {
+        "charName": "",
+        "charTag": "SECURE_SILMAR",
+        "text": "Сейчас я ей покажу...",
+        "branchValue": "3"
+      }
+    },
+    {
+      "id": "node_e_1",
+      "type": "npc",
+      "position": {
+        "x": 1055,
+        "y": 402
+      },
+      "data": {
+        "charName": "",
+        "charTag": "SECURE_SILMAR",
+        "text": "Слушай я бы с удовольствием поболтал, у меня плата не почасовая, но ради сисек Суни, говори тише. Голова раскалывается, я бы сейчас похмелился чем-нибудь.",
+        "branchValue": "2"
+      }
+    },
+    {
+      "id": "node_r_6",
+      "type": "player",
+      "position": {
+        "x": 275,
+        "y": 706
+      },
+      "data": {
+        "condition": "",
+        "text": "(Дать эль) У меня как раз есть. Это вам."
+      }
+    },
+    {
+      "id": "node_e_4",
+      "type": "npc",
+      "position": {
+        "x": 275,
+        "y": 963
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": "Вот это разговор! Знаешь, друг, меня ведь тоже когда-то вела дорога приключений. А потом, а потом всё закончилось.",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_r_7",
+      "type": "player",
+      "position": {
+        "x": 275,
+        "y": 1248
+      },
+      "data": {
+        "condition": "",
+        "text": "Что вас сломило?"
+      }
+    },
+    {
+      "id": "node_e_5",
+      "type": "npc",
+      "position": {
+        "x": 275,
+        "y": 1505
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": "Да не сказать, что сломило. Вот вчера я напился и подрался с двумя приключенцами. Сначала я их избил, потом стража подлетела. Тут-то и началась веселуха, я дрался, потом упал в лужу и вот я здесь. На работе.",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_r_8",
+      "type": "player",
+      "position": {
+        "x": 275,
+        "y": 1847
+      },
+      "data": {
+        "condition": "",
+        "text": "Вам не нравится ваша работа?"
+      }
+    },
+    {
+      "id": "node_e_6",
+      "type": "npc",
+      "position": {
+        "x": 275,
+        "y": 2104
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": "Ха, конечно же нет! И эта бабень тоже. Мозги мне полоскала с утра, да так, что я хочу уже убраться отсюда. А ведь когда-то я был искателем.",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_r_9",
+      "type": "player",
+      "position": {
+        "x": 275,
+        "y": 2408
+      },
+      "data": {
+        "condition": "",
+        "text": "Почему вы всё это терпите?"
+      }
+    },
+    {
+      "id": "node_e_7",
+      "type": "npc",
+      "position": {
+        "x": 275,
+        "y": 2665
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": "Да я и сам уже не знаю, что здесь забыл. Я был легендой Прокампура двадцать лет назад. А теперь меня шпыняет какая-то шлюха.",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_r_10",
+      "type": "player",
+      "position": {
+        "x": 275,
+        "y": 2950
+      },
+      "data": {
+        "condition": "",
+        "text": "(Убеждение) К дьяволу эту Феттер! Какое право она имеет к вам так относиться?!"
+      }
+    },
+    {
+      "id": "node_e_10",
+      "type": "npc",
+      "position": {
+        "x": 80,
+        "y": 3216
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": "(Успех) Ну... Может быть.",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_r_13",
+      "type": "player",
+      "position": {
+        "x": 80,
+        "y": 3473
+      },
+      "data": {
+        "condition": "",
+        "text": "Подойдите к ней и выскажете всё. Прямо и сейчас."
+      }
+    },
+    {
+      "id": "node_e_11",
+      "type": "npc",
+      "position": {
+        "x": 80,
+        "y": 3730
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": "А ты не промах парень, важные вещи говоришь. Кажется пора Сильмару Златогривому пуститься в новое приключение!",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_e_8",
+      "type": "npc",
+      "position": {
+        "x": 470,
+        "y": 3216
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": "(Провал) Ага.",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_r_11",
+      "type": "player",
+      "position": {
+        "x": 470,
+        "y": 3473
+      },
+      "data": {
+        "condition": "",
+        "text": "Точно вам говорю. Следует показать кто здесь главный!"
+      }
+    },
+    {
+      "id": "node_e_9",
+      "type": "npc",
+      "position": {
+        "x": 470,
+        "y": 3730
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": "И остаться без работы? Нет, парень, моё время прошло. Дай посидеть в одиночестве...",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_r_5",
+      "type": "player",
+      "position": {
+        "x": 860,
+        "y": 706
+      },
+      "data": {
+        "condition": "",
+        "text": "(Дать спирт) У меня как раз есть. Это вам."
+      }
+    },
+    {
+      "id": "node_link_r_5_0",
+      "type": "link",
+      "position": {
+        "x": 860,
+        "y": 963
+      },
+      "data": {
+        "links": [
+          "silmar_secure#node_e_4"
+        ]
+      }
+    },
+    {
+      "id": "node_r_4",
+      "type": "player",
+      "position": {
+        "x": 1250,
+        "y": 706
+      },
+      "data": {
+        "condition": "",
+        "text": "(Дать вино) У меня как раз есть. Это вам."
+      }
+    },
+    {
+      "id": "node_link_r_4_0",
+      "type": "link",
+      "position": {
+        "x": 1250,
+        "y": 963
+      },
+      "data": {
+        "links": [
+          "silmar_secure#node_e_4"
+        ]
+      }
+    },
+    {
+      "id": "node_r_2",
+      "type": "player",
+      "position": {
+        "x": 1640,
+        "y": 706
+      },
+      "data": {
+        "condition": "",
+        "text": "Я хотел только спросить."
+      }
+    },
+    {
+      "id": "node_e_3",
+      "type": "npc",
+      "position": {
+        "x": 1640,
+        "y": 963
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": "Ох, лучше не обращай на меня внимания.",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_r_0",
+      "type": "player",
+      "position": {
+        "x": 2030,
+        "y": 706
+      },
+      "data": {
+        "condition": "",
+        "text": "Пока."
+      }
+    },
+    {
+      "id": "node_e_2",
+      "type": "npc",
+      "position": {
+        "x": 2030,
+        "y": 963
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": "Бывай. И это, не хулигань тут, иначе мне придётся тебя отсюда выкинуть. Работа такая.",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_e_0",
+      "type": "npc",
+      "position": {
+        "x": 1055,
+        "y": 80
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": "(Реплика если герой уже попал к Бренену или нашел другой способ)",
+        "branchValue": "1"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_imp_1_node_r_13_node_e_11",
+      "source": "node_r_13",
+      "target": "node_e_11",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_2_node_e_10_node_r_13",
+      "source": "node_e_10",
+      "target": "node_r_13",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_3_node_r_10_node_e_10",
+      "source": "node_r_10",
+      "target": "node_e_10",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_4_node_r_11_node_e_9",
+      "source": "node_r_11",
+      "target": "node_e_9",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_5_node_e_8_node_r_11",
+      "source": "node_e_8",
+      "target": "node_r_11",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_6_node_r_10_node_e_8",
+      "source": "node_r_10",
+      "target": "node_e_8",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_7_node_e_7_node_r_10",
+      "source": "node_e_7",
+      "target": "node_r_10",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_8_node_r_9_node_e_7",
+      "source": "node_r_9",
+      "target": "node_e_7",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_9_node_e_6_node_r_9",
+      "source": "node_e_6",
+      "target": "node_r_9",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_10_node_r_8_node_e_6",
+      "source": "node_r_8",
+      "target": "node_e_6",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_11_node_e_5_node_r_8",
+      "source": "node_e_5",
+      "target": "node_r_8",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_12_node_r_7_node_e_5",
+      "source": "node_r_7",
+      "target": "node_e_5",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_13_node_e_4_node_r_7",
+      "source": "node_e_4",
+      "target": "node_r_7",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_14_node_r_6_node_e_4",
+      "source": "node_r_6",
+      "target": "node_e_4",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_15_node_e_1_node_r_6",
+      "source": "node_e_1",
+      "target": "node_r_6",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_16_node_r_5_node_link_r_5_0",
+      "source": "node_r_5",
+      "target": "node_link_r_5_0",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_17_node_e_1_node_r_5",
+      "source": "node_e_1",
+      "target": "node_r_5",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_18_node_r_4_node_link_r_4_0",
+      "source": "node_r_4",
+      "target": "node_link_r_4_0",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_19_node_e_1_node_r_4",
+      "source": "node_e_1",
+      "target": "node_r_4",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_20_node_r_2_node_e_3",
+      "source": "node_r_2",
+      "target": "node_e_3",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_21_node_e_1_node_r_2",
+      "source": "node_e_1",
+      "target": "node_r_2",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_22_node_r_0_node_e_2",
+      "source": "node_r_0",
+      "target": "node_e_2",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_23_node_e_1_node_r_0",
+      "source": "node_e_1",
+      "target": "node_r_0",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    }
+  ]
+}
