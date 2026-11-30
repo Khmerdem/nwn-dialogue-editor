@@ -4,9 +4,18 @@ import { User, MessageSquare, Crown } from 'lucide-react';
 import { NODE_TYPES, NPC_COLORS } from './constants';
 import { LinkNode } from './LinkNode';
 
+const charCountStyle = {
+  fontSize: '10px',
+  color: '#7b8794',
+  textAlign: 'right',
+  marginTop: '2px',
+  fontFamily: 'monospace',
+};
+
 export function NpcNode({ id, data }) {
   const colorPreset = NPC_COLORS.find((c) => c.id === data.color) || null;
   const branchValue = data.branchValue || null;
+  const textValue = data.text || '';
 
   const customCardStyle = colorPreset
     ? { borderColor: colorPreset.border, backgroundColor: colorPreset.bg }
@@ -54,9 +63,10 @@ export function NpcNode({ id, data }) {
         <textarea
           className="node-textarea nodrag"
           placeholder="Текст реплики персонажа..."
-          value={data.text || ''}
+          value={textValue}
           onChange={(e) => data.onChange(id, 'text', e.target.value)}
         />
+        <div style={charCountStyle}>{textValue.length} симв.</div>
       </div>
       <Handle type="source" position={Position.Bottom} />
     </div>
@@ -64,6 +74,8 @@ export function NpcNode({ id, data }) {
 }
 
 export function PlayerNode({ id, data }) {
+  const textValue = data.text || '';
+
   return (
     <div className={`custom-node player-node ${data.isSearchMatch ? 'search-match' : ''}`}>
       <Handle type="target" position={Position.Top} />
@@ -82,9 +94,10 @@ export function PlayerNode({ id, data }) {
         <textarea
           className="node-textarea nodrag"
           placeholder="Вариант ответа игрока..."
-          value={data.text || ''}
+          value={textValue}
           onChange={(e) => data.onChange(id, 'text', e.target.value)}
         />
+        <div style={charCountStyle}>{textValue.length} симв.</div>
       </div>
       <Handle type="source" position={Position.Bottom} />
     </div>
