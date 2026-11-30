@@ -247,4 +247,35 @@ export async function moveDialogueToTrash(fileOrName, token) {
   }
 }
 
+export async function fetchFileCommitDates(fileName, token) {
+  const cleanName = extractFileName(fileName);
+  const filePath = `${GITHUB_CONFIG.FOLDER}/${cleanName}`;
+  const url = `${GITHUB_CONFIG.PROTOCOL}/${GITHUB_CONFIG.HOST}/repos/${GITHUB_CONFIG.OWNER}/${GITHUB_CONFIG.REPO}/commits?path=${encodeURIComponent(filePath)}&per_page=100`;
+
+  const res = await fetch(url, {
+    method: 'GET',
+    headers: buildHeaders(token),
+  });
+
+  if (!res.ok) {
+    return { createdAt: null, updatedAt: null };
+  }
+
+  const commits = await res.json();
+  if (!Array.isArray(commits) || commits.length === 0) {
+    return { createdAt: null, updatedAt: null };
+  }
+
+  const latestDate = commits[0]?.commit?.committer?.date || commits[0]?.commit?.author?.date || null;
+  const oldestCommit = commits[commits.length - 1];
+  const createdDate =
+    oldestCommit?.commit?.committer?.date || oldestCommit?.commit?.author?.date || latestDate;
+
+  return {
+    createdAt: createdDate,
+    updatedAt: latestDate,
+  };
+}
+
+
 export { fetchPatternsHub, savePatternToHub } from './patternsHubApi';
