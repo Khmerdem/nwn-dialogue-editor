@@ -183,7 +183,7 @@ export function MainMenu({
           </button>
           <input
             type="file"
-            accept={GITHUB_CONFIG.FILE_EXTENSION}
+            accept=".json,.dlg"
             ref={fileInputRef}
             style={{ display: 'none' }}
             onChange={onImportPc}
