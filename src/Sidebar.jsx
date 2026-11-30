@@ -12,6 +12,7 @@ import {
   MessageSquare,
   ChevronDown,
   ChevronRight,
+  Link2,
 } from 'lucide-react';
 import { CANVAS_CONFIG } from './constants';
 import { TokensPanel } from './TokensPanel';
@@ -31,6 +32,7 @@ export function Sidebar({
   onAddNpc,
   onAddPlayer,
   onAddComment,
+  onAddLink,
   patterns,
   onOpenHub,
   onRemovePattern,
@@ -125,6 +127,13 @@ export function Sidebar({
               onClick={onAddComment}
             >
               <MessageSquare size={15} color={CANVAS_CONFIG.COMMENT_MINIMAP_COLOR} /> Комментарий
+            </button>
+            <button
+              className="btn"
+              style={{ borderColor: '#0284c7', color: '#7dd3fc' }}
+              onClick={onAddLink}
+            >
+              <Link2 size={15} color={CANVAS_CONFIG.LINK_MINIMAP_COLOR} /> Ссылка
             </button>
           </div>
         )}
