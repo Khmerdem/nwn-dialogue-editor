@@ -1,18 +1,15 @@
 import { useState, useEffect, useCallback } from 'react';
-import { GITHUB_CONFIG, STORAGE_KEYS, AUTOSAVE_CONFIG } from './constants';
-import { normalizeFileName } from './githubApi';
+import { STORAGE_KEYS, GITHUB_CONFIG } from './constants';
+import { parseDlgFileToDialogue } from './dlgImporter';
 
 export const getStoredJson = (key, fallback) => {
   try {
-    const saved = localStorage.getItem(key);
-    return saved ? JSON.parse(saved) : fallback;
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
   } catch {
     return fallback;
   }
 };
-
-const formatTime = (date) =>
-  date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
 
 export function useDialogueStorage({
   isEditorScreen,
@@ -24,70 +21,85 @@ export function useDialogueStorage({
 }) {
   const [lastLocalSave, setLastLocalSave] = useState(null);
 
-  const clearDraft = useCallback(() => {
-    localStorage.removeItem(STORAGE_KEYS.AUTOSAVE_DRAFT);
-    setLastLocalSave(null);
-  }, []);
-
-  // Проверка наличия несохраненного черновика при открытии сайта
   useEffect(() => {
-    const draft = getStoredJson(STORAGE_KEYS.AUTOSAVE_DRAFT, null);
-    if (draft && (draft.nodes?.length > 0 || draft.edges?.length > 0)) {
-      const shouldRestore = window.confirm(
-        `Найден несохраненный локальный черновик «${draft.title || GITHUB_CONFIG.DEFAULT_FILENAME}». Восстановить его?`
-      );
-      if (shouldRestore) {
-        applyDialogueData(draft);
-        setHasUnsavedChanges(true);
-        onRestoreSuccess();
-      } else {
-        clearDraft();
-      }
+    const savedDraft = getStoredJson(STORAGE_KEYS.DRAFT, null);
+    if (savedDraft && savedDraft.nodes && savedDraft.nodes.length > 0) {
+      applyDialogueData(savedDraft);
+      onRestoreSuccess();
     }
-  }, [applyDialogueData, setHasUnsavedChanges, onRestoreSuccess, clearDraft]);
+  }, [applyDialogueData, onRestoreSuccess]);
 
-  // Автосохранение черновика в браузер через 2 секунды после правок
   useEffect(() => {
     if (!isEditorScreen || !hasUnsavedChanges) return undefined;
 
     const timer = setTimeout(() => {
-      localStorage.setItem(STORAGE_KEYS.AUTOSAVE_DRAFT, JSON.stringify(buildPayload()));
-      setLastLocalSave(formatTime(new Date()));
-    }, AUTOSAVE_CONFIG.LOCAL_DEBOUNCE_MS);
+      try {
+        localStorage.setItem(STORAGE_KEYS.DRAFT, JSON.stringify(buildPayload()));
+        setHasUnsavedChanges(false);
+        setLastLocalSave(
+          new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+        );
+      } catch (err) {
+        console.warn('Не удалось сохранить локальный черновик:', err);
+      }
+    }, 600);
 
     return () => clearTimeout(timer);
-  }, [isEditorScreen, hasUnsavedChanges, buildPayload]);
+  }, [isEditorScreen, hasUnsavedChanges, buildPayload, setHasUnsavedChanges]);
 
-  const downloadToPc = (dialogueTitle) => {
-    const blob = new Blob([JSON.stringify(buildPayload(), null, 2)], {
-      type: 'application/json',
-    });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = normalizeFileName(dialogueTitle);
-    a.click();
-    URL.revokeObjectURL(url);
-  };
+  const clearDraft = useCallback(() => {
+    localStorage.removeItem(STORAGE_KEYS.DRAFT);
+    setLastLocalSave(null);
+  }, []);
 
-  const importFromPc = (file, onSuccess) => {
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = (event) => {
-      try {
-        const parsed = JSON.parse(event.target.result);
-        if (!parsed.title) {
-          parsed.title = file.name.replace(/\.json$/i, '');
+  const downloadToPc = useCallback(
+    (dialogueTitle) => {
+      const payload = buildPayload();
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const cleanName = (dialogueTitle || GITHUB_CONFIG.DEFAULT_FILENAME)
+        .trim()
+        .replace(/\.json$/i, '');
+      a.href = url;
+      a.download = `${cleanName || GITHUB_CONFIG.DEFAULT_FILENAME}${GITHUB_CONFIG.FILE_EXTENSION}`;
+      a.click();
+      URL.revokeObjectURL(url);
+    },
+    [buildPayload]
+  );
+
+  const importFromPc = useCallback(
+    async (file, onSuccess) => {
+      if (!file) return;
+
+      if (file.name.toLowerCase().endsWith('.dlg')) {
+        try {
+          const parsedDialogue = await parseDlgFileToDialogue(file);
+          applyDialogueData(parsedDialogue);
+          clearDraft();
+          if (onSuccess) onSuccess();
+        } catch (err) {
+          alert(`Ошибка конвертации .dlg файла: ${err.message}`);
         }
-        applyDialogueData(parsed);
-        clearDraft();
-        onSuccess();
-      } catch {
-        alert('Ошибка чтения JSON файла!');
+        return;
       }
-    };
-    reader.readAsText(file);
-  };
+
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        try {
+          const parsed = JSON.parse(event.target.result);
+          applyDialogueData(parsed);
+          clearDraft();
+          if (onSuccess) onSuccess();
+        } catch {
+          alert('Ошибка: Выбранный файл не является корректным JSON или DLG диалогом!');
+        }
+      };
+      reader.readAsText(file);
+    },
+    [applyDialogueData, clearDraft]
+  );
 
   return {
     lastLocalSave,
