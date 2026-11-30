@@ -1,0 +1,260 @@
+{
+  "title": "garkin",
+  "updatedAt": "2026-11-30T12:30:46.662Z",
+  "patterns": [
+    {
+      "id": "pat_1795976445397",
+      "charName": "Геркан",
+      "charTag": "GERKAN"
+    }
+  ],
+  "tokens": {
+    "general": [
+      "<Boy/Girl>",
+      "<boy/girl>",
+      "<Brother/Sister>",
+      "<brother/sister>",
+      "<Class>",
+      "<class>",
+      "<Day/Night>",
+      "<day/night>",
+      "<FirstName>",
+      "<FullName>",
+      "<GameMonth>",
+      "<GameTime>",
+      "<GameYear>",
+      "<Good/Evil>",
+      "<good/evil>",
+      "<He/She>",
+      "<he/she>",
+      "<Him/Her>",
+      "<him/her>",
+      "<His/Her>",
+      "<his/hers>",
+      "<Lad/Lass>",
+      "<Lord/Lady>",
+      "<lord/lady>",
+      "<Male/Female>",
+      "<male/female>",
+      "<Man/Woman>",
+      "<man/woman>",
+      "<Master/Mistress>",
+      "<master/mistress>",
+      "<QuarterDay>",
+      "<quarterday>",
+      "<Race>",
+      "<race>",
+      "<Sir/Madam>",
+      "<sir/madam>",
+      "<StartAction>",
+      "<StartCheck>",
+      "<StartHighlight>",
+      "</Start>",
+      "<bitch/bastard>"
+    ],
+    "skill": [
+      "<CUSTOM3103>[Сочувствие животным]</Start>",
+      "<CUSTOM3103>[Оценка]</Start>",
+      "<CUSTOM3103>[Обман]</Start>",
+      "<CUSTOM3103>[Концетрация]</Start>",
+      "<CUSTOM3103>[Создание брони]</Start>",
+      "<CUSTOM3103>[Изготовление ловушек]</Start>",
+      "<CUSTOM3103>[Создание оружия]</Start>",
+      "<CUSTOM3103>[Обезвреживание ловушек]</Start>",
+      "<CUSTOM3103>[Дисциплина]</Start>",
+      "<CUSTOM3103>[Лечение]</Start>",
+      "<CUSTOM3103>[Маскировка]</Start>",
+      "<CUSTOM3103>[Запугивание]</Start>",
+      "<CUSTOM3103>[Тонкий слух]</Start>",
+      "<CUSTOM3103>[Знание]</Start>",
+      "<CUSTOM3103>[Тихое передвижение]</Start>",
+      "<CUSTOM3103>[Взлом замков]</Start>",
+      "<CUSTOM3103>[Парирование]</Start>",
+      "<CUSTOM3103>[Артистизм]</Start>",
+      "<CUSTOM3103>[Убеждение]</Start>",
+      "<CUSTOM3103>[Карманное воровство]</Start>",
+      "<CUSTOM3103>[Верховая езда]</Start>",
+      "<CUSTOM3103>[Поиск]</Start>",
+      "<CUSTOM3103>[Установка ловушек]</Start>",
+      "<CUSTOM3103>[Колдовство]</Start>",
+      "<CUSTOM3103>[Выслеживание]</Start>",
+      "<CUSTOM3103>[Насмешка]</Start>",
+      "<CUSTOM3103>[Акробатика]</Start>",
+      "<CUSTOM3103>[Использование магических устройств]</Start>"
+    ],
+    "ability": [
+      "<CUSTOM3103>[Сила]</Start>",
+      "<CUSTOM3103>[Ловкость]</Start>",
+      "<CUSTOM3103>[Телосложение]</Start>",
+      "<CUSTOM3103>[Интеллект]</Start>",
+      "<CUSTOM3103>[Мудрость]</Start>",
+      "<CUSTOM3103>[Харизма]</Start>"
+    ],
+    "spell": [
+      "[Spell: Magic Missile]",
+      "[Spell: Charm Person]",
+      "[Spell: Detect Magic]"
+    ],
+    "result": [
+      "<StartAction>[Успех]</Start>",
+      "<StartCheck>[Провал]</Start>"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "node_1796041740206",
+      "type": "npc",
+      "position": {
+        "x": 757.1468678071823,
+        "y": 262.3370207153151
+      },
+      "data": {
+        "charName": "Геркан",
+        "charTag": "GERKAN",
+        "text": "Пи пи пи?",
+        "branchValue": "1"
+      }
+    },
+    {
+      "id": "node_1796041754438",
+      "type": "player",
+      "position": {
+        "x": 436.54238407412265,
+        "y": 519.067211446497
+      },
+      "data": {
+        "condition": "",
+        "text": "Мяу мяу мяу!"
+      }
+    },
+    {
+      "id": "node_1796041770318",
+      "type": "npc",
+      "position": {
+        "x": 431.4277392219458,
+        "y": 802.013122161668
+      },
+      "data": {
+        "charName": "Геркан",
+        "charTag": "GERKAN",
+        "text": "Пи!.."
+      }
+    },
+    {
+      "id": "node_1796041787734",
+      "type": "player",
+      "position": {
+        "x": 833.6782675721231,
+        "y": 534.5559377553232
+      },
+      "data": {
+        "condition": "",
+        "text": "Мясо!.."
+      }
+    },
+    {
+      "id": "node_1796041805389",
+      "type": "npc",
+      "position": {
+        "x": 850.5619116445537,
+        "y": 791.2128438618458
+      },
+      "data": {
+        "charName": "Геркан",
+        "charTag": "GERKAN",
+        "text": "Пи?.."
+      }
+    },
+    {
+      "id": "node_1796041818366",
+      "type": "link",
+      "position": {
+        "x": 864.8836440724307,
+        "y": 1047.7807293956303
+      },
+      "data": {
+        "text": "",
+        "links": [
+          "garkin#node_1796041754438"
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "node_1796041740206",
+      "target": "node_1796041754438",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796041740206-node_1796041754438"
+    },
+    {
+      "source": "node_1796041754438",
+      "target": "node_1796041770318",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796041754438-node_1796041770318"
+    },
+    {
+      "source": "node_1796041787734",
+      "target": "node_1796041805389",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796041787734-node_1796041805389"
+    },
+    {
+      "source": "node_1796041805389",
+      "target": "node_1796041818366",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796041805389-node_1796041818366"
+    },
+    {
+      "source": "node_1796041740206",
+      "target": "node_1796041787734",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796041740206-node_1796041787734"
+    }
+  ]
+}
