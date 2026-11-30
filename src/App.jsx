@@ -30,6 +30,7 @@ import { computeAutoLayout } from './autoLayout';
 import { useDialogueStorage, getStoredJson } from './useDialogueStorage';
 import { useCanvasClipboard } from './useCanvasClipboard';
 import { useCloudSync } from './useCloudSync';
+import { exportDialogueToDlg } from './dlgExporter';
 
 const SCREENS = {
   MENU: 'menu',
@@ -370,6 +371,7 @@ export default function App() {
           if (await saveCloud(false)) setHasUnsavedChanges(false);
         }}
         onDownloadPc={() => downloadToPc(dialogueTitle)}
+        onExportDlg={() => exportDialogueToDlg(dialogueTitle, nodes, edges)}
         lastLocalSave={lastLocalSave}
         hasUnsavedChanges={hasUnsavedChanges}
         onAddNpc={(charName = '', charTag = '') =>
