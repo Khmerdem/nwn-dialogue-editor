@@ -1,0 +1,283 @@
+{
+  "title": "npc_dialogue_01",
+  "updatedAt": "2026-11-30T01:52:13.242Z",
+  "patterns": [],
+  "tokens": {
+    "general": [
+      "<Boy/Girl>",
+      "<boy/girl>",
+      "<Brother/Sister>",
+      "<brother/sister>",
+      "<Class>",
+      "<class>",
+      "<Day/Night>",
+      "<day/night>",
+      "<FirstName>",
+      "<FullName>",
+      "<GameMonth>",
+      "<GameTime>",
+      "<GameYear>",
+      "<Good/Evil>",
+      "<good/evil>",
+      "<He/She>",
+      "<he/she>",
+      "<Him/Her>",
+      "<him/her>",
+      "<His/Her>",
+      "<his/hers>",
+      "<Lad/Lass>",
+      "<Lord/Lady>",
+      "<lord/lady>",
+      "<Male/Female>",
+      "<male/female>",
+      "<Man/Woman>",
+      "<man/woman>",
+      "<Master/Mistress>",
+      "<master/mistress>",
+      "<QuarterDay>",
+      "<quarterday>",
+      "<Race>",
+      "<race>",
+      "<Sir/Madam>",
+      "<sir/madam>",
+      "<StartAction>",
+      "<StartCheck>",
+      "<StartHighlight>",
+      "</Start>",
+      "<bitch/bastard>"
+    ],
+    "skill": [
+      "<CUSTOM3103>[Сочувствие животным]</Start>",
+      "<CUSTOM3103>[Оценка]</Start>",
+      "<CUSTOM3103>[Обман]</Start>",
+      "<CUSTOM3103>[Концетрация]</Start>",
+      "<CUSTOM3103>[Создание брони]</Start>",
+      "<CUSTOM3103>[Изготовление ловушек]</Start>",
+      "<CUSTOM3103>[Создание оружия]</Start>",
+      "<CUSTOM3103>[Обезвреживание ловушек]</Start>",
+      "<CUSTOM3103>[Дисциплина]</Start>",
+      "<CUSTOM3103>[Лечение]</Start>",
+      "<CUSTOM3103>[Маскировка]</Start>",
+      "<CUSTOM3103>[Запугивание]</Start>",
+      "<CUSTOM3103>[Тонкий слух]</Start>",
+      "<CUSTOM3103>[Знание]</Start>",
+      "<CUSTOM3103>[Тихое передвижение]</Start>",
+      "<CUSTOM3103>[Взлом замков]</Start>",
+      "<CUSTOM3103>[Парирование]</Start>",
+      "<CUSTOM3103>[Артистизм]</Start>",
+      "<CUSTOM3103>[Убеждение]</Start>",
+      "<CUSTOM3103>[Карманное воровство]</Start>",
+      "<CUSTOM3103>[Верховая езда]</Start>",
+      "<CUSTOM3103>[Поиск]</Start>",
+      "<CUSTOM3103>[Установка ловушек]</Start>",
+      "<CUSTOM3103>[Колдовство]</Start>",
+      "<CUSTOM3103>[Выслеживание]</Start>",
+      "<CUSTOM3103>[Насмешка]</Start>",
+      "<CUSTOM3103>[Акробатика]</Start>",
+      "<CUSTOM3103>[Использование магических устройств]</Start>"
+    ],
+    "ability": [
+      "<CUSTOM3103>[Сила]</Start>",
+      "<CUSTOM3103>[Ловкость]</Start>",
+      "<CUSTOM3103>[Телосложение]</Start>",
+      "<CUSTOM3103>[Интеллект]</Start>",
+      "<CUSTOM3103>[Мудрость]</Start>",
+      "<CUSTOM3103>[Харизма]</Start>"
+    ],
+    "spell": [
+      "[Spell: Magic Missile]",
+      "[Spell: Charm Person]",
+      "[Spell: Detect Magic]"
+    ],
+    "result": [
+      "<StartAction>[Успех]</Start>",
+      "<StartCheck>[Провал]</Start>"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "node_1796002026057",
+      "type": "npc",
+      "position": {
+        "x": 317.50198463596877,
+        "y": 100.29345345929971
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": "",
+        "branchValue": "1"
+      }
+    },
+    {
+      "id": "node_1796002044770",
+      "type": "player",
+      "position": {
+        "x": 132.75371716026797,
+        "y": 335.34904882680485
+      },
+      "data": {
+        "condition": "",
+        "text": ""
+      }
+    },
+    {
+      "id": "node_1796002052802",
+      "type": "npc",
+      "position": {
+        "x": 74.35505802748304,
+        "y": 562.3756498945454
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": ""
+      }
+    },
+    {
+      "id": "node_1796002060282",
+      "type": "player",
+      "position": {
+        "x": 515.9514849368459,
+        "y": 348.10281256847435
+      },
+      "data": {
+        "condition": "",
+        "text": ""
+      }
+    },
+    {
+      "id": "node_1796002066370",
+      "type": "npc",
+      "position": {
+        "x": 520.588050321767,
+        "y": 573.6301701193913
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": ""
+      }
+    },
+    {
+      "id": "node_1796002080505",
+      "type": "link",
+      "position": {
+        "x": 65.86795084233333,
+        "y": 808.3612402577388
+      },
+      "data": {
+        "text": "",
+        "links": [
+          "npc_dialogue_01#node_1796002060282"
+        ]
+      }
+    },
+    {
+      "id": "node_1796002103442",
+      "type": "link",
+      "position": {
+        "x": 537.5003031738045,
+        "y": 812.2131482547148
+      },
+      "data": {
+        "text": "",
+        "links": [
+          "npc_dialogue_01#node_1796002044770"
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "node_1796002026057",
+      "target": "node_1796002044770",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796002026057-node_1796002044770"
+    },
+    {
+      "source": "node_1796002044770",
+      "target": "node_1796002052802",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796002044770-node_1796002052802"
+    },
+    {
+      "source": "node_1796002026057",
+      "target": "node_1796002060282",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796002026057-node_1796002060282"
+    },
+    {
+      "source": "node_1796002060282",
+      "target": "node_1796002066370",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796002060282-node_1796002066370"
+    },
+    {
+      "source": "node_1796002052802",
+      "target": "node_1796002080505",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796002052802-node_1796002080505"
+    },
+    {
+      "source": "node_1796002066370",
+      "target": "node_1796002103442",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796002066370-node_1796002103442"
+    }
+  ]
+}
