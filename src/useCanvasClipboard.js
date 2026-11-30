@@ -1,8 +1,18 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useCallback } from 'react';
 import { MarkerType } from '@xyflow/react';
 import { CANVAS_CONFIG } from './constants';
 
 const PASTE_OFFSET = 40;
+
+const cloneNodeData = (data) => ({
+  charName: data.charName,
+  charTag: data.charTag,
+  condition: data.condition,
+  text: data.text,
+  color: data.color,
+  branchValue: data.branchValue,
+  links: Array.isArray(data.links) ? [...data.links] : undefined,
+});
 
 export function useCanvasClipboard({
   isActive,
@@ -15,52 +25,55 @@ export function useCanvasClipboard({
 }) {
   const clipboardRef = useRef({ nodes: [], edges: [] });
 
+  const copyOrCutSelection = useCallback(
+    (isCut, explicitNodeId = null) => {
+      const targetNodes = explicitNodeId
+        ? nodes.filter((n) => n.id === explicitNodeId || n.selected)
+        : nodes.filter((n) => n.selected);
+
+      if (targetNodes.length === 0) return;
+
+      const selectedIds = new Set(targetNodes.map((n) => n.id));
+      const selectedEdges = edges.filter(
+        (edge) => selectedIds.has(edge.source) && selectedIds.has(edge.target)
+      );
+
+      clipboardRef.current = {
+        nodes: targetNodes.map((n) => ({
+          ...n,
+          data: cloneNodeData(n.data),
+        })),
+        edges: selectedEdges.map((edge) => ({ ...edge })),
+      };
+
+      if (isCut) {
+        setNodes((nds) => nds.filter((n) => !selectedIds.has(n.id)));
+        setEdges((eds) =>
+          eds.filter((edge) => !selectedIds.has(edge.source) && !selectedIds.has(edge.target))
+        );
+        setHasUnsavedChanges(true);
+      }
+    },
+    [nodes, edges, setNodes, setEdges, setHasUnsavedChanges]
+  );
+
   useEffect(() => {
     if (!isActive) return undefined;
 
     const handleKeyDown = (e) => {
-      // Не перехватываем Ctrl+C/V/X, если пользователь печатает текст внутри карточки или поля ввода
       const tag = document.activeElement?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-
       if (!(e.ctrlKey || e.metaKey)) return;
 
       const key = e.key.toLowerCase();
 
-      // Копирование (Ctrl + C) или Вырезание (Ctrl + X)
       if (key === 'c' || key === 'x') {
         const selectedNodes = nodes.filter((n) => n.selected);
         if (selectedNodes.length === 0) return;
-
         e.preventDefault();
-        const selectedIds = new Set(selectedNodes.map((n) => n.id));
-        const selectedEdges = edges.filter(
-          (edge) => selectedIds.has(edge.source) && selectedIds.has(edge.target)
-        );
-
-        clipboardRef.current = {
-          nodes: selectedNodes.map((n) => ({
-            ...n,
-            data: {
-              charName: n.data.charName,
-              charTag: n.data.charTag,
-              condition: n.data.condition,
-              text: n.data.text,
-            },
-          })),
-          edges: selectedEdges.map((edge) => ({ ...edge })),
-        };
-
-        if (key === 'x') {
-          setNodes((nds) => nds.filter((n) => !selectedIds.has(n.id)));
-          setEdges((eds) =>
-            eds.filter((edge) => !selectedIds.has(edge.source) && !selectedIds.has(edge.target))
-          );
-          setHasUnsavedChanges(true);
-        }
+        copyOrCutSelection(key === 'x');
       }
 
-      // Вставка (Ctrl + V)
       if (key === 'v') {
         const { nodes: copiedNodes, edges: copiedEdges } = clipboardRef.current;
         if (copiedNodes.length === 0) return;
@@ -96,7 +109,6 @@ export function useCanvasClipboard({
           markerEnd: { type: MarkerType.ArrowClosed, color: CANVAS_CONFIG.EDGE_COLOR },
         }));
 
-        // Сдвигаем буфер еще чуть дальше, чтобы повторный Ctrl+V не накладывался ровно поверх
         clipboardRef.current = {
           nodes: rawNewNodes,
           edges: newEdges,
@@ -110,5 +122,10 @@ export function useCanvasClipboard({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isActive, nodes, edges, setNodes, setEdges, attachNodeCallbacks, setHasUnsavedChanges]);
+  }, [isActive, nodes, copyOrCutSelection, setNodes, setEdges, attachNodeCallbacks, setHasUnsavedChanges]);
+
+  return {
+    copyNodeById: (nodeId) => copyOrCutSelection(false, nodeId),
+    cutNodeById: (nodeId) => copyOrCutSelection(true, nodeId),
+  };
 }
