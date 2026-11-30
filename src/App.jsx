@@ -31,6 +31,7 @@ import { Sidebar } from './Sidebar';
 import { PatternsHubModal } from './PatternsHubModal';
 import { CanvasToolbar, TOOL_MODES } from './CanvasToolbar';
 import { NodeSearchBar } from './NodeSearchBar';
+import { NodeContextMenu } from './NodeContextMenu';
 import { computeAutoLayout } from './autoLayout';
 import { useDialogueStorage, getStoredJson } from './useDialogueStorage';
 import { useCanvasClipboard } from './useCanvasClipboard';
@@ -58,6 +59,7 @@ export default function App() {
   const [toolMode, setToolMode] = useState(TOOL_MODES.SELECT);
   const [isCanvasLocked, setIsCanvasLocked] = useState(false);
   const [searchMatchIds, setSearchMatchIds] = useState(() => new Set());
+  const [contextMenu, setContextMenu] = useState(null);
 
   const [patterns, setPatterns] = useState(DEFAULT_PATTERNS);
   const [tokensByCategory, setTokensByCategory] = useState(() =>
@@ -163,10 +165,9 @@ export default function App() {
         data: {
           ...node.data,
           onChange: handleNodeDataChange,
-          onSavePattern: handleSavePattern,
         },
       })),
-    [handleNodeDataChange, handleSavePattern]
+    [handleNodeDataChange]
   );
 
   const handleNodesChangeWrapped = useCallback(
@@ -234,6 +235,9 @@ export default function App() {
           charTag: data.charTag,
           condition: data.condition,
           text: data.text,
+          color: data.color,
+          branchValue: data.branchValue,
+          links: data.links,
         },
       })),
       edges,
@@ -264,7 +268,7 @@ export default function App() {
     onRestoreSuccess: handleRestoreSuccess,
   });
 
-  useCanvasClipboard({
+  const { copyNodeById, cutNodeById } = useCanvasClipboard({
     isActive: screen === SCREENS.EDITOR && !isCanvasLocked,
     nodes,
     edges,
@@ -273,6 +277,29 @@ export default function App() {
     attachNodeCallbacks,
     setHasUnsavedChanges,
   });
+
+  const handleToggleBranchValue = (nodeId, valueId) => {
+    setHasUnsavedChanges(true);
+    setNodes((nds) =>
+      nds.map((node) => {
+        if (node.id !== nodeId) return node;
+        const nextVal = node.data.branchValue === valueId ? null : valueId;
+        return { ...node, data: { ...node.data, branchValue: nextVal } };
+      })
+    );
+  };
+
+  const handleCopyNodeLink = (node) => {
+    const cleanTitle = (dialogueTitle || GITHUB_CONFIG.DEFAULT_FILENAME).trim();
+    const linkString = `${cleanTitle}#${node.id}`;
+    navigator.clipboard.writeText(linkString).catch(() => {});
+  };
+
+  const handleDeleteNodeById = (nodeId) => {
+    setHasUnsavedChanges(true);
+    setNodes((nds) => nds.filter((n) => n.id !== nodeId));
+    setEdges((eds) => eds.filter((edge) => edge.source !== nodeId && edge.target !== nodeId));
+  };
 
   const decoratedNodes = useMemo(
     () =>
@@ -285,7 +312,6 @@ export default function App() {
       })),
     [nodes, searchMatchIds]
   );
-
   const handleOpenHub = async () => {
     setIsHubOpen(true);
     setIsHubLoading(true);
@@ -381,8 +407,10 @@ export default function App() {
       />
     );
   }
-
   const isSelectMode = toolMode === TOOL_MODES.SELECT;
+  const activeContextNode = contextMenu
+    ? nodes.find((n) => n.id === contextMenu.nodeId) || null
+    : null;
 
   return (
     <div className="app-layout">
@@ -405,7 +433,6 @@ export default function App() {
           createNode(NODE_TYPES.NPC, CANVAS_CONFIG.NPC_START_X, CANVAS_CONFIG.NPC_START_Y, {
             charName,
             charTag,
-            onSavePattern: handleSavePattern,
           })
         }
         onAddPlayer={() =>
@@ -415,6 +442,11 @@ export default function App() {
         }
         onAddComment={() =>
           createNode(NODE_TYPES.COMMENT, CANVAS_CONFIG.COMMENT_START_X, CANVAS_CONFIG.COMMENT_START_Y)
+        }
+        onAddLink={() =>
+          createNode(NODE_TYPES.LINK, CANVAS_CONFIG.LINK_START_X, CANVAS_CONFIG.LINK_START_Y, {
+            links: [''],
+          })
         }
         patterns={patterns}
         onOpenHub={handleOpenHub}
@@ -438,6 +470,16 @@ export default function App() {
           onNodesChange={handleNodesChangeWrapped}
           onEdgesChange={handleEdgesChangeWrapped}
           onConnect={onConnect}
+          onNodeContextMenu={(e, node) => {
+            e.preventDefault();
+            if (isCanvasLocked) return;
+            setContextMenu({ nodeId: node.id, x: e.clientX, y: e.clientY });
+          }}
+          onPaneClick={() => setContextMenu(null)}
+          onPaneContextMenu={(e) => {
+            e.preventDefault();
+            setContextMenu(null);
+          }}
           nodeTypes={NODE_COMPONENTS}
           selectionOnDrag={isSelectMode}
           selectionMode={SelectionMode.Partial}
@@ -460,12 +502,26 @@ export default function App() {
             nodeColor={(n) => {
               if (n.type === NODE_TYPES.PLAYER) return CANVAS_CONFIG.PLAYER_MINIMAP_COLOR;
               if (n.type === NODE_TYPES.COMMENT) return CANVAS_CONFIG.COMMENT_MINIMAP_COLOR;
+              if (n.type === NODE_TYPES.LINK) return CANVAS_CONFIG.LINK_MINIMAP_COLOR;
               return CANVAS_CONFIG.NPC_MINIMAP_COLOR;
             }}
             style={{ backgroundColor: CANVAS_CONFIG.MINIMAP_BG }}
           />
         </ReactFlow>
       </main>
+
+      <NodeContextMenu
+        menuState={contextMenu}
+        node={activeContextNode}
+        onClose={() => setContextMenu(null)}
+        onSavePattern={handleSavePattern}
+        onToggleBranchValue={handleToggleBranchValue}
+        onChangeColor={(nodeId, colorId) => handleNodeDataChange(nodeId, 'color', colorId)}
+        onCopyNode={copyNodeById}
+        onCutNode={cutNodeById}
+        onCopyLink={handleCopyNodeLink}
+        onDeleteNode={handleDeleteNodeById}
+      />
 
       <PatternsHubModal
         isOpen={isHubOpen}
