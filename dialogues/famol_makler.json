@@ -1,0 +1,1076 @@
+{
+  "title": "famol_makler",
+  "updatedAt": "2026-11-30T16:32:49.009Z",
+  "patterns": [],
+  "tokens": {
+    "general": [
+      "<Boy/Girl>",
+      "<boy/girl>",
+      "<Brother/Sister>",
+      "<brother/sister>",
+      "<Class>",
+      "<class>",
+      "<Day/Night>",
+      "<day/night>",
+      "<FirstName>",
+      "<FullName>",
+      "<GameMonth>",
+      "<GameTime>",
+      "<GameYear>",
+      "<Good/Evil>",
+      "<good/evil>",
+      "<He/She>",
+      "<he/she>",
+      "<Him/Her>",
+      "<him/her>",
+      "<His/Her>",
+      "<his/hers>",
+      "<Lad/Lass>",
+      "<Lord/Lady>",
+      "<lord/lady>",
+      "<Male/Female>",
+      "<male/female>",
+      "<Man/Woman>",
+      "<man/woman>",
+      "<Master/Mistress>",
+      "<master/mistress>",
+      "<QuarterDay>",
+      "<quarterday>",
+      "<Race>",
+      "<race>",
+      "<Sir/Madam>",
+      "<sir/madam>",
+      "<StartAction>",
+      "<StartCheck>",
+      "<StartHighlight>",
+      "</Start>",
+      "<bitch/bastard>"
+    ],
+    "skill": [
+      "<CUSTOM3103>[Сочувствие животным]</Start>",
+      "<CUSTOM3103>[Оценка]</Start>",
+      "<CUSTOM3103>[Обман]</Start>",
+      "<CUSTOM3103>[Концетрация]</Start>",
+      "<CUSTOM3103>[Создание брони]</Start>",
+      "<CUSTOM3103>[Изготовление ловушек]</Start>",
+      "<CUSTOM3103>[Создание оружия]</Start>",
+      "<CUSTOM3103>[Обезвреживание ловушек]</Start>",
+      "<CUSTOM3103>[Дисциплина]</Start>",
+      "<CUSTOM3103>[Лечение]</Start>",
+      "<CUSTOM3103>[Маскировка]</Start>",
+      "<CUSTOM3103>[Запугивание]</Start>",
+      "<CUSTOM3103>[Тонкий слух]</Start>",
+      "<CUSTOM3103>[Знание]</Start>",
+      "<CUSTOM3103>[Тихое передвижение]</Start>",
+      "<CUSTOM3103>[Взлом замков]</Start>",
+      "<CUSTOM3103>[Парирование]</Start>",
+      "<CUSTOM3103>[Артистизм]</Start>",
+      "<CUSTOM3103>[Убеждение]</Start>",
+      "<CUSTOM3103>[Карманное воровство]</Start>",
+      "<CUSTOM3103>[Верховая езда]</Start>",
+      "<CUSTOM3103>[Поиск]</Start>",
+      "<CUSTOM3103>[Установка ловушек]</Start>",
+      "<CUSTOM3103>[Колдовство]</Start>",
+      "<CUSTOM3103>[Выслеживание]</Start>",
+      "<CUSTOM3103>[Насмешка]</Start>",
+      "<CUSTOM3103>[Акробатика]</Start>",
+      "<CUSTOM3103>[Использование магических устройств]</Start>"
+    ],
+    "ability": [
+      "<CUSTOM3103>[Сила]</Start>",
+      "<CUSTOM3103>[Ловкость]</Start>",
+      "<CUSTOM3103>[Телосложение]</Start>",
+      "<CUSTOM3103>[Интеллект]</Start>",
+      "<CUSTOM3103>[Мудрость]</Start>",
+      "<CUSTOM3103>[Харизма]</Start>"
+    ],
+    "spell": [
+      "[Spell: Magic Missile]",
+      "[Spell: Charm Person]",
+      "[Spell: Detect Magic]"
+    ],
+    "result": [
+      "<StartAction>[Успех]</Start>",
+      "<StartCheck>[Провал]</Start>"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "node_e_0",
+      "type": "npc",
+      "position": {
+        "x": 665,
+        "y": 80
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": "Здравствуйте! Что вас интересует, покупка, аренда, строительство?",
+        "branchValue": "1"
+      }
+    },
+    {
+      "id": "node_r_0",
+      "type": "player",
+      "position": {
+        "x": 665,
+        "y": 337
+      },
+      "data": {
+        "condition": "",
+        "text": "Мы пришли чтобы задать несколько вопросов."
+      }
+    },
+    {
+      "id": "node_e_1",
+      "type": "npc",
+      "position": {
+        "x": 665,
+        "y": 594
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": "Вы хотите узнать о возможности разместить мастерскую или лавку? Превосходно! У меня есть и такие варианты.",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_r_1",
+      "type": "player",
+      "position": {
+        "x": 665,
+        "y": 879
+      },
+      "data": {
+        "condition": "",
+        "text": "Выслушайте. Недавно к вам обращалась девушка для аренды жилья. Её звали Аселия."
+      }
+    },
+    {
+      "id": "node_e_2",
+      "type": "npc",
+      "position": {
+        "x": 665,
+        "y": 1145
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": "А, что-то случилось? Я не помню такой.",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_r_2",
+      "type": "player",
+      "position": {
+        "x": 665,
+        "y": 1402
+      },
+      "data": {
+        "condition": "",
+        "text": ""
+      }
+    },
+    {
+      "id": "node_e_5",
+      "type": "npc",
+      "position": {
+        "x": 470,
+        "y": 1659
+      },
+      "data": {
+        "charName": "",
+        "charTag": "MARKUS",
+        "text": "Начинается... Кален мёртв. Ты в безопасности, гражданин.",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_e_6",
+      "type": "npc",
+      "position": {
+        "x": 470,
+        "y": 1916
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": "Какой кошмар! То есть я хотел сказать, да, я расскажу вам всё, что вы хотите знать?",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_r_5",
+      "type": "player",
+      "position": {
+        "x": 470,
+        "y": 2182
+      },
+      "data": {
+        "condition": "",
+        "text": "Когда вы видели ее в последний раз?"
+      }
+    },
+    {
+      "id": "node_e_7",
+      "type": "npc",
+      "position": {
+        "x": 470,
+        "y": 2439
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": "Это был вечер. Она пришла со своей подругой. Как же её звали. Сейчас посмотрю в записную книжку... Да! Аргена, кажется она тоже была жрицей любви.",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_e_8",
+      "type": "npc",
+      "position": {
+        "x": 470,
+        "y": 2743
+      },
+      "data": {
+        "charName": "",
+        "charTag": "MARKUS",
+        "text": "Она была не одна?!",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_e_9",
+      "type": "npc",
+      "position": {
+        "x": 470,
+        "y": 3000
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": "Да, она приходила с подругой. Я предложил им снять один домик на двоих.",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_r_8",
+      "type": "player",
+      "position": {
+        "x": 470,
+        "y": 3266
+      },
+      "data": {
+        "condition": "",
+        "text": "Они упоминали куда пойдут?"
+      }
+    },
+    {
+      "id": "node_e_10",
+      "type": "npc",
+      "position": {
+        "x": 470,
+        "y": 3523
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": "Нет. Ничего определённого.",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_r_17",
+      "type": "player",
+      "position": {
+        "x": 80,
+        "y": 3780
+      },
+      "data": {
+        "condition": "",
+        "text": "Вам известно что-то об убийце из портового района?"
+      }
+    },
+    {
+      "id": "node_e_18",
+      "type": "npc",
+      "position": {
+        "x": 80,
+        "y": 4037
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": "Я слышал, что он нападает ночью. И на молодых женщин. Кто-то поговаривает, что он злобный дух, но я не верю в эти россказни. Но купил обереги своим подругам на всякий случай. Как там Аселия?",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_e_19",
+      "type": "npc",
+      "position": {
+        "x": 80,
+        "y": 4360
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": "Ей оберег уже не нужен, спасибо.",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_r_16",
+      "type": "player",
+      "position": {
+        "x": 470,
+        "y": 3780
+      },
+      "data": {
+        "condition": "",
+        "text": "Она говорила вам что-то, что может быть для нас полезным?"
+      }
+    },
+    {
+      "id": "node_e_17",
+      "type": "npc",
+      "position": {
+        "x": 470,
+        "y": 4037
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": "Она упоминала, что раньше жила с каким-то молодым человеком и он её выгнал. Или что-то на подобие.",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_r_9",
+      "type": "player",
+      "position": {
+        "x": 860,
+        "y": 3780
+      },
+      "data": {
+        "condition": "",
+        "text": "Это всё, у меня больше нет вопросов."
+      }
+    },
+    {
+      "id": "node_e_11",
+      "type": "npc",
+      "position": {
+        "x": 860,
+        "y": 4037
+      },
+      "data": {
+        "charName": "",
+        "charTag": "MARKUS",
+        "text": "Вы упомянули, что она приходила не одна. Как выглядела её спутница?",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_e_12",
+      "type": "npc",
+      "position": {
+        "x": 860,
+        "y": 4360
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": "Аргена? Хм, не припомню. Через меня проходит столько людей. Вы знаете я могу сказать, кое-что другое.",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_r_11",
+      "type": "player",
+      "position": {
+        "x": 860,
+        "y": 4626
+      },
+      "data": {
+        "condition": "",
+        "text": "Что же?"
+      }
+    },
+    {
+      "id": "node_e_13",
+      "type": "npc",
+      "position": {
+        "x": 860,
+        "y": 4884
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": "Когда я объяснил им условия они были в восторге и сказали, что хотели бы порекомендовать меня ещё одной своей подруге. Как же её звали... Севилия? Нет... Селиль?..",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_r_12",
+      "type": "player",
+      "position": {
+        "x": 860,
+        "y": 5188
+      },
+      "data": {
+        "condition": "",
+        "text": "Сесиль?"
+      }
+    },
+    {
+      "id": "node_e_14",
+      "type": "npc",
+      "position": {
+        "x": 860,
+        "y": 5445
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": "Точно! Спасибо за подсказку.",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_r_13",
+      "type": "player",
+      "position": {
+        "x": 860,
+        "y": 5702
+      },
+      "data": {
+        "condition": "",
+        "text": "Простите, нам нужно идти. И как можно скорее."
+      }
+    },
+    {
+      "id": "node_e_15",
+      "type": "npc",
+      "position": {
+        "x": 860,
+        "y": 5959
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": "Что? Ах, да, конечно.",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_e_16",
+      "type": "npc",
+      "position": {
+        "x": 860,
+        "y": 6216
+      },
+      "data": {
+        "charName": "",
+        "charTag": "MARKUS",
+        "text": "Что за спешка? Я ещё не всё у него спросил.",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_r_15",
+      "type": "player",
+      "position": {
+        "x": 860,
+        "y": 6473
+      },
+      "data": {
+        "condition": "",
+        "text": "Я знаю где её искать."
+      }
+    },
+    {
+      "id": "node_link_e_17_0",
+      "type": "link",
+      "position": {
+        "x": 470,
+        "y": 4360
+      },
+      "data": {
+        "links": [
+          "famol_makler#node_r_17",
+          "famol_makler#node_r_9"
+        ]
+      }
+    },
+    {
+      "id": "node_link_e_19_0",
+      "type": "link",
+      "position": {
+        "x": 80,
+        "y": 4626
+      },
+      "data": {
+        "links": [
+          "famol_makler#node_r_16",
+          "famol_makler#node_r_9"
+        ]
+      }
+    },
+    {
+      "id": "node_e_3",
+      "type": "npc",
+      "position": {
+        "x": 1250,
+        "y": 1659
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": "Начинается... Кален под арестом. Ты в безопасности, гражданин.",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_e_4",
+      "type": "npc",
+      "position": {
+        "x": 1250,
+        "y": 1916
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": "Эээ, да, я расскажу вам всё, что вы хотите знать?",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_link_e_4_0",
+      "type": "link",
+      "position": {
+        "x": 1250,
+        "y": 2182
+      },
+      "data": {
+        "links": [
+          "famol_makler#node_r_5"
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_imp_1_node_e_16_node_r_15",
+      "source": "node_e_16",
+      "target": "node_r_15",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_2_node_e_15_node_e_16",
+      "source": "node_e_15",
+      "target": "node_e_16",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_3_node_r_13_node_e_15",
+      "source": "node_r_13",
+      "target": "node_e_15",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_4_node_e_14_node_r_13",
+      "source": "node_e_14",
+      "target": "node_r_13",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_5_node_r_12_node_e_14",
+      "source": "node_r_12",
+      "target": "node_e_14",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_6_node_e_13_node_r_12",
+      "source": "node_e_13",
+      "target": "node_r_12",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_7_node_r_11_node_e_13",
+      "source": "node_r_11",
+      "target": "node_e_13",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_8_node_e_12_node_r_11",
+      "source": "node_e_12",
+      "target": "node_r_11",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_9_node_e_11_node_e_12",
+      "source": "node_e_11",
+      "target": "node_e_12",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_10_node_r_9_node_e_11",
+      "source": "node_r_9",
+      "target": "node_e_11",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_11_node_e_17_node_link_e_17_0",
+      "source": "node_e_17",
+      "target": "node_link_e_17_0",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_12_node_r_16_node_e_17",
+      "source": "node_r_16",
+      "target": "node_e_17",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_13_node_e_19_node_link_e_19_0",
+      "source": "node_e_19",
+      "target": "node_link_e_19_0",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_14_node_e_18_node_e_19",
+      "source": "node_e_18",
+      "target": "node_e_19",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_15_node_r_17_node_e_18",
+      "source": "node_r_17",
+      "target": "node_e_18",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_16_node_e_10_node_r_17",
+      "source": "node_e_10",
+      "target": "node_r_17",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_17_node_e_10_node_r_16",
+      "source": "node_e_10",
+      "target": "node_r_16",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_18_node_e_10_node_r_9",
+      "source": "node_e_10",
+      "target": "node_r_9",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_19_node_r_8_node_e_10",
+      "source": "node_r_8",
+      "target": "node_e_10",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_20_node_e_9_node_r_8",
+      "source": "node_e_9",
+      "target": "node_r_8",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_21_node_e_8_node_e_9",
+      "source": "node_e_8",
+      "target": "node_e_9",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_22_node_e_7_node_e_8",
+      "source": "node_e_7",
+      "target": "node_e_8",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_23_node_r_5_node_e_7",
+      "source": "node_r_5",
+      "target": "node_e_7",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_24_node_e_6_node_r_5",
+      "source": "node_e_6",
+      "target": "node_r_5",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_25_node_e_5_node_e_6",
+      "source": "node_e_5",
+      "target": "node_e_6",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_26_node_r_2_node_e_5",
+      "source": "node_r_2",
+      "target": "node_e_5",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_27_node_e_4_node_link_e_4_0",
+      "source": "node_e_4",
+      "target": "node_link_e_4_0",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_28_node_e_3_node_e_4",
+      "source": "node_e_3",
+      "target": "node_e_4",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_29_node_r_2_node_e_3",
+      "source": "node_r_2",
+      "target": "node_e_3",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_30_node_e_2_node_r_2",
+      "source": "node_e_2",
+      "target": "node_r_2",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_31_node_r_1_node_e_2",
+      "source": "node_r_1",
+      "target": "node_e_2",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_32_node_e_1_node_r_1",
+      "source": "node_e_1",
+      "target": "node_r_1",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_33_node_r_0_node_e_1",
+      "source": "node_r_0",
+      "target": "node_e_1",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_34_node_e_0_node_r_0",
+      "source": "node_e_0",
+      "target": "node_r_0",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    }
+  ]
+}
