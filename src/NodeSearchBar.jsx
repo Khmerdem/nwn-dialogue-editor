@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { Panel, useReactFlow } from '@xyflow/react';
 import { Search, X, ChevronUp, ChevronDown, FileText } from 'lucide-react';
 import { NODE_TYPES } from './constants';
@@ -9,7 +9,9 @@ const FOCUS_DURATION_MS = 350;
 export function NodeSearchBar({ nodes, onHighlightChange }) {
   const [query, setQuery] = useState('');
   const [currentIndex, setCurrentIndex] = useState(0);
-  const { setCenter, setNodes } = useReactFlow();
+  const { setCenter } = useReactFlow();
+  const nodesRef = useRef(nodes);
+  nodesRef.current = nodes;
 
   const totalDialogueChars = useMemo(
     () =>
@@ -36,13 +38,18 @@ export function NodeSearchBar({ nodes, onHighlightChange }) {
       .map((n) => n.id);
   }, [nodes, normalized]);
 
+  const matchedKey = matchedIds.join(',');
+
   useEffect(() => {
     onHighlightChange(new Set(matchedIds));
     setCurrentIndex(0);
-  }, [matchedIds, onHighlightChange]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [matchedKey, onHighlightChange]);
 
-  const focusNodeById = (nodeId) => {
-    const targetNode = nodes.find((n) => n.id === nodeId);
+  useEffect(() => {
+    if (matchedIds.length === 0) return;
+    const targetId = matchedIds[currentIndex] || matchedIds[0];
+    const targetNode = nodesRef.current.find((n) => n.id === targetId);
     if (!targetNode) return;
 
     const width = targetNode.measured?.width || 300;
@@ -53,21 +60,8 @@ export function NodeSearchBar({ nodes, onHighlightChange }) {
       targetNode.position.y + height / 2,
       { zoom: SEARCH_ZOOM_LEVEL, duration: FOCUS_DURATION_MS }
     );
-
-    setNodes((nds) =>
-      nds.map((n) => ({
-        ...n,
-        selected: n.id === nodeId,
-      }))
-    );
-  };
-
-  useEffect(() => {
-    if (matchedIds.length > 0 && matchedIds[currentIndex]) {
-      focusNodeById(matchedIds[currentIndex]);
-    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentIndex, matchedIds]);
+  }, [currentIndex, matchedKey, setCenter]);
 
   const handleStep = (direction) => {
     if (matchedIds.length === 0) return;
