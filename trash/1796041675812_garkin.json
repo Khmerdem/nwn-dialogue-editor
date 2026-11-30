@@ -1,0 +1,339 @@
+{
+  "title": "garkin",
+  "updatedAt": "2026-11-30T12:27:23.615Z",
+  "patterns": [],
+  "tokens": {
+    "general": [
+      "<Boy/Girl>",
+      "<boy/girl>",
+      "<Brother/Sister>",
+      "<brother/sister>",
+      "<Class>",
+      "<class>",
+      "<Day/Night>",
+      "<day/night>",
+      "<FirstName>",
+      "<FullName>",
+      "<GameMonth>",
+      "<GameTime>",
+      "<GameYear>",
+      "<Good/Evil>",
+      "<good/evil>",
+      "<He/She>",
+      "<he/she>",
+      "<Him/Her>",
+      "<him/her>",
+      "<His/Her>",
+      "<his/hers>",
+      "<Lad/Lass>",
+      "<Lord/Lady>",
+      "<lord/lady>",
+      "<Male/Female>",
+      "<male/female>",
+      "<Man/Woman>",
+      "<man/woman>",
+      "<Master/Mistress>",
+      "<master/mistress>",
+      "<QuarterDay>",
+      "<quarterday>",
+      "<Race>",
+      "<race>",
+      "<Sir/Madam>",
+      "<sir/madam>",
+      "<StartAction>",
+      "<StartCheck>",
+      "<StartHighlight>",
+      "</Start>",
+      "<bitch/bastard>"
+    ],
+    "skill": [
+      "<CUSTOM3103>[Сочувствие животным]</Start>",
+      "<CUSTOM3103>[Оценка]</Start>",
+      "<CUSTOM3103>[Обман]</Start>",
+      "<CUSTOM3103>[Концетрация]</Start>",
+      "<CUSTOM3103>[Создание брони]</Start>",
+      "<CUSTOM3103>[Изготовление ловушек]</Start>",
+      "<CUSTOM3103>[Создание оружия]</Start>",
+      "<CUSTOM3103>[Обезвреживание ловушек]</Start>",
+      "<CUSTOM3103>[Дисциплина]</Start>",
+      "<CUSTOM3103>[Лечение]</Start>",
+      "<CUSTOM3103>[Маскировка]</Start>",
+      "<CUSTOM3103>[Запугивание]</Start>",
+      "<CUSTOM3103>[Тонкий слух]</Start>",
+      "<CUSTOM3103>[Знание]</Start>",
+      "<CUSTOM3103>[Тихое передвижение]</Start>",
+      "<CUSTOM3103>[Взлом замков]</Start>",
+      "<CUSTOM3103>[Парирование]</Start>",
+      "<CUSTOM3103>[Артистизм]</Start>",
+      "<CUSTOM3103>[Убеждение]</Start>",
+      "<CUSTOM3103>[Карманное воровство]</Start>",
+      "<CUSTOM3103>[Верховая езда]</Start>",
+      "<CUSTOM3103>[Поиск]</Start>",
+      "<CUSTOM3103>[Установка ловушек]</Start>",
+      "<CUSTOM3103>[Колдовство]</Start>",
+      "<CUSTOM3103>[Выслеживание]</Start>",
+      "<CUSTOM3103>[Насмешка]</Start>",
+      "<CUSTOM3103>[Акробатика]</Start>",
+      "<CUSTOM3103>[Использование магических устройств]</Start>"
+    ],
+    "ability": [
+      "<CUSTOM3103>[Сила]</Start>",
+      "<CUSTOM3103>[Ловкость]</Start>",
+      "<CUSTOM3103>[Телосложение]</Start>",
+      "<CUSTOM3103>[Интеллект]</Start>",
+      "<CUSTOM3103>[Мудрость]</Start>",
+      "<CUSTOM3103>[Харизма]</Start>"
+    ],
+    "spell": [
+      "[Spell: Magic Missile]",
+      "[Spell: Charm Person]",
+      "[Spell: Detect Magic]"
+    ],
+    "result": [
+      "<StartAction>[Успех]</Start>",
+      "<StartCheck>[Провал]</Start>"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "node_1796039911694",
+      "type": "npc",
+      "position": {
+        "x": 447.68604527881007,
+        "y": 196.64729672856342
+      },
+      "data": {
+        "charName": "Геркан",
+        "charTag": "GARKIN",
+        "text": "Ик-пик-крик"
+      }
+    },
+    {
+      "id": "node_1796039935965",
+      "type": "player",
+      "position": {
+        "x": 267.90201859341585,
+        "y": 503.40477911138447
+      },
+      "data": {
+        "condition": "",
+        "text": "Да ты забодал"
+      }
+    },
+    {
+      "id": "node_1796039946805",
+      "type": "player",
+      "position": {
+        "x": 646.0845401558153,
+        "y": 510.04675049483063
+      },
+      "data": {
+        "condition": "",
+        "text": "Пи-пи-пи-пи"
+      }
+    },
+    {
+      "id": "node_1796039956037",
+      "type": "player",
+      "position": {
+        "x": 1066.745926679261,
+        "y": 471.68274798904616
+      },
+      "data": {
+        "condition": "",
+        "text": "Люблю есть мясо"
+      }
+    },
+    {
+      "id": "node_1796039972117",
+      "type": "npc",
+      "position": {
+        "x": 263.33326361766126,
+        "y": 788.3234994280284
+      },
+      "data": {
+        "charName": "Геркан",
+        "charTag": "GARKIN",
+        "text": "Пиииии"
+      }
+    },
+    {
+      "id": "node_1796039984381",
+      "type": "npc",
+      "position": {
+        "x": 676.5913154884361,
+        "y": 795.886973232654
+      },
+      "data": {
+        "charName": "Геркан",
+        "charTag": "GARKIN",
+        "text": "Мяу мяу мяу"
+      }
+    },
+    {
+      "id": "node_1796039984645",
+      "type": "npc",
+      "position": {
+        "x": 1114.9387090950188,
+        "y": 755.4643678791849
+      },
+      "data": {
+        "charName": "Геркан",
+        "charTag": "GARKIN",
+        "text": "МЯЯЯЯЯЯЯЯЯСО"
+      }
+    },
+    {
+      "id": "node_1796040032517",
+      "type": "link",
+      "position": {
+        "x": 268.2578427237587,
+        "y": 1058.2480785341259
+      },
+      "data": {
+        "text": "",
+        "links": [
+          "npc_dialogue_01#node_1796039946805",
+          "npc_dialogue_01#node_1796039956037"
+        ]
+      }
+    },
+    {
+      "id": "node_1796040054221",
+      "type": "link",
+      "position": {
+        "x": 1130.7957623177258,
+        "y": 1100.4246836796056
+      },
+      "data": {
+        "text": "",
+        "links": [
+          "npc_dialogue_01#node_1796039946805",
+          "npc_dialogue_01#node_1796039935965"
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "node_1796039911694",
+      "target": "node_1796039935965",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796039911694-node_1796039935965"
+    },
+    {
+      "source": "node_1796039911694",
+      "target": "node_1796039946805",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796039911694-node_1796039946805"
+    },
+    {
+      "source": "node_1796039911694",
+      "target": "node_1796039956037",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796039911694-node_1796039956037"
+    },
+    {
+      "source": "node_1796039935965",
+      "target": "node_1796039972117",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796039935965-node_1796039972117"
+    },
+    {
+      "source": "node_1796039946805",
+      "target": "node_1796039984381",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796039946805-node_1796039984381"
+    },
+    {
+      "source": "node_1796039956037",
+      "target": "node_1796039984645",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796039956037-node_1796039984645"
+    },
+    {
+      "source": "node_1796039972117",
+      "target": "node_1796040032517",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796039972117-node_1796040032517"
+    },
+    {
+      "source": "node_1796039984645",
+      "target": "node_1796040054221",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796039984645-node_1796040054221"
+    }
+  ]
+}
