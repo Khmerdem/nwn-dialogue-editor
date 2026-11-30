@@ -450,6 +450,9 @@ export default function App() {
             onToggleLock={() => setIsCanvasLocked((prev) => !prev)}
           />
           <MiniMap
+            pannable
+            zoomable
+            maskColor="rgba(18, 21, 28, 0.7)"
             nodeColor={(n) => {
               if (n.type === NODE_TYPES.PLAYER) return CANVAS_CONFIG.PLAYER_MINIMAP_COLOR;
               if (n.type === NODE_TYPES.COMMENT) return CANVAS_CONFIG.COMMENT_MINIMAP_COLOR;
