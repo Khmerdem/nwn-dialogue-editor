@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Panel, useReactFlow } from '@xyflow/react';
-import { Search, X, ChevronUp, ChevronDown } from 'lucide-react';
+import { Search, X, ChevronUp, ChevronDown, FileText } from 'lucide-react';
+import { NODE_TYPES } from './constants';
 
 const SEARCH_ZOOM_LEVEL = 1.1;
 const FOCUS_DURATION_MS = 350;
@@ -9,6 +10,17 @@ export function NodeSearchBar({ nodes, onHighlightChange }) {
   const [query, setQuery] = useState('');
   const [currentIndex, setCurrentIndex] = useState(0);
   const { setCenter, setNodes } = useReactFlow();
+
+  const totalDialogueChars = useMemo(
+    () =>
+      nodes.reduce((sum, node) => {
+        if (node.type !== NODE_TYPES.NPC && node.type !== NODE_TYPES.PLAYER) {
+          return sum;
+        }
+        return sum + (node.data?.text || '').length;
+      }, 0),
+    [nodes]
+  );
 
   const normalized = query.trim().toLowerCase();
 
@@ -63,7 +75,19 @@ export function NodeSearchBar({ nodes, onHighlightChange }) {
   };
 
   return (
-    <Panel position="top-right" style={{ margin: '16px' }}>
+    <Panel
+      position="top-right"
+      style={{ margin: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}
+    >
+      <div
+        className="node-search-panel"
+        style={{ padding: '7px 11px', fontSize: '12px', color: '#cbd2d9' }}
+        title="Общее количество символов во всех репликах НПС и Игрока (комментарии и ссылки не учитываются)"
+      >
+        <FileText size={14} color="#fbbf24" />
+        <span>Символов: {totalDialogueChars.toLocaleString('ru-RU')}</span>
+      </div>
+
       <div className="node-search-panel">
         <Search size={15} color="#9aa5b1" />
         <input
