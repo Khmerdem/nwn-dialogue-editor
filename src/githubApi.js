@@ -196,7 +196,7 @@ export async function duplicateDialogueInCloud(sourceFileName, newRawTitle, toke
   return newFileName;
 }
 
-export async function deleteDialogueToTrash(fileName, token) {
+export async function moveDialogueToTrash(fileName, token) {
   if (!token) {
     throw new Error('Не указан GitHub Personal Access Token!');
   }
