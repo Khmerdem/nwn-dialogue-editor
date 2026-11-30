@@ -166,7 +166,7 @@ export function buildGffBinary(rootStruct, fileType = 'DLG ', fileVersion = 'V3.
     }
 
     if (createdFieldIndices.length === 1) {
-      structRecord.dataOrOffset = createdFieldIndices;
+  structRecord.dataOrOffset = createdFieldIndices[0];
     } else {
       structRecord.dataOrOffset = fieldIndices.length;
       for (const idx of createdFieldIndices) {
