@@ -1,9 +1,10 @@
 import { GITHUB_CONFIG } from './constants';
 
+export const stripExtension = (fileName) =>
+  (fileName || '').trim().replace(/\.json$/i, '');
+
 export const normalizeFileName = (rawTitle) => {
-  const clean = (rawTitle || GITHUB_CONFIG.DEFAULT_FILENAME)
-    .trim()
-    .replace(/\.json$/i, '');
+  const clean = stripExtension(rawTitle || GITHUB_CONFIG.DEFAULT_FILENAME);
   return `${clean || GITHUB_CONFIG.DEFAULT_FILENAME}${GITHUB_CONFIG.FILE_EXTENSION}`;
 };
 
@@ -56,7 +57,7 @@ export async function fetchDialogueList(token) {
     .filter((item) => item.type === 'file' && item.name.endsWith(GITHUB_CONFIG.FILE_EXTENSION))
     .map((item) => ({
       name: item.name,
-      title: item.name.replace(/\.json$/i, ''),
+      title: stripExtension(item.name),
       sha: item.sha,
       url: item.url,
     }));
@@ -129,6 +130,70 @@ export async function saveDialogueToCloud(rawTitle, payloadObj, token) {
   );
 
   return fileName;
+}
+
+export async function renameDialogueInCloud(oldFileName, newRawTitle, token) {
+  if (!token) throw new Error('Не указан GitHub Personal Access Token!');
+  const newFileName = normalizeFileName(newRawTitle);
+  if (oldFileName === newFileName) return newFileName;
+
+  const sourceUrl = buildRepoContentsUrl(GITHUB_CONFIG.FOLDER, oldFileName);
+  const headers = { ...buildHeaders(token), 'Content-Type': 'application/json' };
+
+  const getRes = await fetch(`${sourceUrl}?t=${Date.now()}`, {
+    method: 'GET',
+    cache: 'no-store',
+    headers,
+  });
+  if (!getRes.ok) throw new Error('Исходный файл не найден');
+
+  const sourceData = await getRes.json();
+  const contentObj = JSON.parse(decodeBase64ToUtf8(sourceData.content));
+  contentObj.title = stripExtension(newFileName);
+
+  await putFileToFolder(
+    GITHUB_CONFIG.FOLDER,
+    newFileName,
+    contentObj,
+    token,
+    `Rename ${oldFileName} to ${newFileName}`
+  );
+
+  await fetch(sourceUrl, {
+    method: 'DELETE',
+    headers,
+    body: JSON.stringify({ message: `Delete ${oldFileName} after rename`, sha: sourceData.sha }),
+  });
+
+  return newFileName;
+}
+
+export async function duplicateDialogueInCloud(sourceFileName, newRawTitle, token) {
+  if (!token) throw new Error('Не указан GitHub Personal Access Token!');
+  const newFileName = normalizeFileName(newRawTitle);
+
+  const sourceUrl = buildRepoContentsUrl(GITHUB_CONFIG.FOLDER, sourceFileName);
+  const getRes = await fetch(`${sourceUrl}?t=${Date.now()}`, {
+    method: 'GET',
+    cache: 'no-store',
+    headers: buildHeaders(token),
+  });
+  if (!getRes.ok) throw new Error('Исходный файл не найден');
+
+  const sourceData = await getRes.json();
+  const contentObj = JSON.parse(decodeBase64ToUtf8(sourceData.content));
+  contentObj.title = stripExtension(newFileName);
+  contentObj.updatedAt = new Date().toISOString();
+
+  await putFileToFolder(
+    GITHUB_CONFIG.FOLDER,
+    newFileName,
+    contentObj,
+    token,
+    `Duplicate ${sourceFileName} as ${newFileName}`
+  );
+
+  return newFileName;
 }
 
 export async function deleteDialogueToTrash(fileName, token) {
