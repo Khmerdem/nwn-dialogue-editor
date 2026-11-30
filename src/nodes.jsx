@@ -5,7 +5,7 @@ import { NODE_TYPES } from './constants';
 
 export function NpcNode({ id, data }) {
   return (
-    <div className="custom-node">
+    <div className={`custom-node ${data.isSearchMatch ? 'search-match' : ''}`}>
       <Handle type="target" position={Position.Top} />
       <div className="node-header">
         <span>РЕПЛИКА НПС</span>
@@ -47,7 +47,7 @@ export function NpcNode({ id, data }) {
 
 export function PlayerNode({ id, data }) {
   return (
-    <div className="custom-node player-node">
+    <div className={`custom-node player-node ${data.isSearchMatch ? 'search-match' : ''}`}>
       <Handle type="target" position={Position.Top} />
       <div className="node-header">
         <span>ОТВЕТ ИГРОКА</span>
@@ -75,7 +75,7 @@ export function PlayerNode({ id, data }) {
 
 export function CommentNode({ id, data }) {
   return (
-    <div className="custom-node comment-node">
+    <div className={`custom-node comment-node ${data.isSearchMatch ? 'search-match' : ''}`}>
       <Handle type="target" position={Position.Top} id="top" />
       <Handle type="source" position={Position.Left} id="left" />
       <div className="node-header">
