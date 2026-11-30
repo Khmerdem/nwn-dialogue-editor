@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef, useLayoutEffect } from 'react';
 import { Handle, Position } from '@xyflow/react';
 import { User, MessageSquare, Crown } from 'lucide-react';
 import { NODE_TYPES, NPC_COLORS } from './constants';
@@ -11,6 +11,28 @@ const charCountStyle = {
   marginTop: '2px',
   fontFamily: 'monospace',
 };
+
+function AutoGrowTextarea({ value, onChange, placeholder }) {
+  const textareaRef = useRef(null);
+
+  useLayoutEffect(() => {
+    const el = textareaRef.current;
+    if (!el) return;
+    el.style.height = 'auto';
+    el.style.height = `${Math.max(64, el.scrollHeight)}px`;
+  }, [value]);
+
+  return (
+    <textarea
+      ref={textareaRef}
+      className="node-textarea nodrag"
+      style={{ overflow: 'hidden', resize: 'none', minHeight: '64px' }}
+      placeholder={placeholder}
+      value={value}
+      onChange={onChange}
+    />
+  );
+}
 
 export function NpcNode({ id, data }) {
   const colorPreset = NPC_COLORS.find((c) => c.id === data.color) || null;
@@ -60,8 +82,7 @@ export function NpcNode({ id, data }) {
             onChange={(e) => data.onChange(id, 'charTag', e.target.value)}
           />
         </div>
-        <textarea
-          className="node-textarea nodrag"
+        <AutoGrowTextarea
           placeholder="Текст реплики персонажа..."
           value={textValue}
           onChange={(e) => data.onChange(id, 'text', e.target.value)}
@@ -91,8 +112,7 @@ export function PlayerNode({ id, data }) {
           value={data.condition || ''}
           onChange={(e) => data.onChange(id, 'condition', e.target.value)}
         />
-        <textarea
-          className="node-textarea nodrag"
+        <AutoGrowTextarea
           placeholder="Вариант ответа игрока..."
           value={textValue}
           onChange={(e) => data.onChange(id, 'text', e.target.value)}
@@ -114,8 +134,7 @@ export function CommentNode({ id, data }) {
         <MessageSquare size={13} />
       </div>
       <div className="node-body">
-        <textarea
-          className="node-textarea nodrag"
+        <AutoGrowTextarea
           placeholder="Заметка сценариста, пометка по квесту..."
           value={data.text || ''}
           onChange={(e) => data.onChange(id, 'text', e.target.value)}
