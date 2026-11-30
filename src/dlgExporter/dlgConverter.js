@@ -105,13 +105,13 @@ export function convertGraphToDlgStruct(nodes, edges) {
 
   function createEmptyReplyIndex(entriesRefs = []) {
     const idx = replyList.length;
-    replyList.push(buildReplyStruct({ structType: idx, text: '', entries: entriesRefs }));
+    replyList.push(buildReplyStruct({ structType: 0, text: '', entries: entriesRefs }));
     return idx;
   }
 
   function createEmptyEntryIndex(repliesRefs = []) {
     const idx = entryList.length;
-    entryList.push(buildEntryStruct({ structType: idx, text: '', speaker: '', replies: repliesRefs }));
+    entryList.push(buildEntryStruct({ structType: 0, text: '', speaker: '', replies: repliesRefs }));
     return idx;
   }
 
@@ -150,32 +150,27 @@ export function convertGraphToDlgStruct(nodes, edges) {
     const children = resolveChildren(nodeId);
     const repliesRefs = [];
 
-    if (children.length === 0) {
-      const endReplyIdx = createEmptyReplyIndex([]);
-      repliesRefs.push(buildChildRefStruct(endReplyIdx, false, 0));
-    } else {
-      for (const { targetId, viaLinkNode } of children) {
-        const childNode = nodeMap.get(targetId);
-        if (!childNode) continue;
-        const refStructType = repliesRefs.length;
+    for (const { targetId, viaLinkNode } of children) {
+      const childNode = nodeMap.get(targetId);
+      if (!childNode) continue;
+      const refStructType = repliesRefs.length;
 
-        if (childNode.type === NODE_TYPES.PLAYER) {
-          const alreadyExists = createdReplyIndex.has(targetId);
-          const replyIdx = processPlayerNode(targetId);
-          repliesRefs.push(buildChildRefStruct(replyIdx, viaLinkNode || alreadyExists, refStructType));
-        } else if (childNode.type === NODE_TYPES.NPC) {
-          const alreadyExists = createdEntryIndex.has(targetId);
-          const nextEntryIdx = processNpcNode(targetId);
-          const bridgeReplyIdx = createEmptyReplyIndex([
-            buildChildRefStruct(nextEntryIdx, viaLinkNode || alreadyExists, 0),
-          ]);
-          repliesRefs.push(buildChildRefStruct(bridgeReplyIdx, false, refStructType));
-        }
+      if (childNode.type === NODE_TYPES.PLAYER) {
+        const alreadyExists = createdReplyIndex.has(targetId);
+        const replyIdx = processPlayerNode(targetId);
+        repliesRefs.push(buildChildRefStruct(replyIdx, viaLinkNode || alreadyExists, refStructType));
+      } else if (childNode.type === NODE_TYPES.NPC) {
+        const alreadyExists = createdEntryIndex.has(targetId);
+        const nextEntryIdx = processNpcNode(targetId);
+        const bridgeReplyIdx = createEmptyReplyIndex([
+          buildChildRefStruct(nextEntryIdx, viaLinkNode || alreadyExists, 0),
+        ]);
+        repliesRefs.push(buildChildRefStruct(bridgeReplyIdx, false, refStructType));
       }
     }
 
     entryList[entryIdx] = buildEntryStruct({
-      structType: entryIdx,
+      structType: 0,
       text: node.data?.text || '',
       speaker: (node.data?.charTag || '').trim(),
       replies: repliesRefs,
@@ -217,7 +212,7 @@ export function convertGraphToDlgStruct(nodes, edges) {
     }
 
     replyList[replyIdx] = buildReplyStruct({
-      structType: replyIdx,
+      structType: 0,
       text: node.data?.text || '',
       entries: entriesRefs,
     });
