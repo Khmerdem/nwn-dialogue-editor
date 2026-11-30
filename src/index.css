@@ -690,6 +690,120 @@ body, html, #root {
   padding: 0 4px;
 }
 
+/* --- БЕЙДЖИ ЗНАЧЕНИЙ И НОДА ССЫЛКИ --- */
+.node-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  background-color: rgba(251, 191, 36, 0.2);
+  border: 1px solid #fbbf24;
+  color: #fbbf24;
+}
+
+.custom-node.link-node {
+  border-color: #0284c7;
+  background-color: #13202b;
+  width: 290px;
+}
+
+.custom-node.link-node .node-header {
+  background-color: rgba(2, 132, 199, 0.22);
+  border-bottom-color: rgba(2, 132, 199, 0.35);
+  color: #7dd3fc;
+}
+
+.links-scroll-list {
+  max-height: 180px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-right: 4px;
+}
+
+.link-slot-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* --- КОНТЕКСТНОЕ МЕНЮ НОДЫ (ПКМ) --- */
+.node-context-menu {
+  position: fixed;
+  width: 195px;
+  background-color: #1e222b;
+  border: 1px solid #3e4c59;
+  border-radius: 8px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.7);
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 200;
+}
+
+.context-menu-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 7px 10px;
+  border: none;
+  background: none;
+  color: #e4e7eb;
+  font-size: 12px;
+  text-align: left;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.context-menu-item:hover,
+.context-menu-item.active {
+  background-color: #2d3442;
+  color: #ffffff;
+}
+
+.context-menu-item.danger {
+  color: #f87171;
+}
+
+.context-menu-item.danger:hover {
+  background-color: rgba(239, 68, 68, 0.16);
+}
+
+.context-submenu {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  margin-left: 4px;
+  width: 185px;
+  max-height: 240px;
+  overflow-y: auto;
+  background-color: #1e222b;
+  border: 1px solid #3e4c59;
+  border-radius: 8px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75);
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 210;
+}
+
+.color-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+
 .custom-node.search-match {
   box-shadow: 0 0 0 2px #fbbf24, 0 8px 24px rgba(251, 191, 36, 0.35);
 }
