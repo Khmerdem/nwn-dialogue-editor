@@ -363,22 +363,23 @@ export function MainMenu({
 
                 return (
                   <div
-                    key={file.sha}
-                    className="dialogue-card"
-                    style={
-                      isListView
-                        ? {
-                            display: 'flex',
-                            flexDirection: 'row',
-                            alignItems: 'center',
-                            justifyContent: 'space-between',
-                            padding: '10px 44px 10px 14px',
-                            minHeight: 'unset',
-                          }
-                        : undefined
-                    }
-                    onClick={() => onSelectCloudFile(file)}
-                  >
+  key={file.sha}
+  className="dialogue-card"
+  style={
+    isListView
+      ? {
+          display: 'flex',
+          flexDirection: 'row',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          padding: '10px 44px 10px 14px',
+          minHeight: 'unset',
+        }
+      : undefined
+  }
+  onClick={() => onSelectCloudFile(file)}
+>
+
                     <button
                       className={`card-menu-trigger ${isMenuOpen ? 'active' : ''}`}
                       style={
