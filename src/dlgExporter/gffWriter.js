@@ -16,10 +16,33 @@ const FIELD_TYPES = {
   LIST: 15,
 };
 
-const utf8Encoder = new TextEncoder();
-
-function encodeUtf8(str) {
-  return utf8Encoder.encode(str || '');
+// Таблица перевода Unicode -> Windows-1251 для корректной кириллицы в Aurora Toolset
+function encodeWindows1251(str) {
+  const text = str || '';
+  const bytes = new Uint8Array(text.length);
+  for (let i = 0; i < text.length; i += 1) {
+    const code = text.charCodeAt(i);
+    if (code < 0x80) {
+      bytes[i] = code;
+    } else if (code >= 0x0410 && code <= 0x044f) {
+      bytes[i] = code - 0x0350; // А-Я (0xC0-0xDF), а-я (0xE0-0xFF)
+    } else if (code === 0x0401) {
+      bytes[i] = 0xa8; // Ё
+    } else if (code === 0x0451) {
+      bytes[i] = 0xb8; // ё
+    } else if (code === 0x2116) {
+      bytes[i] = 0xb9; // №
+    } else if (code === 0x2013 || code === 0x2014) {
+      bytes[i] = 0x96; // тире -> en-dash
+    } else if (code === 0x00ab) {
+      bytes[i] = 0xab; // «
+    } else if (code === 0x00bb) {
+      bytes[i] = 0xbb; // »
+    } else {
+      bytes[i] = 0x3f; // '?' для прочих спецсимволов
+    }
+  }
+  return bytes;
 }
 
 function align4(offset) {
@@ -80,18 +103,18 @@ export function buildGffBinary(rootStruct, fileType = 'DLG ', fileVersion = 'V3.
   }
 
   function writeLocString(text) {
-    const strBytes = encodeUtf8(text);
+    const strBytes = encodeWindows1251(text);
     const hasText = strBytes.length > 0;
     const stringCount = hasText ? 1 : 0;
     const entrySize = hasText ? 8 + strBytes.length : 0;
     const totalInnerSize = 8 + entrySize;
 
     const offset = fieldData.appendUint32(totalInnerSize);
-    fieldData.appendInt32(-1); // StringRef = -1 (не из dialog.tlk)
+    fieldData.appendInt32(-1);
     fieldData.appendUint32(stringCount);
 
     if (hasText) {
-      fieldData.appendUint32(0); // LanguageID = 0 (UTF-8 / default)
+      fieldData.appendUint32(0); // LanguageID = 0
       fieldData.appendUint32(strBytes.length);
       fieldData.appendBytes(strBytes);
     }
@@ -99,7 +122,7 @@ export function buildGffBinary(rootStruct, fileType = 'DLG ', fileVersion = 'V3.
   }
 
   function writeExoString(text) {
-    const strBytes = encodeUtf8(text);
+    const strBytes = encodeWindows1251(text);
     const offset = fieldData.appendUint32(strBytes.length);
     if (strBytes.length > 0) {
       fieldData.appendBytes(strBytes);
@@ -109,7 +132,7 @@ export function buildGffBinary(rootStruct, fileType = 'DLG ', fileVersion = 'V3.
 
   function writeResRef(resref) {
     const trimmed = (resref || '').slice(0, 16);
-    const strBytes = encodeUtf8(trimmed);
+    const strBytes = encodeWindows1251(trimmed);
     const offset = fieldData.appendBytes(new Uint8Array([strBytes.length]));
     if (strBytes.length > 0) {
       fieldData.appendBytes(strBytes);
@@ -166,7 +189,7 @@ export function buildGffBinary(rootStruct, fileType = 'DLG ', fileVersion = 'V3.
     }
 
     if (createdFieldIndices.length === 1) {
-  structRecord.dataOrOffset = createdFieldIndices[0];
+      structRecord.dataOrOffset = createdFieldIndices;
     } else {
       structRecord.dataOrOffset = fieldIndices.length;
       for (const idx of createdFieldIndices) {
@@ -195,8 +218,8 @@ export function buildGffBinary(rootStruct, fileType = 'DLG ', fileVersion = 'V3.
   const view = new DataView(outBuf);
   const outBytes = new Uint8Array(outBuf);
 
-  outBytes.set(encodeUtf8(fileType.padEnd(4, ' ').slice(0, 4)), 0);
-  outBytes.set(encodeUtf8(fileVersion.padEnd(4, ' ').slice(0, 4)), 4);
+  outBytes.set(encodeWindows1251(fileType.padEnd(4, ' ').slice(0, 4)), 0);
+  outBytes.set(encodeWindows1251(fileVersion.padEnd(4, ' ').slice(0, 4)), 4);
 
   view.setUint32(8, structOffset, true);
   view.setUint32(12, structs.length, true);
@@ -227,7 +250,7 @@ export function buildGffBinary(rootStruct, fileType = 'DLG ', fileVersion = 'V3.
 
   labels.forEach((lbl, i) => {
     const base = labelOffset + i * LABEL_SIZE;
-    const bytes = encodeUtf8(lbl.slice(0, LABEL_SIZE));
+    const bytes = encodeWindows1251(lbl.slice(0, LABEL_SIZE));
     outBytes.set(bytes, base);
   });
 
