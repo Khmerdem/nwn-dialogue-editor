@@ -126,7 +126,7 @@ export function buildGffBinary(rootStruct, fileType = 'DLG ', fileVersion = 'V3.
   }
 
   function writeResRef(resref) {
-    const trimmed = (resref || '').slice(0, 16);
+    const trimmed = (resref || '').trim().toLowerCase().slice(0, 16);
     const strBytes = encodeWindows1251(trimmed);
     const offset = fieldData.appendBytes(new Uint8Array([strBytes.length]));
     if (strBytes.length > 0) {
@@ -148,6 +148,10 @@ export function buildGffBinary(rootStruct, fileType = 'DLG ', fileVersion = 'V3.
     for (const f of entries) {
       const fIdx = fields.length;
       const labelIdx = getLabelIndex(f.label);
+      const fieldRecord = { type: f.type, labelIdx, dataOrOffset: 0 };
+      fields.push(fieldRecord);
+      createdFieldIndices.push(fIdx);
+
       let dataOrOffset = 0;
 
       if (f.type === FIELD_TYPES.BYTE) {
@@ -157,7 +161,7 @@ export function buildGffBinary(rootStruct, fileType = 'DLG ', fileVersion = 'V3.
       } else if (f.type === FIELD_TYPES.DWORD) {
         dataOrOffset = f.value >>> 0;
       } else if (f.type === FIELD_TYPES.INT) {
-        dataOrOffset = f.value | 0;
+        dataOrOffset = Math.trunc(Number(f.value) || 0) >>> 0;
       } else if (f.type === FIELD_TYPES.FLOAT) {
         const buf = new ArrayBuffer(4);
         new DataView(buf).setFloat32(0, f.value, true);
@@ -179,8 +183,7 @@ export function buildGffBinary(rootStruct, fileType = 'DLG ', fileVersion = 'V3.
         }
       }
 
-      fields.push({ type: f.type, labelIdx, dataOrOffset });
-      createdFieldIndices.push(fIdx);
+      fieldRecord.dataOrOffset = dataOrOffset;
     }
 
     if (createdFieldIndices.length === 1) {
