@@ -135,11 +135,24 @@ export function MainMenu({
   return (
     <div className="menu-screen">
       <div className="menu-container">
-        <header className="menu-header">
-          <div>
-            <h1 className="menu-title">NWN Dialogue Node Editor</h1>
-            <div className="menu-subtitle">
-              Редактор диалогов Neverwinter Nights • Репозиторий: {GITHUB_CONFIG.OWNER}/{GITHUB_CONFIG.REPO}
+                <header className="menu-header">
+          <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+            <img
+              src="./logo.png"
+              alt="DNE Logo"
+              style={{
+                width: '62px',
+                height: '62px',
+                objectFit: 'contain',
+                borderRadius: '10px',
+                flexShrink: 0,
+              }}
+            />
+            <div>
+              <h1 className="menu-title">NWN Dialogue Node Editor</h1>
+              <div className="menu-subtitle">
+                Редактор диалогов Neverwinter Nights • Репозиторий: {GITHUB_CONFIG.OWNER}/{GITHUB_CONFIG.REPO}
+              </div>
             </div>
           </div>
           <div style={{ display: 'flex', gap: '8px' }}>
