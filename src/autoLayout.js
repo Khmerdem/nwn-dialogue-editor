@@ -46,7 +46,7 @@ export function computeAutoLayout(nodes, edges) {
     incomingCount.set(edge.target, (incomingCount.get(edge.target) || 0) + 1);
   }
 
-  // Сортируем детей слева направо для стабильного порядка
+  // Сортируем дочерние ветки слева направо для сохранения привычного порядка
   for (const [, targets] of childrenMap.entries()) {
     targets.sort((idA, idB) => {
       const a = nodeMap.get(idA);
@@ -84,57 +84,100 @@ export function computeAutoLayout(nodes, edges) {
   function layoutComponentFromRoot(rootNode) {
     if (visitedGlobal.has(rootNode.id)) return;
 
-    // 1. Распределяем узлы этой ветки по уровням (глубине) через BFS
-    const levels = [];
-    const nodeLevel = new Map();
-    const queue = [{ id: rootNode.id, level: 0 }];
-    visitedGlobal.add(rootNode.id);
-    nodeLevel.set(rootNode.id, 0);
+    // 1. Строим чистое остовное дерево этой ветки (без циклов и дублирующих входов)
+    const treeChildren = new Map();
+    const depthMap = new Map();
+    const levelMaxHeight = [];
 
-    while (queue.length > 0) {
-      const { id, level } = queue.shift();
-      if (!levels[level]) levels[level] = [];
-      levels[level].push(id);
+    function buildSpanningTree(nodeId, depth) {
+      visitedGlobal.add(nodeId);
+      depthMap.set(nodeId, depth);
 
-      const children = childrenMap.get(id) || [];
-      for (const childId of children) {
+      const h = estimateNodeHeight(nodeMap.get(nodeId));
+      if (!levelMaxHeight[depth] || h > levelMaxHeight[depth]) {
+        levelMaxHeight[depth] = h;
+      }
+
+      const rawChildren = childrenMap.get(nodeId) || [];
+      const ownedChildren = [];
+
+      for (const childId of rawChildren) {
         if (!visitedGlobal.has(childId)) {
           visitedGlobal.add(childId);
-          nodeLevel.set(childId, level + 1);
-          queue.push({ id: childId, level: level + 1 });
+          ownedChildren.push(childId);
         }
+      }
+
+      treeChildren.set(nodeId, ownedChildren);
+      for (const childId of ownedChildren) {
+        buildSpanningTree(childId, depth + 1);
       }
     }
 
-    // 2. Считаем максимальную высоту карточек на каждом уровне, чтобы ряды не наезжали друг на друга
-    const levelHeights = levels.map((idsOnLevel) => {
-      let maxH = 120;
-      for (const id of idsOnLevel) {
-        const h = estimateNodeHeight(nodeMap.get(id));
-        if (h > maxH) maxH = h;
+    buildSpanningTree(rootNode.id, 0);
+
+    // 2. Считаем ширину каждого поддерева снизу вверх
+    const subtreeWidthMap = new Map();
+
+    function measureSubtreeWidth(nodeId) {
+      const kids = treeChildren.get(nodeId) || [];
+      if (kids.length === 0) {
+        subtreeWidthMap.set(nodeId, NODE_WIDTH);
+        return NODE_WIDTH;
       }
-      return maxH;
-    });
 
-    // 3. Расставляем координаты внутри текущего блока ветки
-    let levelY = currentBlockTopY;
-    levels.forEach((idsOnLevel, lvlIdx) => {
-      idsOnLevel.forEach((id, colIdx) => {
-        const x = START_X + colIdx * (NODE_WIDTH + HORIZONTAL_GAP);
-        positionedMap.set(id, { x: Math.round(x), y: Math.round(levelY) });
+      let totalKidsWidth = 0;
+      kids.forEach((kidId, idx) => {
+        totalKidsWidth += measureSubtreeWidth(kidId);
+        if (idx > 0) totalKidsWidth += HORIZONTAL_GAP;
       });
-      levelY += levelHeights[lvlIdx] + VERTICAL_GAP;
-    });
 
-    // Сдвигаем стартовую координату Y для следующей ветки строго ниже текущей
-    currentBlockTopY = levelY + (BRANCH_BLOCK_GAP - VERTICAL_GAP);
+      const width = Math.max(NODE_WIDTH, totalKidsWidth);
+      subtreeWidthMap.set(nodeId, width);
+      return width;
+    }
+
+    measureSubtreeWidth(rootNode.id);
+
+    // 3. Считаем точные Y-координаты для каждого уровня глубины
+    const levelTopY = [];
+    let accY = currentBlockTopY;
+    for (let d = 0; d < levelMaxHeight.length; d += 1) {
+      levelTopY[d] = accY;
+      accY += (levelMaxHeight[d] || 120) + VERTICAL_GAP;
+    }
+
+    // 4. Расставляем X-координаты: каждый ребёнок в своей полосе, родитель строго по центру над ними
+    function assignCoordinates(nodeId, slotLeftX) {
+      const mySubtreeWidth = subtreeWidthMap.get(nodeId) || NODE_WIDTH;
+      const depth = depthMap.get(nodeId) || 0;
+      const myX = slotLeftX + (mySubtreeWidth - NODE_WIDTH) / 2;
+
+      positionedMap.set(nodeId, {
+        x: Math.round(myX),
+        y: Math.round(levelTopY[depth]),
+      });
+
+      const kids = treeChildren.get(nodeId) || [];
+      let cursorX = slotLeftX;
+      for (const kidId of kids) {
+        const kidWidth = subtreeWidthMap.get(kidId) || NODE_WIDTH;
+        assignCoordinates(kidId, cursorX);
+        cursorX += kidWidth + HORIZONTAL_GAP;
+      }
+    }
+
+    assignCoordinates(rootNode.id, START_X);
+
+    // Сдвигаем верхнюю границу следующей стартовой ветки строго под текущую
+    currentBlockTopY = accY + (BRANCH_BLOCK_GAP - VERTICAL_GAP);
   }
 
   for (const root of orderedRoots) {
     layoutComponentFromRoot(root);
   }
 
-  // Доразмещаем оставшиеся изолированные/циклические узлы, если такие остались
+  // Доразмещаем оставшиеся изолированные узлы, если такие есть
   for (const node of nodes) {
     if (!visitedGlobal.has(node.id)) {
       layoutComponentFromRoot(node);
