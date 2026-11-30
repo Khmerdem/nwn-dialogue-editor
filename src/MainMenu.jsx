@@ -1,30 +1,22 @@
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useState, useRef } from 'react';
 import {
   Plus,
   Upload,
-  FileText,
-  Key,
   RefreshCw,
+  Key,
+  FileText,
+  Trash2,
+  Edit3,
+  Copy,
   Search,
   X,
-  MoreHorizontal,
-  Edit2,
-  Copy,
-  Trash2,
 } from 'lucide-react';
-import { GITHUB_CONFIG } from './constants';
 import {
-  stripExtension,
-  fetchDialogueList,
+  moveDialogueToTrash,
   renameDialogueInCloud,
   duplicateDialogueInCloud,
-  moveDialogueToTrash,
+  stripExtension,
 } from './githubApi';
-
-const SYNC_POLL_INTERVAL_MS = 600;
-const SYNC_MAX_ATTEMPTS = 10;
-
-const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export function MainMenu({
   cloudFiles,
@@ -36,152 +28,153 @@ export function MainMenu({
   onImportPc,
   onSelectCloudFile,
 }) {
-  const fileInputRef = useRef(null);
   const [searchQuery, setSearchQuery] = useState('');
-  const [openMenuSha, setOpenMenuSha] = useState(null);
-  const [isActionRunning, setIsActionRunning] = useState(false);
+  const [isProcessing, setIsProcessing] = useState(false);
+  const fileInputRef = useRef(null);
 
-  useEffect(() => {
-    const handleOutsideClick = () => setOpenMenuSha(null);
-    window.addEventListener('click', handleOutsideClick);
-    return () => window.removeEventListener('click', handleOutsideClick);
-  }, []);
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const filteredFiles = cloudFiles.filter((file) =>
+    file.title.toLowerCase().includes(normalizedQuery)
+  );
 
   const ensureToken = () => githubToken || onConfigureToken();
 
-  // Ждем, пока GitHub API реально обновит список файлов
-  const waitForRepoSync = async (token, predicate) => {
-    for (let attempt = 0; attempt < SYNC_MAX_ATTEMPTS; attempt += 1) {
-      await delay(SYNC_POLL_INTERVAL_MS);
-      const freshList = await fetchDialogueList(token);
-      if (predicate(freshList)) {
-        break;
-      }
-    }
-    await onRefresh();
-  };
-
-  const handleRename = async (e, file) => {
+  const handleRename = async (e, fileItem) => {
     e.stopPropagation();
-    setOpenMenuSha(null);
-
     const token = ensureToken();
     if (!token) return;
 
-    const currentName = stripExtension(file.name);
-    const nextName = window.prompt('Введите новое название диалога:', currentName);
-    if (!nextName || nextName.trim() === currentName) return;
+    const nextTitle = window.prompt('Введите новое название диалога:', fileItem.title);
+    if (!nextTitle || stripExtension(nextTitle) === fileItem.title) return;
 
-    setIsActionRunning(true);
+    setIsProcessing(true);
     try {
-      await renameDialogueInCloud(file, nextName, cloudFiles, token);
-      await waitForRepoSync(token, (list) => !list.some((f) => f.sha === file.sha));
+      await renameDialogueInCloud(fileItem, nextTitle, token);
+      await onRefresh();
     } catch (err) {
-      alert(`Не удалось переименовать: ${err.message}`);
+      alert(`Ошибка переименования: ${err.message}`);
     } finally {
-      setIsActionRunning(false);
+      setIsProcessing(false);
     }
   };
 
-  const handleDuplicate = async (e, file) => {
+  const handleDuplicate = async (e, fileItem) => {
     e.stopPropagation();
-    setOpenMenuSha(null);
-
     const token = ensureToken();
     if (!token) return;
 
-    const prevCount = cloudFiles.length;
-    setIsActionRunning(true);
+    const copyTitle = window.prompt(
+      'Введите название для копии диалога:',
+      `${fileItem.title}_copy`
+    );
+    if (!copyTitle) return;
+
+    setIsProcessing(true);
     try {
-      await duplicateDialogueInCloud(file, cloudFiles, token);
-      await waitForRepoSync(token, (list) => list.length > prevCount);
+      await duplicateDialogueInCloud(fileItem, copyTitle, token);
+      await onRefresh();
     } catch (err) {
-      alert(`Не удалось дублировать: ${err.message}`);
+      alert(`Ошибка дублирования: ${err.message}`);
     } finally {
-      setIsActionRunning(false);
+      setIsProcessing(false);
     }
   };
 
-  const handleDelete = async (e, file) => {
+  const handleDelete = async (e, fileItem) => {
     e.stopPropagation();
-    setOpenMenuSha(null);
-
     const token = ensureToken();
     if (!token) return;
 
     const confirmed = window.confirm(
-      `Переместить диалог «${stripExtension(file.name)}» в корзину?`
+      `Переместить диалог «${fileItem.title}» в корзину (trash/)?`
     );
     if (!confirmed) return;
 
-    setIsActionRunning(true);
+    setIsProcessing(true);
     try {
-      await moveDialogueToTrash(file, token);
-      await waitForRepoSync(token, (list) => !list.some((f) => f.sha === file.sha));
+      await moveDialogueToTrash(fileItem, token);
+      await onRefresh();
     } catch (err) {
       alert(`Не удалось удалить: ${err.message}`);
     } finally {
-      setIsActionRunning(false);
+      setIsProcessing(false);
     }
   };
 
-  const normalizedQuery = searchQuery.trim().toLowerCase();
-  const filteredFiles = cloudFiles.filter((file) =>
-    stripExtension(file.name).toLowerCase().includes(normalizedQuery)
-  );
-
-  const busy = isLoading || isActionRunning;
-
+  const busy = isLoading || isProcessing;
   return (
-    <div className="menu-screen">
-      <div className="menu-container">
-        <header className="menu-header">
-          <div>
-            <h1 className="menu-title">NWN Dialogue Node Editor</h1>
-            <div className="menu-subtitle">
-              Редактор диалогов Neverwinter Nights • Репозиторий: {GITHUB_CONFIG.OWNER}/{GITHUB_CONFIG.REPO}
+    <div className="menu-container">
+      <div className="menu-card">
+        <div className="menu-header">
+          <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+            <img
+              src="./logo.png"
+              alt="DNE Logo"
+              style={{
+                width: '56px',
+                height: '56px',
+                objectFit: 'contain',
+                borderRadius: '10px',
+                flexShrink: 0,
+              }}
+            />
+            <div>
+              <h1>NWN Dialogue Editor</h1>
+              <p>Редактор диалогов Neverwinter Nights</p>
             </div>
           </div>
-          <div style={{ display: 'flex', gap: '8px' }}>
+
+          <div className="btn-row" style={{ width: 'auto' }}>
             <button
               className="btn"
               onClick={onRefresh}
               disabled={busy}
-              title="Обновить список файлов"
+              title="Обновить список диалогов"
             >
-              <RefreshCw size={15} /> Обновить
+              <RefreshCw size={15} className={busy ? 'spin' : ''} /> Обновить
             </button>
             <button
               className="btn"
               onClick={onConfigureToken}
-              title="Настроить GitHub Token"
+              title="Настроить GitHub Personal Access Token"
             >
               <Key size={15} color={githubToken ? '#34d399' : '#9aa5b1'} /> Токен
             </button>
           </div>
-        </header>
+        </div>
 
         <div className="menu-actions">
-          <button className="menu-action-btn primary" onClick={onCreateNew} disabled={busy}>
-            <Plus size={18} /> Создать диалог
+          <button className="btn btn-primary" onClick={onCreateNew} disabled={busy}>
+            <Plus size={16} /> Создать диалог
           </button>
-          <button className="menu-action-btn" onClick={() => fileInputRef.current.click()} disabled={busy}>
-            <Upload size={18} /> Загрузить диалог
+          <button
+            className="btn"
+            onClick={() => fileInputRef.current?.click()}
+            disabled={busy}
+          >
+            <Upload size={16} /> Загрузить диалог
           </button>
           <input
-            type="file"
-            accept={GITHUB_CONFIG.FILE_EXTENSION}
             ref={fileInputRef}
+            type="file"
+            accept=".json"
             style={{ display: 'none' }}
             onChange={onImportPc}
           />
         </div>
 
-        <div>
-          <div className="menu-section-header">
-            <h2 className="menu-section-title">
-              Диалоги в репозитории ({filteredFiles.length}
-              {normalizedQuery ? ` из ${cloudFiles.length}` : ''})
+        <div className="cloud-section">
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              gap: '12px',
+              marginBottom: '12px',
+            }}
+          >
+            <h2 style={{ margin: 0 }}>
+              Диалоги в репозитории ({filteredFiles.length})
             </h2>
 
             <div className="search-box">
@@ -205,87 +198,57 @@ export function MainMenu({
             </div>
           </div>
 
-          {busy ? (
-            <div style={{ color: '#9aa5b1', fontSize: '14px' }}>Синхронизация с репозиторием...</div>
+          {busy && cloudFiles.length === 0 ? (
+            <div className="empty-state">Синхронизация с репозиторием...</div>
           ) : cloudFiles.length === 0 ? (
-            <div
-              style={{
-                color: '#9aa5b1',
-                fontSize: '14px',
-                backgroundColor: '#1a1d24',
-                padding: '24px',
-                borderRadius: '8px',
-                border: '1px solid #2d323e',
-              }}
-            >
-              В папке {GITHUB_CONFIG.FOLDER}/ пока нет сохраненных диалогов. Нажмите «Создать диалог», чтобы начать первый!
+            <div className="empty-state">
+              В папке dialogues/ пока нет сохраненных диалогов.
             </div>
           ) : filteredFiles.length === 0 ? (
-            <div
-              style={{
-                color: '#9aa5b1',
-                fontSize: '14px',
-                backgroundColor: '#1a1d24',
-                padding: '24px',
-                borderRadius: '8px',
-                border: '1px solid #2d323e',
-              }}
-            >
-              По запросу «{searchQuery}» ничего не найдено.
+            <div className="empty-state">
+              По запросу «{searchQuery}» диалоги не найдены.
             </div>
           ) : (
-            <div className="dialogues-grid">
-              {filteredFiles.map((file) => {
-                const isMenuOpen = openMenuSha === file.sha;
-                return (
-                  <div
-                    key={file.sha}
-                    className="dialogue-card"
-                    onClick={() => onSelectCloudFile(file)}
-                  >
-                    <button
-                      className={`card-menu-trigger ${isMenuOpen ? 'active' : ''}`}
-                      title="Действия с диалогом"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setOpenMenuSha(isMenuOpen ? null : file.sha);
-                      }}
-                    >
-                      <MoreHorizontal size={16} />
-                    </button>
-
-                    {isMenuOpen && (
-                      <div className="card-dropdown" onClick={(e) => e.stopPropagation()}>
-                        <button
-                          className="card-dropdown-item"
-                          onClick={(e) => handleRename(e, file)}
-                        >
-                          <Edit2 size={13} /> Переименовать
-                        </button>
-                        <button
-                          className="card-dropdown-item"
-                          onClick={(e) => handleDuplicate(e, file)}
-                        >
-                          <Copy size={13} /> Дублировать
-                        </button>
-                        <button
-                          className="card-dropdown-item danger"
-                          onClick={(e) => handleDelete(e, file)}
-                        >
-                          <Trash2 size={13} /> Удалить
-                        </button>
-                      </div>
-                    )}
-
-                    <div className="dialogue-card-icon">
-                      <FileText size={24} />
-                    </div>
-                    <div className="dialogue-card-name">
-                      {stripExtension(file.name)}
-                    </div>
+            <div className="cloud-list">
+              {filteredFiles.map((fileItem) => (
+                <div
+                  key={fileItem.sha}
+                  className="cloud-item"
+                  onClick={() => !busy && onSelectCloudFile(fileItem)}
+                >
+                  <div className="cloud-item-info">
+                    <FileText size={16} color="#fbbf24" />
+                    <span className="cloud-item-name">{fileItem.title}</span>
                   </div>
-                );
-              })}
+
+                  <div className="cloud-item-actions">
+                    <button
+                      className="icon-btn"
+                      title="Переименовать файл"
+                      disabled={busy}
+                      onClick={(e) => handleRename(e, fileItem)}
+                    >
+                      <Edit3 size={15} />
+                    </button>
+                    <button
+                      className="icon-btn"
+                      title="Создать копию файла"
+                      disabled={busy}
+                      onClick={(e) => handleDuplicate(e, fileItem)}
+                    >
+                      <Copy size={15} />
+                    </button>
+                    <button
+                      className="icon-btn danger"
+                      title="Переместить в корзину"
+                      disabled={busy}
+                      onClick={(e) => handleDelete(e, fileItem)}
+                    >
+                      <Trash2 size={15} />
+                    </button>
+                  </div>
+                </div>
+              ))}
             </div>
           )}
         </div>
