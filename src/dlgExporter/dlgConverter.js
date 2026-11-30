@@ -2,7 +2,7 @@ import { NODE_TYPES } from '../constants';
 import { FIELD_TYPES } from './gffWriter';
 
 const ROOT_STRUCT_ID = 0xffffffff;
-const DEFAULT_ANIMATION = 28; // ANIMATION_LOOPING_TALK_NORMAL
+const DEFAULT_ANIMATION = 0; // ANIMATION_LOOPING_TALK_NORMAL
 
 function buildEntryStruct({ structType = 0, text = '', speaker = '', replies = [] }) {
   return {
