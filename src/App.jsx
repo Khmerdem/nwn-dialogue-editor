@@ -19,13 +19,6 @@ import {
   DEFAULT_PATTERNS,
   DEFAULT_TOKENS_BY_CATEGORY,
 } from './constants';
-import {
-  fetchDialogueList,
-  fetchDialogueContent,
-  saveDialogueToCloud,
-  fetchPatternsHub,
-  savePatternToHub,
-} from './githubApi';
 import { NODE_COMPONENTS } from './nodes';
 import { MainMenu } from './MainMenu';
 import { Sidebar } from './Sidebar';
@@ -36,6 +29,7 @@ import { NodeContextMenu } from './NodeContextMenu';
 import { computeAutoLayout } from './autoLayout';
 import { useDialogueStorage, getStoredJson } from './useDialogueStorage';
 import { useCanvasClipboard } from './useCanvasClipboard';
+import { useCloudSync } from './useCloudSync';
 
 const SCREENS = {
   MENU: 'menu',
@@ -83,54 +77,12 @@ export default function App() {
   const [tokensByCategory, setTokensByCategory] = useState(() =>
     normalizeTokenCategories(getStoredJson(STORAGE_KEYS.TOKENS, null))
   );
-  const [githubToken, setGithubToken] = useState(
-    () => localStorage.getItem(STORAGE_KEYS.GITHUB_TOKEN) || ''
-  );
-
   const [dialogueTitle, setDialogueTitle] = useState(GITHUB_CONFIG.DEFAULT_FILENAME);
-  const [isLoadingCloud, setIsLoadingCloud] = useState(false);
-  const [isExitingToMenu, setIsExitingToMenu] = useState(false);
-  const [cloudFiles, setCloudFiles] = useState([]);
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
 
-  const [isHubOpen, setIsHubOpen] = useState(false);
-  const [isHubLoading, setIsHubLoading] = useState(false);
-  const [hubPatterns, setHubPatterns] = useState([]);
   useEffect(() => {
     localStorage.setItem(STORAGE_KEYS.TOKENS, JSON.stringify(tokensByCategory));
   }, [tokensByCategory]);
-
-  const refreshCloudList = useCallback(async () => {
-    setIsLoadingCloud(true);
-    try {
-      const files = await fetchDialogueList(githubToken);
-      setCloudFiles(files);
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setIsLoadingCloud(false);
-    }
-  }, [githubToken]);
-
-  useEffect(() => {
-    if (screen === SCREENS.MENU) {
-      refreshCloudList();
-    }
-  }, [screen, refreshCloudList]);
-
-  const configureGithubToken = useCallback(() => {
-    const entered = window.prompt(
-      `Введите GitHub Personal Access Token для репозитория ${GITHUB_CONFIG.REPO}:`,
-      githubToken
-    );
-    if (entered !== null) {
-      const trimmed = entered.trim();
-      setGithubToken(trimmed);
-      localStorage.setItem(STORAGE_KEYS.GITHUB_TOKEN, trimmed);
-      return trimmed;
-    }
-    return null;
-  }, [githubToken]);
 
   const handleNodeDataChange = useCallback(
     (nodeId, field, value) => {
@@ -144,71 +96,11 @@ export default function App() {
     [setNodes]
   );
 
-  const handleNavigateToLink = useCallback(
-    (rawLink) => {
-      const clean = (rawLink || '').trim();
-      if (!clean) return;
-      const targetId = clean.includes('#') ? clean.split('#').pop() : clean;
-      const targetNode = nodes.find((n) => n.id === targetId);
-
-      if (!targetNode) {
-        alert(`Нода по ссылке «${clean}» не найдена в текущем диалоге.`);
-        return;
-      }
-
-      setNodes((nds) =>
-        nds.map((n) => ({
-          ...n,
-          selected: n.id === targetId,
-        }))
-      );
-
-      if (focusNodeCameraRef.current) {
-        focusNodeCameraRef.current(targetNode);
-      }
-    },
-    [nodes, setNodes]
-  );
-
-  const handleSavePattern = useCallback(
-    async (charName, charTag) => {
-      if (!charName && !charTag) {
-        alert('Сначала заполните Имя или Тег персонажа!');
-        return;
-      }
-      const newPattern = {
-        id: `pat_${Date.now()}`,
-        charName: (charName || '').trim(),
-        charTag: (charTag || '').trim(),
-      };
-      setHasUnsavedChanges(true);
-      setPatterns((prev) => {
-        const exists = prev.some(
-          (p) => p.charName === newPattern.charName && p.charTag === newPattern.charTag
-        );
-        return exists ? prev : [...prev, newPattern];
-      });
-
-      const token = githubToken || configureGithubToken();
-      if (!token) return;
-      try {
-        const updatedHub = await savePatternToHub(newPattern, token);
-        setHubPatterns(updatedHub);
-      } catch (err) {
-        alert(`Паттерн добавлен в диалог, но не сохранился в общий хаб: ${err.message}`);
-      }
-    },
-    [githubToken, configureGithubToken]
-  );
-
   const attachNodeCallbacks = useCallback(
     (rawNodes) =>
       rawNodes.map((node) => ({
         ...node,
-        data: {
-          ...node.data,
-          onChange: handleNodeDataChange,
-        },
+        data: { ...node.data, onChange: handleNodeDataChange },
       })),
     [handleNodeDataChange]
   );
@@ -263,7 +155,6 @@ export default function App() {
     },
     [setEdges]
   );
-
   const buildPayload = useCallback(
     () => ({
       title: dialogueTitle,
@@ -300,7 +191,9 @@ export default function App() {
     },
     [attachNodeCallbacks, setNodes, setEdges]
   );
-  const handleRestoreSuccess = useCallback(() => setScreen(SCREENS.EDITOR), []);
+
+  const enterEditor = useCallback(() => setScreen(SCREENS.EDITOR), []);
+  const exitToMenu = useCallback(() => setScreen(SCREENS.MENU), []);
 
   const { lastLocalSave, clearDraft, downloadToPc, importFromPc } = useDialogueStorage({
     isEditorScreen: screen === SCREENS.EDITOR,
@@ -308,7 +201,33 @@ export default function App() {
     setHasUnsavedChanges,
     buildPayload,
     applyDialogueData,
-    onRestoreSuccess: handleRestoreSuccess,
+    onRestoreSuccess: enterEditor,
+  });
+
+  const {
+    githubToken,
+    configureGithubToken,
+    isLoadingCloud,
+    isExitingToMenu,
+    cloudFiles,
+    refreshCloudList,
+    selectCloudFile,
+    saveCloud,
+    saveAndBackToMenu,
+    isHubOpen,
+    setIsHubOpen,
+    isHubLoading,
+    hubPatterns,
+    openPatternsHub,
+    pushPatternToHub,
+  } = useCloudSync({
+    isMenuScreen: screen === SCREENS.MENU,
+    dialogueTitle,
+    buildPayload,
+    applyDialogueData,
+    clearDraft,
+    onEnterEditor: enterEditor,
+    onExitToMenu: exitToMenu,
   });
 
   const { copyNodeById, cutNodeById } = useCanvasClipboard({
@@ -320,29 +239,44 @@ export default function App() {
     attachNodeCallbacks,
     setHasUnsavedChanges,
   });
+  const handleSavePattern = useCallback(
+    async (charName, charTag) => {
+      if (!charName && !charTag) {
+        alert('Сначала заполните Имя или Тег персонажа!');
+        return;
+      }
+      const newPattern = {
+        id: `pat_${Date.now()}`,
+        charName: (charName || '').trim(),
+        charTag: (charTag || '').trim(),
+      };
+      setHasUnsavedChanges(true);
+      setPatterns((prev) => {
+        const exists = prev.some(
+          (p) => p.charName === newPattern.charName && p.charTag === newPattern.charTag
+        );
+        return exists ? prev : [...prev, newPattern];
+      });
+      await pushPatternToHub(newPattern);
+    },
+    [pushPatternToHub]
+  );
 
-  const handleToggleBranchValue = (nodeId, valueId) => {
-    setHasUnsavedChanges(true);
-    setNodes((nds) =>
-      nds.map((node) => {
-        if (node.id !== nodeId) return node;
-        const nextVal = node.data.branchValue === valueId ? null : valueId;
-        return { ...node, data: { ...node.data, branchValue: nextVal } };
-      })
-    );
-  };
-
-  const handleCopyNodeLink = (node) => {
-    const cleanTitle = (dialogueTitle || GITHUB_CONFIG.DEFAULT_FILENAME).trim();
-    const linkString = `${cleanTitle}#${node.id}`;
-    navigator.clipboard.writeText(linkString).catch(() => {});
-  };
-
-  const handleDeleteNodeById = (nodeId) => {
-    setHasUnsavedChanges(true);
-    setNodes((nds) => nds.filter((n) => n.id !== nodeId));
-    setEdges((eds) => eds.filter((edge) => edge.source !== nodeId && edge.target !== nodeId));
-  };
+  const handleNavigateToLink = useCallback(
+    (rawLink) => {
+      const clean = (rawLink || '').trim();
+      if (!clean) return;
+      const targetId = clean.includes('#') ? clean.split('#').pop() : clean;
+      const targetNode = nodes.find((n) => n.id === targetId);
+      if (!targetNode) {
+        alert(`Нода по ссылке «${clean}» не найдена в текущем диалоге.`);
+        return;
+      }
+      setNodes((nds) => nds.map((n) => ({ ...n, selected: n.id === targetId })));
+      if (focusNodeCameraRef.current) focusNodeCameraRef.current(targetNode);
+    },
+    [nodes, setNodes]
+  );
 
   const decoratedNodes = useMemo(
     () =>
@@ -357,29 +291,6 @@ export default function App() {
     [nodes, searchMatchIds, handleNavigateToLink]
   );
 
-  const handleOpenHub = async () => {
-    setIsHubOpen(true);
-    setIsHubLoading(true);
-    try {
-      const list = await fetchPatternsHub(githubToken);
-      setHubPatterns(list);
-    } catch (err) {
-      alert(`Ошибка загрузки хаба паттернов: ${err.message}`);
-    } finally {
-      setIsHubLoading(false);
-    }
-  };
-
-  const handleAddPatternFromHub = (hubPat) => {
-    setHasUnsavedChanges(true);
-    setPatterns((prev) => {
-      const exists = prev.some(
-        (p) => p.id === hubPat.id || (p.charName === hubPat.charName && p.charTag === hubPat.charTag)
-      );
-      return exists ? prev : [...prev, hubPat];
-    });
-  };
-
   const handleCreateNew = () => {
     const name = window.prompt('Введите название нового файла диалога:', GITHUB_CONFIG.DEFAULT_FILENAME);
     if (name === null) return;
@@ -389,53 +300,13 @@ export default function App() {
     setEdges([]);
     setHasUnsavedChanges(false);
     clearDraft();
-    setScreen(SCREENS.EDITOR);
+    enterEditor();
   };
 
   const handleImportPc = (e) => {
     const file = e.target.files && e.target.files.item(0);
-    importFromPc(file, () => setScreen(SCREENS.EDITOR));
+    importFromPc(file, enterEditor);
     e.target.value = '';
-  };
-
-  const handleSelectCloudFile = async (fileItem) => {
-    setIsLoadingCloud(true);
-    try {
-      const data = await fetchDialogueContent(fileItem.url, githubToken);
-      applyDialogueData(data);
-      clearDraft();
-      setScreen(SCREENS.EDITOR);
-    } catch (err) {
-      alert(`Ошибка открытия файла: ${err.message}`);
-    } finally {
-      setIsLoadingCloud(false);
-    }
-  };
-
-  const handleSaveCloud = async (silent = false) => {
-    const token = githubToken || configureGithubToken();
-    if (!token) return false;
-
-    setIsLoadingCloud(true);
-    try {
-      const savedName = await saveDialogueToCloud(dialogueTitle, buildPayload(), token);
-      clearDraft();
-      setHasUnsavedChanges(false);
-      if (!silent) alert(`Файл "${savedName}" успешно сохранен в репозиторий!`);
-      return true;
-    } catch (err) {
-      alert(`Не удалось сохранить в облако: ${err.message}`);
-      return false;
-    } finally {
-      setIsLoadingCloud(false);
-    }
-  };
-
-  const handleBackToMenu = async () => {
-    setIsExitingToMenu(true);
-    const saved = await handleSaveCloud(true);
-    setIsExitingToMenu(false);
-    if (saved) setScreen(SCREENS.MENU);
   };
 
   if (screen === SCREENS.MENU) {
@@ -448,11 +319,10 @@ export default function App() {
         onConfigureToken={configureGithubToken}
         onCreateNew={handleCreateNew}
         onImportPc={handleImportPc}
-        onSelectCloudFile={handleSelectCloudFile}
+        onSelectCloudFile={selectCloudFile}
       />
     );
   }
-
   const isSelectMode = toolMode === TOOL_MODES.SELECT;
   const activeContextNode = contextMenu
     ? nodes.find((n) => n.id === contextMenu.nodeId) || null
@@ -470,8 +340,10 @@ export default function App() {
         onConfigureToken={configureGithubToken}
         busy={isLoadingCloud || isExitingToMenu}
         isExitingToMenu={isExitingToMenu}
-        onBackToMenu={handleBackToMenu}
-        onSaveCloud={() => handleSaveCloud(false)}
+        onBackToMenu={saveAndBackToMenu}
+        onSaveCloud={async () => {
+          if (await saveCloud(false)) setHasUnsavedChanges(false);
+        }}
         onDownloadPc={() => downloadToPc(dialogueTitle)}
         lastLocalSave={lastLocalSave}
         hasUnsavedChanges={hasUnsavedChanges}
@@ -495,7 +367,7 @@ export default function App() {
           })
         }
         patterns={patterns}
-        onOpenHub={handleOpenHub}
+        onOpenHub={openPatternsHub}
         onRemovePattern={(id) => {
           setPatterns(patterns.filter((p) => p.id !== id));
           setHasUnsavedChanges(true);
@@ -567,12 +439,28 @@ export default function App() {
         node={activeContextNode}
         onClose={() => setContextMenu(null)}
         onSavePattern={handleSavePattern}
-        onToggleBranchValue={handleToggleBranchValue}
+        onToggleBranchValue={(nodeId, valueId) => {
+          setHasUnsavedChanges(true);
+          setNodes((nds) =>
+            nds.map((n) =>
+              n.id === nodeId
+                ? { ...n, data: { ...n.data, branchValue: n.data.branchValue === valueId ? null : valueId } }
+                : n
+            )
+          );
+        }}
         onChangeColor={(nodeId, colorId) => handleNodeDataChange(nodeId, 'color', colorId)}
         onCopyNode={copyNodeById}
         onCutNode={cutNodeById}
-        onCopyLink={handleCopyNodeLink}
-        onDeleteNode={handleDeleteNodeById}
+        onCopyLink={(node) => {
+          const cleanTitle = (dialogueTitle || GITHUB_CONFIG.DEFAULT_FILENAME).trim();
+          navigator.clipboard.writeText(`${cleanTitle}#${node.id}`).catch(() => {});
+        }}
+        onDeleteNode={(nodeId) => {
+          setHasUnsavedChanges(true);
+          setNodes((nds) => nds.filter((n) => n.id !== nodeId));
+          setEdges((eds) => eds.filter((edge) => edge.source !== nodeId && edge.target !== nodeId));
+        }}
       />
 
       <PatternsHubModal
@@ -581,7 +469,15 @@ export default function App() {
         hubPatterns={hubPatterns}
         activePatterns={patterns}
         onClose={() => setIsHubOpen(false)}
-        onAddPatternToDialogue={handleAddPatternFromHub}
+        onAddPatternToDialogue={(hubPat) => {
+          setHasUnsavedChanges(true);
+          setPatterns((prev) => {
+            const exists = prev.some(
+              (p) => p.id === hubPat.id || (p.charName === hubPat.charName && p.charTag === hubPat.charTag)
+            );
+            return exists ? prev : [...prev, hubPat];
+          });
+        }}
       />
     </div>
   );
