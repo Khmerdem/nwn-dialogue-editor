@@ -1,0 +1,206 @@
+{
+  "title": "npc_dialogue_02",
+  "updatedAt": "2026-11-30T00:15:39.057Z",
+  "patterns": [
+    {
+      "id": "pat_1795976445397",
+      "charName": "Геркан",
+      "charTag": "GERKAN"
+    }
+  ],
+  "tokens": {
+    "general": [
+      "<Boy/Girl>",
+      "<boy/girl>",
+      "<Brother/Sister>",
+      "<brother/sister>",
+      "<Class>",
+      "<class>",
+      "<Day/Night>",
+      "<day/night>",
+      "<FirstName>",
+      "<FullName>",
+      "<GameMonth>",
+      "<GameTime>",
+      "<GameYear>",
+      "<Good/Evil>",
+      "<good/evil>",
+      "<He/She>",
+      "<he/she>",
+      "<Him/Her>",
+      "<him/her>",
+      "<His/Her>",
+      "<his/hers>",
+      "<Lad/Lass>",
+      "<Lord/Lady>",
+      "<lord/lady>",
+      "<Male/Female>",
+      "<male/female>",
+      "<Man/Woman>",
+      "<man/woman>",
+      "<Master/Mistress>",
+      "<master/mistress>",
+      "<QuarterDay>",
+      "<quarterday>",
+      "<Race>",
+      "<race>",
+      "<Sir/Madam>",
+      "<sir/madam>",
+      "<StartAction>",
+      "<StartCheck>",
+      "<StartHighlight>",
+      "</Start>",
+      "<bitch/bastard>"
+    ],
+    "skill": [
+      "<CUSTOM3103>[Сочувствие животным]</Start>",
+      "<CUSTOM3103>[Оценка]</Start>",
+      "<CUSTOM3103>[Обман]</Start>",
+      "<CUSTOM3103>[Концетрация]</Start>",
+      "<CUSTOM3103>[Создание брони]</Start>",
+      "<CUSTOM3103>[Изготовление ловушек]</Start>",
+      "<CUSTOM3103>[Создание оружия]</Start>",
+      "<CUSTOM3103>[Обезвреживание ловушек]</Start>",
+      "<CUSTOM3103>[Дисциплина]</Start>",
+      "<CUSTOM3103>[Лечение]</Start>",
+      "<CUSTOM3103>[Маскировка]</Start>",
+      "<CUSTOM3103>[Запугивание]</Start>",
+      "<CUSTOM3103>[Тонкий слух]</Start>",
+      "<CUSTOM3103>[Знание]</Start>",
+      "<CUSTOM3103>[Тихое передвижение]</Start>",
+      "<CUSTOM3103>[Взлом замков]</Start>",
+      "<CUSTOM3103>[Парирование]</Start>",
+      "<CUSTOM3103>[Артистизм]</Start>",
+      "<CUSTOM3103>[Убеждение]</Start>",
+      "<CUSTOM3103>[Карманное воровство]</Start>",
+      "<CUSTOM3103>[Верховая езда]</Start>",
+      "<CUSTOM3103>[Поиск]</Start>",
+      "<CUSTOM3103>[Установка ловушек]</Start>",
+      "<CUSTOM3103>[Колдовство]</Start>",
+      "<CUSTOM3103>[Выслеживание]</Start>",
+      "<CUSTOM3103>[Насмешка]</Start>",
+      "<CUSTOM3103>[Акробатика]</Start>",
+      "<CUSTOM3103>[Использование магических устройств]</Start>"
+    ],
+    "ability": [
+      "<CUSTOM3103>[Сила]</Start>",
+      "<CUSTOM3103>[Ловкость]</Start>",
+      "<CUSTOM3103>[Телосложение]</Start>",
+      "<CUSTOM3103>[Интеллект]</Start>",
+      "<CUSTOM3103>[Мудрость]</Start>",
+      "<CUSTOM3103>[Харизма]</Start>"
+    ],
+    "spell": [
+      "[Spell: Magic Missile]",
+      "[Spell: Charm Person]",
+      "[Spell: Detect Magic]"
+    ],
+    "result": [
+      "<StartAction>[Успех]</Start>",
+      "<StartCheck>[Провал]</Start>"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "node_1795996147897",
+      "type": "npc",
+      "position": {
+        "x": 195.71356134079713,
+        "y": -116.98777359746067
+      },
+      "data": {
+        "charName": "Геркан",
+        "charTag": "GERKAN",
+        "text": "Ква-ква-ква"
+      }
+    },
+    {
+      "id": "node_1795996162224",
+      "type": "player",
+      "position": {
+        "x": 224.0178608556024,
+        "y": 134.23834136918842
+      },
+      "data": {
+        "condition": "<CUSTOM3103>[Обман]</Start>",
+        "text": "Я брехун"
+      }
+    },
+    {
+      "id": "node_1795996370281",
+      "type": "npc",
+      "position": {
+        "x": -21.217572647600548,
+        "y": 396.20006330074716
+      },
+      "data": {
+        "charName": "Геркан",
+        "charTag": "GERKAN",
+        "text": "<StartAction>[Успех]</Start> Да нет, что ты."
+      }
+    },
+    {
+      "id": "node_1795996385464",
+      "type": "npc",
+      "position": {
+        "x": 394.89995531269466,
+        "y": 408.6133011911145
+      },
+      "data": {
+        "charName": "Геркан",
+        "charTag": "GERKAN",
+        "text": "<StartCheck>[Провал]</Start> Да, ты брехун."
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "node_1795996147897",
+      "target": "node_1795996162224",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1795996147897-node_1795996162224",
+      "selected": false
+    },
+    {
+      "source": "node_1795996162224",
+      "target": "node_1795996370281",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1795996162224-node_1795996370281",
+      "selected": false
+    },
+    {
+      "source": "node_1795996162224",
+      "target": "node_1795996385464",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1795996162224-node_1795996385464",
+      "selected": false
+    }
+  ]
+}
