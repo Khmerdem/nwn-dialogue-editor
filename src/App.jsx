@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useEffect, useMemo } from 'react';
+import React, { useState, useCallback, useEffect, useMemo, useRef } from 'react';
 import {
   ReactFlow,
   MiniMap,
@@ -8,6 +8,7 @@ import {
   addEdge,
   MarkerType,
   SelectionMode,
+  useReactFlow,
 } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import {
@@ -51,6 +52,22 @@ const normalizeTokenCategories = (rawTokens) => {
   return DEFAULT_TOKENS_BY_CATEGORY;
 };
 
+function CanvasNavigationBridge({ navRef }) {
+  const { setCenter } = useReactFlow();
+  useEffect(() => {
+    navRef.current = (targetNode) => {
+      const width = targetNode.measured?.width || 300;
+      const height = targetNode.measured?.height || 140;
+      setCenter(
+        targetNode.position.x + width / 2,
+        targetNode.position.y + height / 2,
+        { zoom: 1.1, duration: 350 }
+      );
+    };
+  }, [setCenter, navRef]);
+  return null;
+}
+
 export default function App() {
   const [screen, setScreen] = useState(SCREENS.MENU);
   const [nodes, setNodes, onNodesChange] = useNodesState([]);
@@ -60,6 +77,7 @@ export default function App() {
   const [isCanvasLocked, setIsCanvasLocked] = useState(false);
   const [searchMatchIds, setSearchMatchIds] = useState(() => new Set());
   const [contextMenu, setContextMenu] = useState(null);
+  const focusNodeCameraRef = useRef(null);
 
   const [patterns, setPatterns] = useState(DEFAULT_PATTERNS);
   const [tokensByCategory, setTokensByCategory] = useState(() =>
@@ -78,7 +96,6 @@ export default function App() {
   const [isHubOpen, setIsHubOpen] = useState(false);
   const [isHubLoading, setIsHubLoading] = useState(false);
   const [hubPatterns, setHubPatterns] = useState([]);
-
   useEffect(() => {
     localStorage.setItem(STORAGE_KEYS.TOKENS, JSON.stringify(tokensByCategory));
   }, [tokensByCategory]);
@@ -125,6 +142,32 @@ export default function App() {
       );
     },
     [setNodes]
+  );
+
+  const handleNavigateToLink = useCallback(
+    (rawLink) => {
+      const clean = (rawLink || '').trim();
+      if (!clean) return;
+      const targetId = clean.includes('#') ? clean.split('#').pop() : clean;
+      const targetNode = nodes.find((n) => n.id === targetId);
+
+      if (!targetNode) {
+        alert(`Нода по ссылке «${clean}» не найдена в текущем диалоге.`);
+        return;
+      }
+
+      setNodes((nds) =>
+        nds.map((n) => ({
+          ...n,
+          selected: n.id === targetId,
+        }))
+      );
+
+      if (focusNodeCameraRef.current) {
+        focusNodeCameraRef.current(targetNode);
+      }
+    },
+    [nodes, setNodes]
   );
 
   const handleSavePattern = useCallback(
@@ -220,6 +263,7 @@ export default function App() {
     },
     [setEdges]
   );
+
   const buildPayload = useCallback(
     () => ({
       title: dialogueTitle,
@@ -256,7 +300,6 @@ export default function App() {
     },
     [attachNodeCallbacks, setNodes, setEdges]
   );
-
   const handleRestoreSuccess = useCallback(() => setScreen(SCREENS.EDITOR), []);
 
   const { lastLocalSave, clearDraft, downloadToPc, importFromPc } = useDialogueStorage({
@@ -308,10 +351,12 @@ export default function App() {
         data: {
           ...n.data,
           isSearchMatch: searchMatchIds.has(n.id),
+          onNavigateToLink: handleNavigateToLink,
         },
       })),
-    [nodes, searchMatchIds]
+    [nodes, searchMatchIds, handleNavigateToLink]
   );
+
   const handleOpenHub = async () => {
     setIsHubOpen(true);
     setIsHubLoading(true);
@@ -407,6 +452,7 @@ export default function App() {
       />
     );
   }
+
   const isSelectMode = toolMode === TOOL_MODES.SELECT;
   const activeContextNode = contextMenu
     ? nodes.find((n) => n.id === contextMenu.nodeId) || null
@@ -471,6 +517,11 @@ export default function App() {
           onEdgesChange={handleEdgesChangeWrapped}
           onConnect={onConnect}
           onNodeContextMenu={(e, node) => {
+            const targetTag = e.target?.tagName;
+            if (targetTag === 'INPUT' || targetTag === 'TEXTAREA') {
+              setContextMenu(null);
+              return;
+            }
             e.preventDefault();
             if (isCanvasLocked) return;
             setContextMenu({ nodeId: node.id, x: e.clientX, y: e.clientY });
@@ -491,6 +542,7 @@ export default function App() {
           deleteKeyCode={isCanvasLocked ? [] : ['Backspace', 'Delete']}
         >
           <Background color={CANVAS_CONFIG.GRID_COLOR} gap={CANVAS_CONFIG.GRID_GAP} />
+          <CanvasNavigationBridge navRef={focusNodeCameraRef} />
           <NodeSearchBar nodes={nodes} onHighlightChange={setSearchMatchIds} />
           <CanvasToolbar
             toolMode={toolMode}
