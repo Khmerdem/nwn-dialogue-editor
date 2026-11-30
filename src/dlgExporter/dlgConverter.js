@@ -2,7 +2,7 @@ import { NODE_TYPES } from '../constants';
 import { FIELD_TYPES } from './gffWriter';
 
 const ROOT_STRUCT_ID = 0xffffffff;
-const DEFAULT_ANIMATION = 0; // ANIMATION_LOOPING_TALK_NORMAL
+const DEFAULT_ANIMATION = 0; // По умолчанию (Default)
 
 function buildEntryStruct({ structType = 0, text = '', speaker = '', replies = [] }) {
   return {
@@ -10,7 +10,7 @@ function buildEntryStruct({ structType = 0, text = '', speaker = '', replies = [
     fields: [
       { label: 'Speaker', type: FIELD_TYPES.CEXOSTRING, value: speaker },
       { label: 'Animation', type: FIELD_TYPES.DWORD, value: DEFAULT_ANIMATION },
-      { label: 'AnimLoop', type: FIELD_TYPES.BYTE, value: 1 },
+      { label: 'AnimLoop', type: FIELD_TYPES.BYTE, value: 0 },
       { label: 'Text', type: FIELD_TYPES.CEXOLOCSTRING, value: text },
       { label: 'Script', type: FIELD_TYPES.RESREF, value: '' },
       { label: 'ActionParams', type: FIELD_TYPES.LIST, value: [] },
@@ -28,7 +28,7 @@ function buildReplyStruct({ structType = 0, text = '', entries = [] }) {
     type: structType,
     fields: [
       { label: 'Animation', type: FIELD_TYPES.DWORD, value: DEFAULT_ANIMATION },
-      { label: 'AnimLoop', type: FIELD_TYPES.BYTE, value: 1 },
+      { label: 'AnimLoop', type: FIELD_TYPES.BYTE, value: 0 },
       { label: 'Text', type: FIELD_TYPES.CEXOLOCSTRING, value: text },
       { label: 'Script', type: FIELD_TYPES.RESREF, value: '' },
       { label: 'ActionParams', type: FIELD_TYPES.LIST, value: [] },
@@ -150,22 +150,29 @@ export function convertGraphToDlgStruct(nodes, edges) {
     const children = resolveChildren(nodeId);
     const repliesRefs = [];
 
-    for (const { targetId, viaLinkNode } of children) {
-      const childNode = nodeMap.get(targetId);
-      if (!childNode) continue;
-      const refStructType = repliesRefs.length;
+    if (children.length === 0) {
+      // Если реплика NPC завершает ветку, добавляем пустой ответ -> [Конец диалога]
+      const endReplyIdx = createEmptyReplyIndex([]);
+      repliesRefs.push(buildChildRefStruct(endReplyIdx, false, 0));
+    } else {
+      for (const { targetId, viaLinkNode } of children) {
+        const childNode = nodeMap.get(targetId);
+        if (!childNode) continue;
+        const refStructType = repliesRefs.length;
 
-      if (childNode.type === NODE_TYPES.PLAYER) {
-        const alreadyExists = createdReplyIndex.has(targetId);
-        const replyIdx = processPlayerNode(targetId);
-        repliesRefs.push(buildChildRefStruct(replyIdx, viaLinkNode || alreadyExists, refStructType));
-      } else if (childNode.type === NODE_TYPES.NPC) {
-        const alreadyExists = createdEntryIndex.has(targetId);
-        const nextEntryIdx = processNpcNode(targetId);
-        const bridgeReplyIdx = createEmptyReplyIndex([
-          buildChildRefStruct(nextEntryIdx, viaLinkNode || alreadyExists, 0),
-        ]);
-        repliesRefs.push(buildChildRefStruct(bridgeReplyIdx, false, refStructType));
+        if (childNode.type === NODE_TYPES.PLAYER) {
+          const alreadyExists = createdReplyIndex.has(targetId);
+          const replyIdx = processPlayerNode(targetId);
+          repliesRefs.push(buildChildRefStruct(replyIdx, viaLinkNode || alreadyExists, refStructType));
+        } else if (childNode.type === NODE_TYPES.NPC) {
+          // Если за репликой NPC идёт сразу другая реплика NPC, вставляем пустой ответ -> [Продолжить]
+          const alreadyExists = createdEntryIndex.has(targetId);
+          const nextEntryIdx = processNpcNode(targetId);
+          const bridgeReplyIdx = createEmptyReplyIndex([
+            buildChildRefStruct(nextEntryIdx, viaLinkNode || alreadyExists, 0),
+          ]);
+          repliesRefs.push(buildChildRefStruct(bridgeReplyIdx, false, refStructType));
+        }
       }
     }
 
