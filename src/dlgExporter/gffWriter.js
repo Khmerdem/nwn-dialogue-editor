@@ -16,7 +16,6 @@ const FIELD_TYPES = {
   LIST: 15,
 };
 
-// Таблица перевода Unicode -> Windows-1251 для корректной кириллицы в Aurora Toolset
 function encodeWindows1251(str) {
   const text = str || '';
   const bytes = new Uint8Array(text.length);
@@ -25,28 +24,24 @@ function encodeWindows1251(str) {
     if (code < 0x80) {
       bytes[i] = code;
     } else if (code >= 0x0410 && code <= 0x044f) {
-      bytes[i] = code - 0x0350; // А-Я (0xC0-0xDF), а-я (0xE0-0xFF)
+      bytes[i] = code - 0x0350;
     } else if (code === 0x0401) {
-      bytes[i] = 0xa8; // Ё
+      bytes[i] = 0xa8;
     } else if (code === 0x0451) {
-      bytes[i] = 0xb8; // ё
+      bytes[i] = 0xb8;
     } else if (code === 0x2116) {
-      bytes[i] = 0xb9; // №
+      bytes[i] = 0xb9;
     } else if (code === 0x2013 || code === 0x2014) {
-      bytes[i] = 0x96; // тире -> en-dash
+      bytes[i] = 0x96;
     } else if (code === 0x00ab) {
-      bytes[i] = 0xab; // «
+      bytes[i] = 0xab;
     } else if (code === 0x00bb) {
-      bytes[i] = 0xbb; // »
+      bytes[i] = 0xbb;
     } else {
-      bytes[i] = 0x3f; // '?' для прочих спецсимволов
+      bytes[i] = 0x3f;
     }
   }
   return bytes;
-}
-
-function align4(offset) {
-  return (offset + 3) & ~3;
 }
 
 class ByteBuilder {
@@ -114,7 +109,7 @@ export function buildGffBinary(rootStruct, fileType = 'DLG ', fileVersion = 'V3.
     fieldData.appendUint32(stringCount);
 
     if (hasText) {
-      fieldData.appendUint32(0); // LanguageID = 0
+      fieldData.appendUint32(0);
       fieldData.appendUint32(strBytes.length);
       fieldData.appendBytes(strBytes);
     }
@@ -189,7 +184,8 @@ export function buildGffBinary(rootStruct, fileType = 'DLG ', fileVersion = 'V3.
     }
 
     if (createdFieldIndices.length === 1) {
-      structRecord.dataOrOffset = createdFieldIndices;
+      const [singleFieldIndex] = createdFieldIndices;
+      structRecord.dataOrOffset = singleFieldIndex;
     } else {
       structRecord.dataOrOffset = fieldIndices.length;
       for (const idx of createdFieldIndices) {
@@ -210,9 +206,9 @@ export function buildGffBinary(rootStruct, fileType = 'DLG ', fileVersion = 'V3.
   const fieldOffset = structOffset + structs.length * STRUCT_ENTRY_SIZE;
   const labelOffset = fieldOffset + fields.length * FIELD_ENTRY_SIZE;
   const fieldDataOffset = labelOffset + labels.length * LABEL_SIZE;
-  const fieldIndicesOffset = align4(fieldDataOffset + fieldDataBytes.length);
-  const listIndicesOffset = align4(fieldIndicesOffset + fieldIndicesBytes.length);
-  const totalSize = align4(listIndicesOffset + listIndicesBytes.length);
+  const fieldIndicesOffset = fieldDataOffset + fieldDataBytes.length;
+  const listIndicesOffset = fieldIndicesOffset + fieldIndicesBytes.length;
+  const totalSize = listIndicesOffset + listIndicesBytes.length;
 
   const outBuf = new ArrayBuffer(totalSize);
   const view = new DataView(outBuf);
