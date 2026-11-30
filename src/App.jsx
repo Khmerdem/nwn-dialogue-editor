@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useEffect } from 'react';
+import React, { useState, useCallback, useEffect, useMemo } from 'react';
 import {
   ReactFlow,
   MiniMap,
@@ -30,6 +30,7 @@ import { MainMenu } from './MainMenu';
 import { Sidebar } from './Sidebar';
 import { PatternsHubModal } from './PatternsHubModal';
 import { CanvasToolbar, TOOL_MODES } from './CanvasToolbar';
+import { NodeSearchBar } from './NodeSearchBar';
 import { computeAutoLayout } from './autoLayout';
 import { useDialogueStorage, getStoredJson } from './useDialogueStorage';
 import { useCanvasClipboard } from './useCanvasClipboard';
@@ -56,6 +57,7 @@ export default function App() {
 
   const [toolMode, setToolMode] = useState(TOOL_MODES.SELECT);
   const [isCanvasLocked, setIsCanvasLocked] = useState(false);
+  const [searchMatchIds, setSearchMatchIds] = useState(() => new Set());
 
   const [patterns, setPatterns] = useState(DEFAULT_PATTERNS);
   const [tokensByCategory, setTokensByCategory] = useState(() =>
@@ -272,6 +274,18 @@ export default function App() {
     setHasUnsavedChanges,
   });
 
+  const decoratedNodes = useMemo(
+    () =>
+      nodes.map((n) => ({
+        ...n,
+        data: {
+          ...n.data,
+          isSearchMatch: searchMatchIds.has(n.id),
+        },
+      })),
+    [nodes, searchMatchIds]
+  );
+
   const handleOpenHub = async () => {
     setIsHubOpen(true);
     setIsHubLoading(true);
@@ -419,7 +433,7 @@ export default function App() {
 
       <main className="canvas-wrapper">
         <ReactFlow
-          nodes={nodes}
+          nodes={decoratedNodes}
           edges={edges}
           onNodesChange={handleNodesChangeWrapped}
           onEdgesChange={handleEdgesChangeWrapped}
@@ -435,6 +449,7 @@ export default function App() {
           deleteKeyCode={isCanvasLocked ? [] : ['Backspace', 'Delete']}
         >
           <Background color={CANVAS_CONFIG.GRID_COLOR} gap={CANVAS_CONFIG.GRID_GAP} />
+          <NodeSearchBar nodes={nodes} onHighlightChange={setSearchMatchIds} />
           <CanvasToolbar
             toolMode={toolMode}
             onChangeToolMode={setToolMode}
