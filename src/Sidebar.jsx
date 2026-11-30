@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   Plus,
   User,
@@ -14,6 +14,7 @@ import {
   ChevronRight,
   Link2,
   FileOutput,
+  FileJson,
 } from 'lucide-react';
 import { CANVAS_CONFIG } from './constants';
 import { TokensPanel } from './TokensPanel';
@@ -44,6 +45,19 @@ export function Sidebar({
 }) {
   const [isCreateCollapsed, setIsCreateCollapsed] = useState(false);
   const [isPatternsCollapsed, setIsPatternsCollapsed] = useState(false);
+  const [isDownloadMenuOpen, setIsDownloadMenuOpen] = useState(false);
+  const downloadWrapperRef = useRef(null);
+
+  useEffect(() => {
+    if (!isDownloadMenuOpen) return undefined;
+    const handleOutsideClick = (e) => {
+      if (downloadWrapperRef.current && !downloadWrapperRef.current.contains(e.target)) {
+        setIsDownloadMenuOpen(false);
+      }
+    };
+    window.addEventListener('click', handleOutsideClick);
+    return () => window.removeEventListener('click', handleOutsideClick);
+  }, [isDownloadMenuOpen]);
 
   return (
     <aside className="sidebar">
@@ -76,7 +90,7 @@ export function Sidebar({
           placeholder="Название файла..."
         />
 
-        <div className="btn-row" style={{ marginBottom: '6px' }}>
+        <div className="btn-row">
           <button
             className="btn btn-primary"
             onClick={onSaveCloud}
@@ -85,30 +99,67 @@ export function Sidebar({
           >
             <CloudUpload size={14} /> Сохранить
           </button>
-          <button
-            className="btn"
-            onClick={onDownloadPc}
-            disabled={busy}
-            title="Скачать JSON на компьютер"
-          >
-            <Download size={14} /> JSON
-          </button>
-        </div>
 
-        <button
-          className="btn"
-          style={{
-            width: '100%',
-            justifyContent: 'center',
-            borderColor: '#fbbf24',
-            color: '#fbbf24',
-          }}
-          onClick={onExportDlg}
-          disabled={busy || nodesCount === 0}
-          title="Скомпилировать диалог в формат Neverwinter Nights (.dlg)"
-        >
-          <FileOutput size={14} /> Экспорт .dlg (NWN)
-        </button>
+          <div ref={downloadWrapperRef} style={{ position: 'relative', flex: 1 }}>
+            <button
+              type="button"
+              className="btn"
+              style={{ width: '100%', justifyContent: 'center' }}
+              onClick={() => setIsDownloadMenuOpen((prev) => !prev)}
+              disabled={busy}
+              title="Выбрать формат для скачивания"
+            >
+              <Download size={14} /> Скачать <ChevronDown size={13} />
+            </button>
+
+            {isDownloadMenuOpen && (
+              <div
+                style={{
+                  position: 'absolute',
+                  top: 'calc(100% + 4px)',
+                  right: 0,
+                  width: '195px',
+                  backgroundColor: '#1e222b',
+                  border: '1px solid #3e4c59',
+                  borderRadius: '8px',
+                  boxShadow: '0 10px 24px rgba(0, 0, 0, 0.7)',
+                  padding: '4px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '2px',
+                  zIndex: 150,
+                }}
+              >
+                <button
+                  type="button"
+                  className="context-menu-item"
+                  onClick={() => {
+                    setIsDownloadMenuOpen(false);
+                    onDownloadPc();
+                  }}
+                >
+                  <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <FileJson size={14} color="#38bdf8" /> Формат .json
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  className="context-menu-item"
+                  disabled={nodesCount === 0}
+                  style={{ opacity: nodesCount === 0 ? 0.5 : 1 }}
+                  onClick={() => {
+                    setIsDownloadMenuOpen(false);
+                    onExportDlg();
+                  }}
+                >
+                  <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <FileOutput size={14} color="#fbbf24" /> Формат .dlg (NWN)
+                  </span>
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
 
         <div style={{ fontSize: '11px', color: '#9aa5b1', marginTop: '8px', minHeight: '16px' }}>
           {lastLocalSave
