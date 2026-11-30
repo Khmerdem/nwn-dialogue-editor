@@ -1,0 +1,318 @@
+{
+  "title": "npc_dialogue_01",
+  "updatedAt": "2026-11-30T01:18:17.762Z",
+  "patterns": [
+    {
+      "id": "pat_1796001016057",
+      "charName": "Алистер",
+      "charTag": "ALASTER"
+    }
+  ],
+  "tokens": {
+    "general": [
+      "<Boy/Girl>",
+      "<boy/girl>",
+      "<Brother/Sister>",
+      "<brother/sister>",
+      "<Class>",
+      "<class>",
+      "<Day/Night>",
+      "<day/night>",
+      "<FirstName>",
+      "<FullName>",
+      "<GameMonth>",
+      "<GameTime>",
+      "<GameYear>",
+      "<Good/Evil>",
+      "<good/evil>",
+      "<He/She>",
+      "<he/she>",
+      "<Him/Her>",
+      "<him/her>",
+      "<His/Her>",
+      "<his/hers>",
+      "<Lad/Lass>",
+      "<Lord/Lady>",
+      "<lord/lady>",
+      "<Male/Female>",
+      "<male/female>",
+      "<Man/Woman>",
+      "<man/woman>",
+      "<Master/Mistress>",
+      "<master/mistress>",
+      "<QuarterDay>",
+      "<quarterday>",
+      "<Race>",
+      "<race>",
+      "<Sir/Madam>",
+      "<sir/madam>",
+      "<StartAction>",
+      "<StartCheck>",
+      "<StartHighlight>",
+      "</Start>",
+      "<bitch/bastard>"
+    ],
+    "skill": [
+      "<CUSTOM3103>[Сочувствие животным]</Start>",
+      "<CUSTOM3103>[Оценка]</Start>",
+      "<CUSTOM3103>[Обман]</Start>",
+      "<CUSTOM3103>[Концетрация]</Start>",
+      "<CUSTOM3103>[Создание брони]</Start>",
+      "<CUSTOM3103>[Изготовление ловушек]</Start>",
+      "<CUSTOM3103>[Создание оружия]</Start>",
+      "<CUSTOM3103>[Обезвреживание ловушек]</Start>",
+      "<CUSTOM3103>[Дисциплина]</Start>",
+      "<CUSTOM3103>[Лечение]</Start>",
+      "<CUSTOM3103>[Маскировка]</Start>",
+      "<CUSTOM3103>[Запугивание]</Start>",
+      "<CUSTOM3103>[Тонкий слух]</Start>",
+      "<CUSTOM3103>[Знание]</Start>",
+      "<CUSTOM3103>[Тихое передвижение]</Start>",
+      "<CUSTOM3103>[Взлом замков]</Start>",
+      "<CUSTOM3103>[Парирование]</Start>",
+      "<CUSTOM3103>[Артистизм]</Start>",
+      "<CUSTOM3103>[Убеждение]</Start>",
+      "<CUSTOM3103>[Карманное воровство]</Start>",
+      "<CUSTOM3103>[Верховая езда]</Start>",
+      "<CUSTOM3103>[Поиск]</Start>",
+      "<CUSTOM3103>[Установка ловушек]</Start>",
+      "<CUSTOM3103>[Колдовство]</Start>",
+      "<CUSTOM3103>[Выслеживание]</Start>",
+      "<CUSTOM3103>[Насмешка]</Start>",
+      "<CUSTOM3103>[Акробатика]</Start>",
+      "<CUSTOM3103>[Использование магических устройств]</Start>"
+    ],
+    "ability": [
+      "<CUSTOM3103>[Сила]</Start>",
+      "<CUSTOM3103>[Ловкость]</Start>",
+      "<CUSTOM3103>[Телосложение]</Start>",
+      "<CUSTOM3103>[Интеллект]</Start>",
+      "<CUSTOM3103>[Мудрость]</Start>",
+      "<CUSTOM3103>[Харизма]</Start>"
+    ],
+    "spell": [
+      "[Spell: Magic Missile]",
+      "[Spell: Charm Person]",
+      "[Spell: Detect Magic]"
+    ],
+    "result": [
+      "<StartAction>[Успех]</Start>",
+      "<StartCheck>[Провал]</Start>"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "node_1796000772721",
+      "type": "npc",
+      "position": {
+        "x": 370.1994262176053,
+        "y": 104.62478345433698
+      },
+      "data": {
+        "charName": "Алистер",
+        "charTag": "ALASTER",
+        "text": "Кто ты?",
+        "branchValue": "1"
+      }
+    },
+    {
+      "id": "node_1796000803849",
+      "type": "player",
+      "position": {
+        "x": 74.65908727391962,
+        "y": 402.0345960624581
+      },
+      "data": {
+        "condition": "",
+        "text": "Я пёс"
+      }
+    },
+    {
+      "id": "node_1796000847345",
+      "type": "player",
+      "position": {
+        "x": 450.96268392122937,
+        "y": 402.90834572004286
+      },
+      "data": {
+        "condition": "",
+        "text": "Я кот"
+      }
+    },
+    {
+      "id": "node_1796000854585",
+      "type": "player",
+      "position": {
+        "x": 825.2224367599121,
+        "y": 400.04209268018525
+      },
+      "data": {
+        "condition": "",
+        "text": "Я мышь"
+      }
+    },
+    {
+      "id": "node_1796000878561",
+      "type": "link",
+      "position": {
+        "x": 41.92172801637787,
+        "y": 843.4015499765976
+      },
+      "data": {
+        "text": "",
+        "links": [
+          "npc_dialogue_01#node_1796000847345",
+          "npc_dialogue_01#node_1796000854585"
+        ]
+      }
+    },
+    {
+      "id": "node_1796001099841",
+      "type": "npc",
+      "position": {
+        "x": 52.1857031396429,
+        "y": 618.9698328304773
+      },
+      "data": {
+        "charName": "Алистер",
+        "charTag": "ALASTER",
+        "text": "Я так и думал."
+      }
+    },
+    {
+      "id": "node_1796001136137",
+      "type": "npc",
+      "position": {
+        "x": 439.34735686448744,
+        "y": 619.9159725104466
+      },
+      "data": {
+        "charName": "Алистер",
+        "charTag": "ALASTER",
+        "text": "Ага, а я пингвин"
+      }
+    },
+    {
+      "id": "node_1796001149961",
+      "type": "link",
+      "position": {
+        "x": 434.72530738038154,
+        "y": 847.705263339629
+      },
+      "data": {
+        "text": "",
+        "links": [
+          "npc_dialogue_01#node_1796000803849",
+          "npc_dialogue_01#node_1796000854585"
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "node_1796000772721",
+      "target": "node_1796000803849",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796000772721-node_1796000803849"
+    },
+    {
+      "source": "node_1796000772721",
+      "target": "node_1796000847345",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796000772721-node_1796000847345"
+    },
+    {
+      "source": "node_1796000772721",
+      "target": "node_1796000854585",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796000772721-node_1796000854585"
+    },
+    {
+      "source": "node_1796000803849",
+      "target": "node_1796001099841",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796000803849-node_1796001099841"
+    },
+    {
+      "source": "node_1796001099841",
+      "target": "node_1796000878561",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796001099841-node_1796000878561"
+    },
+    {
+      "source": "node_1796000847345",
+      "target": "node_1796001136137",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796000847345-node_1796001136137"
+    },
+    {
+      "source": "node_1796001136137",
+      "target": "node_1796001149961",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796001136137-node_1796001149961"
+    }
+  ]
+}
