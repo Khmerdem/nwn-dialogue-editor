@@ -138,11 +138,9 @@ export const NPC_COLORS = [
 
 export const MAX_LINKS_PER_NODE = 10;
 
-export const BRANCH_VALUES = [
-  { id: 'start', label: 'Старт диалога', isCrown: true },
-  ...Array.from({ length: 30 }, (_, idx) => ({
-    id: String(idx + 1),
-    label: `Старт ветки ${idx + 1}`,
-    isCrown: false,
-  })),
-];
+export const BRANCH_VALUES = Array.from({ length: 30 }, (_, idx) => ({
+  id: String(idx + 1),
+  label: `Старт ветки ${idx + 1}`,
+  isCrown: false,
+}));
+
