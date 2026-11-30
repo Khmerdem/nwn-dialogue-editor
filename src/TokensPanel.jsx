@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Check, Search, X } from 'lucide-react';
+import { Check, Search, X, ChevronDown, ChevronRight } from 'lucide-react';
 import { TOKEN_CATEGORIES, CANVAS_CONFIG } from './constants';
 
 function insertAtCursorInActiveElement(tokenText) {
@@ -34,7 +34,8 @@ function insertAtCursorInActiveElement(tokenText) {
 }
 
 export function TokensPanel({ tokensByCategory }) {
-  const [activeTab, setActiveTab] = useState(TOKEN_CATEGORIES[0].id);
+  const [isCollapsed, setIsCollapsed] = useState(false);
+  const [activeTab, setActiveTab] = useState(TOKEN_CATEGORIES.id);
   const [searchQuery, setSearchQuery] = useState('');
   const [feedbackToken, setFeedbackToken] = useState(null);
 
@@ -56,89 +57,101 @@ export function TokensPanel({ tokensByCategory }) {
 
   return (
     <div>
-      <h2>Токены NWN (вставка / копия)</h2>
-
-      <div className="search-box" style={{ width: '100%', marginBottom: '10px' }}>
-        <Search size={14} className="search-icon" />
-        <input
-          className="search-input"
-          type="text"
-          style={{ padding: '6px 26px 6px 30px', fontSize: '12px' }}
-          placeholder="Поиск токена..."
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-        />
-        {searchQuery && (
-          <button
-            type="button"
-            className="search-clear-btn"
-            onClick={() => setSearchQuery('')}
-            title="Очистить поиск"
-          >
-            <X size={13} />
-          </button>
-        )}
-      </div>
-
-      <div
-        style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          gap: '4px',
-          marginBottom: '10px',
-          opacity: normalizedQuery ? 0.5 : 1,
-        }}
+      <button
+        type="button"
+        className="sidebar-section-toggle"
+        onClick={() => setIsCollapsed((prev) => !prev)}
+        title={isCollapsed ? 'Развернуть раздел' : 'Свернуть раздел'}
       >
-        {TOKEN_CATEGORIES.map((cat) => {
-          const isActive = !normalizedQuery && activeTab === cat.id;
-          return (
-            <button
-              key={cat.id}
-              type="button"
-              onMouseDown={(e) => e.preventDefault()}
-              onClick={() => {
-                setSearchQuery('');
-                setActiveTab(cat.id);
-              }}
-              style={{
-                padding: '4px 7px',
-                fontSize: '11px',
-                borderRadius: '5px',
-                border: isActive ? '1px solid #fbbf24' : '1px solid #323f4b',
-                backgroundColor: isActive ? 'rgba(251, 191, 36, 0.15)' : '#1a1d24',
-                color: isActive ? '#fbbf24' : '#9aa5b1',
-                cursor: 'pointer',
-                fontWeight: isActive ? 600 : 400,
-              }}
-            >
-              {cat.label}
-            </button>
-          );
-        })}
-      </div>
+        <span>Токены NWN (вставка / копия)</span>
+        {isCollapsed ? <ChevronRight size={14} /> : <ChevronDown size={14} />}
+      </button>
 
-      {visibleTokens.length === 0 ? (
-        <div style={{ fontSize: '11px', color: '#9aa5b1', padding: '6px 0' }}>
-          По запросу «{searchQuery}» токены не найдены.
-        </div>
-      ) : (
-        <div
-          className="tokens-grid"
-          style={{ maxHeight: '185px', overflowY: 'auto', paddingRight: '4px' }}
-        >
-          {visibleTokens.map((tok) => (
-            <button
-              key={tok}
-              type="button"
-              className="token-chip"
-              onMouseDown={(e) => e.preventDefault()}
-              onClick={() => handleTokenAction(tok)}
-              title="Вставить в текст карточки (или скопировать)"
+      {!isCollapsed && (
+        <>
+          <div className="search-box" style={{ width: '100%', marginBottom: '10px' }}>
+            <Search size={14} className="search-icon" />
+            <input
+              className="search-input"
+              type="text"
+              style={{ padding: '6px 26px 6px 30px', fontSize: '12px' }}
+              placeholder="Поиск токена..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                className="search-clear-btn"
+                onClick={() => setSearchQuery('')}
+                title="Очистить поиск"
+              >
+                <X size={13} />
+              </button>
+            )}
+          </div>
+
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: '4px',
+              marginBottom: '10px',
+              opacity: normalizedQuery ? 0.5 : 1,
+            }}
+          >
+            {TOKEN_CATEGORIES.map((cat) => {
+              const isActive = !normalizedQuery && activeTab === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => {
+                    setSearchQuery('');
+                    setActiveTab(cat.id);
+                  }}
+                  style={{
+                    padding: '4px 7px',
+                    fontSize: '11px',
+                    borderRadius: '5px',
+                    border: isActive ? '1px solid #fbbf24' : '1px solid #323f4b',
+                    backgroundColor: isActive ? 'rgba(251, 191, 36, 0.15)' : '#1a1d24',
+                    color: isActive ? '#fbbf24' : '#9aa5b1',
+                    cursor: 'pointer',
+                    fontWeight: isActive ? 600 : 400,
+                  }}
+                >
+                  {cat.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {visibleTokens.length === 0 ? (
+            <div style={{ fontSize: '11px', color: '#9aa5b1', padding: '6px 0' }}>
+              По запросу «{searchQuery}» токены не найдены.
+            </div>
+          ) : (
+            <div
+              className="tokens-grid"
+              style={{ maxHeight: '185px', overflowY: 'auto', paddingRight: '4px' }}
             >
-              {feedbackToken === tok ? <Check size={10} style={{ display: 'inline' }} /> : tok}
-            </button>
-          ))}
-        </div>
+              {visibleTokens.map((tok) => (
+                <button
+                  key={tok}
+                  type="button"
+                  className="token-chip"
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => handleTokenAction(tok)}
+                  title="Вставить в текст карточки (или скопировать)"
+                >
+                  {feedbackToken === tok ? <Check size={10} style={{ display: 'inline' }} /> : tok}
+                </button>
+              ))}
+            </div>
+          )}
+        </>
       )}
     </div>
   );
