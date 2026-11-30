@@ -362,23 +362,28 @@ export function MainMenu({
                 const formattedUpdated = formatDateTime(dates.updatedAt);
 
                 return (
-                  style={
-  isListView
-    ? {
-        display: 'flex',
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        padding: '10px 44px 10px 14px',
-        minHeight: 'unset',
-        position: 'relative',
-        zIndex: isMenuOpen ? 50 : 1,
-      }
-    : {
-        position: 'relative',
-        zIndex: isMenuOpen ? 50 : 1,
-      }
-}
+                 <div
+                      key={file.sha}
+                      className="dialogue-card"
+                      style={
+                        isListView
+                          ? {
+                              display: 'flex',
+                              flexDirection: 'row',
+                              alignItems: 'center',
+                              justifyContent: 'space-between',
+                              padding: '10px 44px 10px 14px',
+                              minHeight: 'unset',
+                              position: 'relative',
+                              zIndex: isMenuOpen ? 50 : 1,
+                            }
+                          : {
+                              position: 'relative',
+                              zIndex: isMenuOpen ? 50 : 1,
+                            }
+                      }
+                      onClick={() => onSelectCloudFile(file)}
+                    >
                     <button
                       className={`card-menu-trigger ${isMenuOpen ? 'active' : ''}`}
                       style={
