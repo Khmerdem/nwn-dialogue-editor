@@ -1,6 +1,6 @@
 import React from 'react';
 import { Handle, Position } from '@xyflow/react';
-import { User, MessageSquare, Crown, Link2, Plus, X, ClipboardPaste } from 'lucide-react';
+import { User, MessageSquare, Crown, Link2, Plus, X, ExternalLink } from 'lucide-react';
 import { NODE_TYPES, NPC_COLORS, MAX_LINKS_PER_NODE } from './constants';
 
 export function NpcNode({ id, data }) {
@@ -142,15 +142,6 @@ export function LinkNode({ id, data }) {
     data.onChange(id, 'links', [...links, '']);
   };
 
-  const pasteFromClipboard = async (index) => {
-    try {
-      const text = await navigator.clipboard.readText();
-      if (text) updateLinkAt(index, text.trim());
-    } catch {
-      // Если браузер заблокировал чтение буфера, пользователь может нажать Ctrl+V прямо в поле
-    }
-  };
-
   return (
     <div className={`custom-node link-node ${data.isSearchMatch ? 'search-match' : ''}`}>
       <Handle type="target" position={Position.Top} />
@@ -174,10 +165,11 @@ export function LinkNode({ id, data }) {
               <button
                 type="button"
                 className="icon-btn"
-                title="Вставить из буфера обмена"
-                onClick={() => pasteFromClipboard(idx)}
+                title="Перейти к указанной ноде"
+                disabled={!linkVal.trim()}
+                onClick={() => data.onNavigateToLink && data.onNavigateToLink(linkVal)}
               >
-                <ClipboardPaste size={13} />
+                <ExternalLink size={13} color={linkVal.trim() ? '#38bdf8' : '#64748b'} />
               </button>
               <button
                 type="button"
