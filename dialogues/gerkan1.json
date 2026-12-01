@@ -1,6 +1,6 @@
 {
   "title": "gerkan1",
-  "updatedAt": "2026-11-30T17:57:48.561Z",
+  "updatedAt": "2026-12-01T14:46:41.835Z",
   "patterns": [],
   "tokens": {
     "general": [
@@ -3577,7 +3577,7 @@
         "y": 80
       },
       "data": {
-        "charName": "",
+        "charName": "Геркан",
         "charTag": "GARKIN",
         "text": "Что ж, <FirstName>, мы на месте. Теперь ты живешь здесь. Надеюсь, дорога тебя не сильно утомила, оставим вещи в прихожей, хочу показать тебе дом. Заодно подумаем над твоим будущим. Ты какой-то неразговорчивый. Скажи что-нибудь, говорить умеешь?",
         "branchValue": "1"
@@ -8036,7 +8036,8 @@
       "markerEnd": {
         "type": "arrowclosed",
         "color": "#94a3b8"
-      }
+      },
+      "selected": false
     },
     {
       "id": "edge_imp_263_node_r_6_node_e_5",
@@ -8051,7 +8052,8 @@
       "markerEnd": {
         "type": "arrowclosed",
         "color": "#94a3b8"
-      }
+      },
+      "selected": false
     },
     {
       "id": "edge_imp_264_node_r_12_node_link_r_12_0",
@@ -8141,7 +8143,8 @@
       "markerEnd": {
         "type": "arrowclosed",
         "color": "#94a3b8"
-      }
+      },
+      "selected": false
     },
     {
       "id": "edge_imp_270_node_e_7_node_r_10",
@@ -8156,7 +8159,8 @@
       "markerEnd": {
         "type": "arrowclosed",
         "color": "#94a3b8"
-      }
+      },
+      "selected": false
     },
     {
       "id": "edge_imp_271_node_r_9_node_e_7",
@@ -8171,7 +8175,8 @@
       "markerEnd": {
         "type": "arrowclosed",
         "color": "#94a3b8"
-      }
+      },
+      "selected": false
     },
     {
       "id": "edge_imp_272_node_e_6_node_r_9",
@@ -8186,7 +8191,8 @@
       "markerEnd": {
         "type": "arrowclosed",
         "color": "#94a3b8"
-      }
+      },
+      "selected": false
     },
     {
       "id": "edge_imp_273_node_r_8_node_e_6",
@@ -8201,7 +8207,8 @@
       "markerEnd": {
         "type": "arrowclosed",
         "color": "#94a3b8"
-      }
+      },
+      "selected": false
     },
     {
       "id": "edge_imp_274_node_e_0_node_r_8",
@@ -8216,7 +8223,8 @@
       "markerEnd": {
         "type": "arrowclosed",
         "color": "#94a3b8"
-      }
+      },
+      "selected": false
     },
     {
       "id": "edge_imp_275_node_e_0_node_r_6",
@@ -8231,7 +8239,8 @@
       "markerEnd": {
         "type": "arrowclosed",
         "color": "#94a3b8"
-      }
+      },
+      "selected": false
     },
     {
       "id": "edge_imp_276_node_r_5_node_link_r_5_0",
@@ -8246,7 +8255,8 @@
       "markerEnd": {
         "type": "arrowclosed",
         "color": "#94a3b8"
-      }
+      },
+      "selected": false
     },
     {
       "id": "edge_imp_277_node_e_1_node_r_5",
@@ -8261,7 +8271,8 @@
       "markerEnd": {
         "type": "arrowclosed",
         "color": "#94a3b8"
-      }
+      },
+      "selected": false
     },
     {
       "id": "edge_imp_278_node_e_4_node_link_e_4_0",
@@ -8321,7 +8332,8 @@
       "markerEnd": {
         "type": "arrowclosed",
         "color": "#94a3b8"
-      }
+      },
+      "selected": false
     },
     {
       "id": "edge_imp_282_node_e_2_node_r_2",
@@ -8336,7 +8348,8 @@
       "markerEnd": {
         "type": "arrowclosed",
         "color": "#94a3b8"
-      }
+      },
+      "selected": false
     },
     {
       "id": "edge_imp_283_node_r_1_node_e_2",
@@ -8351,7 +8364,8 @@
       "markerEnd": {
         "type": "arrowclosed",
         "color": "#94a3b8"
-      }
+      },
+      "selected": false
     },
     {
       "id": "edge_imp_284_node_e_1_node_r_1",
@@ -8366,7 +8380,8 @@
       "markerEnd": {
         "type": "arrowclosed",
         "color": "#94a3b8"
-      }
+      },
+      "selected": false
     },
     {
       "id": "edge_imp_285_node_r_0_node_e_1",
@@ -8381,7 +8396,8 @@
       "markerEnd": {
         "type": "arrowclosed",
         "color": "#94a3b8"
-      }
+      },
+      "selected": false
     },
     {
       "id": "edge_imp_286_node_e_0_node_r_0",
@@ -8396,7 +8412,8 @@
       "markerEnd": {
         "type": "arrowclosed",
         "color": "#94a3b8"
-      }
+      },
+      "selected": false
     }
   ]
 }
