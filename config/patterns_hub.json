@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T14:48:52.510Z",
+  "updatedAt": "2026-12-01T14:53:40.030Z",
   "patterns": [
     {
       "id": "pat_1795976445397",
@@ -15,6 +15,11 @@
       "id": "pat_1796136531516",
       "charName": "Аламонд",
       "charTag": "ALAMOND"
+    },
+    {
+      "id": "pat_1796136818956",
+      "charName": "Бренен",
+      "charTag": "BRENEN"
     }
   ]
 }
