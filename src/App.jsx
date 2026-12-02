@@ -143,45 +143,6 @@ export default function App() {
     [onEdgesChange]
   );
 
-  const createNode = (type, fallbackX, fallbackY, extraData = {}) => {
-    setHasUnsavedChanges(true);
-    const viewportCenter = getViewportCenterRef.current ? getViewportCenterRef.current() : null;
-    const baseX = viewportCenter ? viewportCenter.x : fallbackX;
-    const baseY = viewportCenter ? viewportCenter.y : fallbackY;
-    const jitter = (Math.random() - 0.5) * CANVAS_CONFIG.RANDOM_OFFSET;
-
-    setNodes((nds) => [
-      ...nds,
-      {
-        id: `node_${Date.now()}`,
-        type,
-        position: {
-          x: Math.round(baseX + jitter),
-          y: Math.round(baseY + jitter),
-        },
-        data: { text: '', onChange: handleNodeDataChange, ...extraData },
-      },
-    ]);
-  };
-
-  const onConnect = useCallback(
-    (params) => {
-      setHasUnsavedChanges(true);
-      setEdges((eds) =>
-        addEdge(
-          {
-            ...params,
-            type: 'smoothstep',
-            animated: false,
-            style: { stroke: CANVAS_CONFIG.EDGE_COLOR, strokeWidth: CANVAS_CONFIG.EDGE_WIDTH },
-            markerEnd: { type: MarkerType.ArrowClosed, color: CANVAS_CONFIG.EDGE_COLOR },
-          },
-          eds
-        )
-      );
-    },
-    [setEdges]
-  );
   const buildPayload = useCallback(
     () => ({
       title: dialogueTitle,
@@ -256,17 +217,15 @@ export default function App() {
     onEnterEditor: enterEditor,
     onExitToMenu: exitToMenu,
   });
-  
-  const { copyNodeById, cutNodeById } = useCanvasClipboard({
-    isActive: screen === SCREENS.EDITOR && !isCanvasLocked,
-    nodes,
-    edges,
-    setNodes,
-    setEdges,
-    attachNodeCallbacks,
-    setHasUnsavedChanges,
-  });
-    const { requestDeleteNodes, undo, canUndo, warningToast, dismissToast } = useCanvasHistory({
+
+  const {
+    requestDeleteNodes,
+    saveHistorySnapshot,
+    undo,
+    canUndo,
+    warningToast,
+    dismissToast,
+  } = useCanvasHistory({
     isActive: screen === SCREENS.EDITOR && !isCanvasLocked,
     nodes,
     edges,
@@ -276,7 +235,59 @@ export default function App() {
     setHasUnsavedChanges,
     onHighlightLinks: setSearchMatchIds,
   });
-  
+
+  const { copyNodeById, cutNodeById } = useCanvasClipboard({
+    isActive: screen === SCREENS.EDITOR && !isCanvasLocked,
+    nodes,
+    edges,
+    setNodes,
+    setEdges,
+    attachNodeCallbacks,
+    setHasUnsavedChanges,
+    saveHistorySnapshot,
+  });
+
+  const createNode = (type, fallbackX, fallbackY, extraData = {}) => {
+    saveHistorySnapshot();
+    setHasUnsavedChanges(true);
+    const viewportCenter = getViewportCenterRef.current ? getViewportCenterRef.current() : null;
+    const baseX = viewportCenter ? viewportCenter.x : fallbackX;
+    const baseY = viewportCenter ? viewportCenter.y : fallbackY;
+    const jitter = (Math.random() - 0.5) * CANVAS_CONFIG.RANDOM_OFFSET;
+
+    setNodes((nds) => [
+      ...nds,
+      {
+        id: `node_${Date.now()}`,
+        type,
+        position: {
+          x: Math.round(baseX + jitter),
+          y: Math.round(baseY + jitter),
+        },
+        data: { text: '', onChange: handleNodeDataChange, ...extraData },
+      },
+    ]);
+  };
+
+  const onConnect = useCallback(
+    (params) => {
+      saveHistorySnapshot();
+      setHasUnsavedChanges(true);
+      setEdges((eds) =>
+        addEdge(
+          {
+            ...params,
+            type: 'smoothstep',
+            animated: false,
+            style: { stroke: CANVAS_CONFIG.EDGE_COLOR, strokeWidth: CANVAS_CONFIG.EDGE_WIDTH },
+            markerEnd: { type: MarkerType.ArrowClosed, color: CANVAS_CONFIG.EDGE_COLOR },
+          },
+          eds
+        )
+      );
+    },
+    [setEdges, saveHistorySnapshot]
+  );
   const handleSavePattern = useCallback(
     async (charName, charTag) => {
       if (!charName && !charTag) {
@@ -361,6 +372,7 @@ export default function App() {
       />
     );
   }
+
   const isSelectMode = toolMode === TOOL_MODES.SELECT;
   const activeContextNode = contextMenu
     ? nodes.find((n) => n.id === contextMenu.nodeId) || null
@@ -415,6 +427,7 @@ export default function App() {
         nodesCount={nodes.length}
         onAutoLayout={() => {
           if (nodes.length === 0) return;
+          saveHistorySnapshot();
           setNodes((nds) => computeAutoLayout(nds, edges));
           setHasUnsavedChanges(true);
         }}
@@ -462,7 +475,7 @@ export default function App() {
             isLocked={isCanvasLocked}
             onToggleLock={() => setIsCanvasLocked((prev) => !prev)}
           />
-           <MiniMap
+          <MiniMap
             pannable
             zoomable
             nodeColor={(n) => {
@@ -473,7 +486,6 @@ export default function App() {
             }}
             style={{ backgroundColor: CANVAS_CONFIG.MINIMAP_BG }}
           />
-
         </ReactFlow>
       </main>
 
@@ -499,10 +511,9 @@ export default function App() {
           const cleanTitle = (dialogueTitle || GITHUB_CONFIG.DEFAULT_FILENAME).trim();
           navigator.clipboard.writeText(`${cleanTitle}#${node.id}`).catch(() => {});
         }}
-          onDeleteNode={(nodeId) => {
+        onDeleteNode={(nodeId) => {
           requestDeleteNodes([nodeId]);
         }}
-
       />
 
       <PatternsHubModal
@@ -522,7 +533,7 @@ export default function App() {
         }}
       />
 
-            {warningToast && (
+      {warningToast && (
         <div
           style={{
             position: 'fixed',
