@@ -12,6 +12,30 @@ export const GITHUB_CONFIG = {
   DEFAULT_FILENAME: 'npc_dialogue_01',
 };
 
+export const DIALOGUE_ROOT_FOLDERS = [
+  {
+    id: 'writer_zone',
+    label: 'Рабочая зона сценариста',
+    path: 'dialogues/writer_zone',
+    allowSubfolders: true,
+    description: 'Вложенные папки по квестам и локациям (ПКМ для создания)',
+  },
+  {
+    id: 'final',
+    label: 'Финальные диалоги',
+    path: 'dialogues/final',
+    allowSubfolders: false,
+    description: 'Утверждённые диалоги, готовые к экспорту в модуль',
+  },
+  {
+    id: 'drafts',
+    label: 'Черновики',
+    path: 'dialogues/drafts',
+    allowSubfolders: false,
+    description: 'Черновые наброски и тестовые сцены',
+  },
+];
+
 export const STORAGE_KEYS = {
   PATTERNS: 'nwn_patterns',
   TOKENS: 'nwn_tokens',
