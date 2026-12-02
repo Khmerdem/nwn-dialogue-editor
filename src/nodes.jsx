@@ -29,11 +29,21 @@ function DoubleClickInput({ value, onChange, placeholder, style }) {
       style={{
         ...style,
         cursor: isEditing ? 'text' : 'grab',
+        userSelect: isEditing ? 'text' : 'none',
+        outline: isEditing ? undefined : 'none',
+        borderColor: isEditing ? undefined : '#2d323e',
+        boxShadow: isEditing ? undefined : 'none',
       }}
+      tabIndex={isEditing ? 0 : -1}
       readOnly={!isEditing}
       placeholder={placeholder}
       value={value}
       onChange={onChange}
+      onMouseDown={(e) => {
+        if (!isEditing) {
+          e.preventDefault();
+        }
+      }}
       onDoubleClick={(e) => {
         e.stopPropagation();
         setIsEditing(true);
@@ -74,11 +84,21 @@ function AutoGrowTextarea({ value, onChange, placeholder }) {
         resize: 'none',
         minHeight: '64px',
         cursor: isEditing ? 'text' : 'grab',
+        userSelect: isEditing ? 'text' : 'none',
+        outline: isEditing ? undefined : 'none',
+        borderColor: isEditing ? undefined : '#2d323e',
+        boxShadow: isEditing ? undefined : 'none',
       }}
+      tabIndex={isEditing ? 0 : -1}
       readOnly={!isEditing}
       placeholder={placeholder}
       value={value}
       onChange={onChange}
+      onMouseDown={(e) => {
+        if (!isEditing) {
+          e.preventDefault();
+        }
+      }}
       onDoubleClick={(e) => {
         e.stopPropagation();
         setIsEditing(true);
