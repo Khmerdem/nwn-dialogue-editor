@@ -29,6 +29,7 @@ import { NodeContextMenu } from './NodeContextMenu';
 import { computeAutoLayout } from './autoLayout';
 import { useDialogueStorage, getStoredJson } from './useDialogueStorage';
 import { useCanvasClipboard } from './useCanvasClipboard';
+import { useCanvasHistory } from './useCanvasHistory';
 import { useCloudSync } from './useCloudSync';
 import { exportDialogueToDlg } from './dlgExporter';
 
@@ -255,7 +256,7 @@ export default function App() {
     onEnterEditor: enterEditor,
     onExitToMenu: exitToMenu,
   });
-
+  
   const { copyNodeById, cutNodeById } = useCanvasClipboard({
     isActive: screen === SCREENS.EDITOR && !isCanvasLocked,
     nodes,
@@ -265,6 +266,17 @@ export default function App() {
     attachNodeCallbacks,
     setHasUnsavedChanges,
   });
+    const { requestDeleteNodes, undo, canUndo, warningToast, dismissToast } = useCanvasHistory({
+    isActive: screen === SCREENS.EDITOR && !isCanvasLocked,
+    nodes,
+    edges,
+    setNodes,
+    setEdges,
+    attachNodeCallbacks,
+    setHasUnsavedChanges,
+    onHighlightLinks: setSearchMatchIds,
+  });
+  
   const handleSavePattern = useCallback(
     async (charName, charTag) => {
       if (!charName && !charTag) {
@@ -439,7 +451,7 @@ export default function App() {
           nodesConnectable={!isCanvasLocked}
           elementsSelectable={!isCanvasLocked}
           fitView
-          deleteKeyCode={isCanvasLocked ? [] : ['Backspace', 'Delete']}
+          deleteKeyCode={[]}
         >
           <Background color={CANVAS_CONFIG.GRID_COLOR} gap={CANVAS_CONFIG.GRID_GAP} />
           <CanvasNavigationBridge navRef={focusNodeCameraRef} centerGetterRef={getViewportCenterRef} />
@@ -487,11 +499,10 @@ export default function App() {
           const cleanTitle = (dialogueTitle || GITHUB_CONFIG.DEFAULT_FILENAME).trim();
           navigator.clipboard.writeText(`${cleanTitle}#${node.id}`).catch(() => {});
         }}
-        onDeleteNode={(nodeId) => {
-          setHasUnsavedChanges(true);
-          setNodes((nds) => nds.filter((n) => n.id !== nodeId));
-          setEdges((eds) => eds.filter((edge) => edge.source !== nodeId && edge.target !== nodeId));
+          onDeleteNode={(nodeId) => {
+          requestDeleteNodes([nodeId]);
         }}
+
       />
 
       <PatternsHubModal
@@ -510,6 +521,48 @@ export default function App() {
           });
         }}
       />
+
+            {warningToast && (
+        <div
+          style={{
+            position: 'fixed',
+            bottom: '74px',
+            left: '50%',
+            transform: 'translateX(-50%)',
+            backgroundColor: '#1e222b',
+            border: '1px solid #d97706',
+            color: '#f5f7fa',
+            padding: '10px 16px',
+            borderRadius: '8px',
+            boxShadow: '0 10px 25px rgba(0, 0, 0, 0.75)',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '12px',
+            fontSize: '13px',
+            zIndex: 200,
+          }}
+        >
+          <span>{warningToast}</span>
+          {canUndo && (
+            <button
+              type="button"
+              className="btn"
+              style={{ padding: '4px 10px', borderColor: '#fbbf24', color: '#fbbf24' }}
+              onClick={undo}
+            >
+              Вернуть (Ctrl+Z)
+            </button>
+          )}
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={dismissToast}
+            title="Закрыть"
+          >
+            ✕
+          </button>
+        </div>
+      )}
     </div>
   );
 }
