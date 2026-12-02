@@ -190,3 +190,239 @@ export async function putFileToFolder(folderPath, fileName, payloadObj, token, c
     throw new Error(errInfo.message || `Ошибка записи файла (${putRes.status})`);
   }
 }
+
+// Создание новой подпапки (через служебный файл .gitkeep)
+export async function createFolderInCloud(parentFolderPath, newFolderName, token) {
+  if (!token) throw new Error('Не указан GitHub Personal Access Token!');
+  const cleanFolderName = (newFolderName || '')
+    .trim()
+    .replace(/[\\/:*?"<>|]/g, '_')
+    .replace(/^\/+|\/+$/g, '');
+  if (!cleanFolderName) throw new Error('Некорректное имя папки');
+
+  const targetPath = `${parentFolderPath}/${cleanFolderName}`;
+  await putFileToFolder(
+    targetPath,
+    '.gitkeep',
+    '',
+    token,
+    `Create folder ${targetPath}`
+  );
+  return targetPath;
+}
+
+// Перенос файла диалога из одной папки в другую
+export async function moveDialogueBetweenFolders(fileObj, targetFolderPath, token) {
+  if (!token) throw new Error('Не указан GitHub Personal Access Token!');
+  const fileName = extractFileName(fileObj);
+  const sourceFolder = fileObj.folderPath || GITHUB_CONFIG.FOLDER;
+  if (sourceFolder === targetFolderPath) return fileName;
+
+  const sourceUrl = buildRepoContentsUrl(sourceFolder, fileName);
+  const headers = { ...buildHeaders(token), 'Content-Type': 'application/json' };
+
+  const getRes = await fetch(`${sourceUrl}?t=${Date.now()}`, {
+    method: 'GET',
+    cache: 'no-store',
+    headers,
+  });
+  if (!getRes.ok) throw new Error('Исходный файл не найден');
+
+  const sourceData = await getRes.json();
+  const contentObj = JSON.parse(decodeBase64ToUtf8(sourceData.content));
+
+  await putFileToFolder(
+    targetFolderPath,
+    fileName,
+    contentObj,
+    token,
+    `Move ${fileName} from ${sourceFolder} to ${targetFolderPath}`
+  );
+
+  const delRes = await fetch(sourceUrl, {
+    method: 'DELETE',
+    headers,
+    body: JSON.stringify({
+      message: `Delete ${fileName} from ${sourceFolder} after move`,
+      sha: sourceData.sha,
+    }),
+  });
+
+  if (!delRes.ok) {
+    const errInfo = await delRes.json().catch(() => ({}));
+    throw new Error(errInfo.message || 'Не удалось удалить файл из исходной папки');
+  }
+
+  return fileName;
+}
+
+export async function saveDialogueToCloud(
+  rawTitle,
+  payloadObj,
+  token,
+  folderPath = GITHUB_CONFIG.FOLDER
+) {
+  if (!token) {
+    throw new Error('Не указан GitHub Personal Access Token!');
+  }
+
+  const fileName = normalizeFileName(rawTitle);
+  await putFileToFolder(
+    folderPath,
+    fileName,
+    payloadObj,
+    token,
+    `Update dialogue ${folderPath}/${fileName}`
+  );
+
+  return fileName;
+}
+
+export async function renameDialogueInCloud(oldFileOrName, newRawTitle, token) {
+  if (!token) throw new Error('Не указан GitHub Personal Access Token!');
+  const oldFileName = extractFileName(oldFileOrName);
+  const folderPath = oldFileOrName?.folderPath || GITHUB_CONFIG.FOLDER;
+  const newFileName = normalizeFileName(newRawTitle);
+  if (oldFileName === newFileName) return newFileName;
+
+  const sourceUrl = buildRepoContentsUrl(folderPath, oldFileName);
+  const headers = { ...buildHeaders(token), 'Content-Type': 'application/json' };
+
+  const getRes = await fetch(`${sourceUrl}?t=${Date.now()}`, {
+    method: 'GET',
+    cache: 'no-store',
+    headers,
+  });
+  if (!getRes.ok) throw new Error('Исходный файл не найден');
+
+  const sourceData = await getRes.json();
+  const contentObj = JSON.parse(decodeBase64ToUtf8(sourceData.content));
+  contentObj.title = stripExtension(newFileName);
+
+  await putFileToFolder(
+    folderPath,
+    newFileName,
+    contentObj,
+    token,
+    `Rename ${oldFileName} to ${newFileName}`
+  );
+
+  await fetch(sourceUrl, {
+    method: 'DELETE',
+    headers,
+    body: JSON.stringify({ message: `Delete ${oldFileName} after rename`, sha: sourceData.sha }),
+  });
+
+  return newFileName;
+}
+
+export async function duplicateDialogueInCloud(sourceFileOrName, newRawTitle, token) {
+  if (!token) throw new Error('Не указан GitHub Personal Access Token!');
+  const sourceFileName = extractFileName(sourceFileOrName);
+  const folderPath = sourceFileOrName?.folderPath || GITHUB_CONFIG.FOLDER;
+  const newFileName = normalizeFileName(newRawTitle);
+
+  const sourceUrl = buildRepoContentsUrl(folderPath, sourceFileName);
+  const getRes = await fetch(`${sourceUrl}?t=${Date.now()}`, {
+    method: 'GET',
+    cache: 'no-store',
+    headers: buildHeaders(token),
+  });
+  if (!getRes.ok) throw new Error('Исходный файл не найден');
+
+  const sourceData = await getRes.json();
+  const contentObj = JSON.parse(decodeBase64ToUtf8(sourceData.content));
+  contentObj.title = stripExtension(newFileName);
+  contentObj.updatedAt = new Date().toISOString();
+
+  await putFileToFolder(
+    folderPath,
+    newFileName,
+    contentObj,
+    token,
+    `Duplicate ${sourceFileName} as ${newFileName}`
+  );
+
+  return newFileName;
+}
+
+export async function moveDialogueToTrash(fileOrName, token) {
+  if (!token) {
+    throw new Error('Не указан GitHub Personal Access Token!');
+  }
+
+  const fileName = extractFileName(fileOrName);
+  const folderPath = fileOrName?.folderPath || GITHUB_CONFIG.FOLDER;
+  const sourceUrl = buildRepoContentsUrl(folderPath, fileName);
+  const headers = {
+    ...buildHeaders(token),
+    'Content-Type': 'application/json',
+  };
+
+  const getRes = await fetch(`${sourceUrl}?t=${Date.now()}`, {
+    method: 'GET',
+    cache: 'no-store',
+    headers,
+  });
+  if (!getRes.ok) {
+    throw new Error('Файл не найден в репозитории');
+  }
+  const sourceData = await getRes.json();
+  const decodedContent = JSON.parse(decodeBase64ToUtf8(sourceData.content));
+
+  const trashFileName = `${Date.now()}_${fileName}`;
+  await putFileToFolder(
+    GITHUB_CONFIG.TRASH_FOLDER,
+    trashFileName,
+    decodedContent,
+    token,
+    `Move ${fileName} to trash`
+  );
+
+  const delRes = await fetch(sourceUrl, {
+    method: 'DELETE',
+    headers,
+    body: JSON.stringify({
+      message: `Delete ${fileName} (moved to trash)`,
+      sha: sourceData.sha,
+    }),
+  });
+
+  if (!delRes.ok) {
+    const errInfo = await delRes.json().catch(() => ({}));
+    throw new Error(errInfo.message || 'Не удалось удалить исходный файл');
+  }
+}
+
+export async function fetchFileCommitDates(fileOrName, token) {
+  const cleanName = extractFileName(fileOrName);
+  const folderPath = fileOrName?.folderPath || GITHUB_CONFIG.FOLDER;
+  const filePath = `${folderPath}/${cleanName}`;
+  const url = `${GITHUB_CONFIG.PROTOCOL}/${GITHUB_CONFIG.HOST}/repos/${GITHUB_CONFIG.OWNER}/${GITHUB_CONFIG.REPO}/commits?path=${encodeURIComponent(filePath)}&per_page=100`;
+
+  const res = await fetch(url, {
+    method: 'GET',
+    headers: buildHeaders(token),
+  });
+
+  if (!res.ok) {
+    return { createdAt: null, updatedAt: null };
+  }
+
+  const commits = await res.json();
+  if (!Array.isArray(commits) || commits.length === 0) {
+    return { createdAt: null, updatedAt: null };
+  }
+
+  const latestDate = commits[0]?.commit?.committer?.date || commits[0]?.commit?.author?.date || null;
+  const oldestCommit = commits[commits.length - 1];
+  const createdDate =
+    oldestCommit?.commit?.committer?.date || oldestCommit?.commit?.author?.date || latestDate;
+
+  return {
+    createdAt: createdDate,
+    updatedAt: latestDate,
+  };
+}
+
+export { fetchPatternsHub, savePatternToHub } from './patternsHubApi';
