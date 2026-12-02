@@ -1,20 +1,43 @@
 import { useState, useCallback, useEffect } from 'react';
-import { GITHUB_CONFIG, STORAGE_KEYS } from './constants';
+import { GITHUB_CONFIG, STORAGE_KEYS, DIALOGUE_ROOT_FOLDERS } from './constants';
 import {
-  fetchDialogueList,
+  fetchFolderContents,
+  fetchAllDialogueFolders,
   fetchDialogueContent,
   saveDialogueToCloud,
+  createFolderInCloud,
   fetchPatternsHub,
   savePatternToHub,
 } from './githubApi';
 
-export function useCloudSync({ isMenuScreen, dialogueTitle, buildPayload, applyDialogueData, clearDraft, onEnterEditor, onExitToMenu }) {
+export function useCloudSync({
+  isMenuScreen,
+  dialogueTitle,
+  buildPayload,
+  applyDialogueData,
+  clearDraft,
+  onEnterEditor,
+  onExitToMenu,
+}) {
   const [githubToken, setGithubToken] = useState(
     () => localStorage.getItem(STORAGE_KEYS.GITHUB_TOKEN) || ''
   );
   const [isLoadingCloud, setIsLoadingCloud] = useState(false);
   const [isExitingToMenu, setIsExitingToMenu] = useState(false);
+
+  // Навигация по папкам в Главном меню (null = экран 3 корневых папок)
+  const [currentMenuFolder, setCurrentMenuFolder] = useState(null);
+  const [cloudFolders, setCloudFolders] = useState([]);
   const [cloudFiles, setCloudFiles] = useState([]);
+
+  // Папка текущего открытого в редакторе диалога
+  const [activeDialogueFolder, setActiveDialogueFolder] = useState(
+    DIALOGUE_ROOT_FOLDERS[0].path
+  );
+
+  // Модальное окно выбора папки при сохранении
+  const [isSaveModalOpen, setIsSaveModalOpen] = useState(false);
+  const [allFoldersList, setAllFoldersList] = useState([]);
 
   const [isHubOpen, setIsHubOpen] = useState(false);
   const [isHubLoading, setIsHubLoading] = useState(false);
@@ -37,14 +60,26 @@ export function useCloudSync({ isMenuScreen, dialogueTitle, buildPayload, applyD
   const refreshCloudList = useCallback(async () => {
     setIsLoadingCloud(true);
     try {
-      const files = await fetchDialogueList(githubToken);
-      setCloudFiles(files);
+      const targetPath = currentMenuFolder || GITHUB_CONFIG.FOLDER;
+      const { folders, files } = await fetchFolderContents(targetPath, githubToken);
+
+      // В корне (currentMenuFolder === null) показываем только старые неприкреплённые файлы в dialogues/
+      if (!currentMenuFolder) {
+        setCloudFolders([]);
+        setCloudFiles(files);
+      } else {
+        setCloudFolders(folders);
+        setCloudFiles(files);
+      }
+
+      const treeFolders = await fetchAllDialogueFolders(githubToken);
+      setAllFoldersList(treeFolders);
     } catch (err) {
       console.error(err);
     } finally {
       setIsLoadingCloud(false);
     }
-  }, [githubToken]);
+  }, [currentMenuFolder, githubToken]);
 
   useEffect(() => {
     if (isMenuScreen) {
@@ -56,6 +91,7 @@ export function useCloudSync({ isMenuScreen, dialogueTitle, buildPayload, applyD
     setIsLoadingCloud(true);
     try {
       const data = await fetchDialogueContent(fileItem.url, githubToken);
+      setActiveDialogueFolder(fileItem.folderPath || DIALOGUE_ROOT_FOLDERS[0].path);
       applyDialogueData(data);
       clearDraft();
       onEnterEditor();
@@ -66,15 +102,58 @@ export function useCloudSync({ isMenuScreen, dialogueTitle, buildPayload, applyD
     }
   };
 
-  const saveCloud = async (silent = false) => {
+  // Открыть диалог выбора папки при нажатии кнопки «Сохранить»
+  const openSaveDialog = async () => {
     const token = githubToken || configureGithubToken();
-    if (!token) return false;
+    if (!token) return;
 
     setIsLoadingCloud(true);
     try {
-      const savedName = await saveDialogueToCloud(dialogueTitle, buildPayload(), token);
+      const treeFolders = await fetchAllDialogueFolders(token);
+      setAllFoldersList(treeFolders);
+      setIsSaveModalOpen(true);
+    } finally {
+      setIsLoadingCloud(false);
+    }
+  };
+
+  const handleCreateSubfolder = async (parentPath, newName) => {
+    const token = githubToken || configureGithubToken();
+    if (!token) return null;
+
+    setIsLoadingCloud(true);
+    try {
+      const createdPath = await createFolderInCloud(parentPath, newName, token);
+      const treeFolders = await fetchAllDialogueFolders(token);
+      setAllFoldersList(treeFolders);
+      return createdPath;
+    } catch (err) {
+      alert(`Не удалось создать папку: ${err.message}`);
+      return null;
+    } finally {
+      setIsLoadingCloud(false);
+    }
+  };
+
+  const saveCloudToFolder = async (targetFolderPath, silent = false) => {
+    const token = githubToken || configureGithubToken();
+    if (!token) return false;
+
+    const folderToUse = targetFolderPath || activeDialogueFolder || DIALOGUE_ROOT_FOLDERS[0].path;
+    setIsLoadingCloud(true);
+    try {
+      const savedName = await saveDialogueToCloud(
+        dialogueTitle,
+        buildPayload(),
+        token,
+        folderToUse
+      );
+      setActiveDialogueFolder(folderToUse);
+      setIsSaveModalOpen(false);
       clearDraft();
-      if (!silent) alert(`Файл "${savedName}" успешно сохранен в репозиторий!`);
+      if (!silent) {
+        alert(`Файл "${savedName}" успешно сохранен в папку "${folderToUse}"!`);
+      }
       return true;
     } catch (err) {
       alert(`Не удалось сохранить в облако: ${err.message}`);
@@ -86,7 +165,7 @@ export function useCloudSync({ isMenuScreen, dialogueTitle, buildPayload, applyD
 
   const saveAndBackToMenu = async () => {
     setIsExitingToMenu(true);
-    const saved = await saveCloud(true);
+    const saved = await saveCloudToFolder(activeDialogueFolder, true);
     setIsExitingToMenu(false);
     if (saved) onExitToMenu();
   };
@@ -123,10 +202,20 @@ export function useCloudSync({ isMenuScreen, dialogueTitle, buildPayload, applyD
     configureGithubToken,
     isLoadingCloud,
     isExitingToMenu,
+    currentMenuFolder,
+    setCurrentMenuFolder,
+    cloudFolders,
     cloudFiles,
+    allFoldersList,
+    activeDialogueFolder,
+    setActiveDialogueFolder,
     refreshCloudList,
     selectCloudFile,
-    saveCloud,
+    isSaveModalOpen,
+    setIsSaveModalOpen,
+    openSaveDialog,
+    handleCreateSubfolder,
+    saveCloudToFolder,
     saveAndBackToMenu,
     isHubOpen,
     setIsHubOpen,
