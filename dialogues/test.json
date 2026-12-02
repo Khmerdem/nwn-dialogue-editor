@@ -1,6 +1,6 @@
 {
   "title": "test",
-  "updatedAt": "2026-12-02T12:00:46.357Z",
+  "updatedAt": "2026-12-02T12:09:35.780Z",
   "patterns": [
     {
       "id": "pat_1796136531516",
@@ -115,7 +115,7 @@
       "id": "node_1796136500500",
       "type": "npc",
       "position": {
-        "x": 1250,
+        "x": 1208,
         "y": 80
       },
       "data": {
@@ -473,7 +473,8 @@
         "type": "arrowclosed",
         "color": "#94a3b8"
       },
-      "id": "xy-edge__node_1796136500500-node_1796136542788"
+      "id": "xy-edge__node_1796136500500-node_1796136542788",
+      "selected": false
     },
     {
       "source": "node_1796136500500",
@@ -488,7 +489,8 @@
         "type": "arrowclosed",
         "color": "#94a3b8"
       },
-      "id": "xy-edge__node_1796136500500-node_1796136546115"
+      "id": "xy-edge__node_1796136500500-node_1796136546115",
+      "selected": false
     },
     {
       "source": "node_1796136500500",
@@ -503,7 +505,8 @@
         "type": "arrowclosed",
         "color": "#94a3b8"
       },
-      "id": "xy-edge__node_1796136500500-node_1796136549340"
+      "id": "xy-edge__node_1796136500500-node_1796136549340",
+      "selected": false
     },
     {
       "source": "node_1796136542788",
@@ -548,7 +551,8 @@
         "type": "arrowclosed",
         "color": "#94a3b8"
       },
-      "id": "xy-edge__node_1796136549340-node_1796136900988"
+      "id": "xy-edge__node_1796136549340-node_1796136900988",
+      "selected": false
     },
     {
       "source": "node_1796136549340",
@@ -563,7 +567,8 @@
         "type": "arrowclosed",
         "color": "#94a3b8"
       },
-      "id": "xy-edge__node_1796136549340-node_1796136901148"
+      "id": "xy-edge__node_1796136549340-node_1796136901148",
+      "selected": false
     },
     {
       "source": "node_1796136546115",
