@@ -1,7 +1,6 @@
 import React, { useState, useCallback, useEffect, useMemo, useRef } from 'react';
 import {
   ReactFlow,
-  MiniMap,
   Background,
   useNodesState,
   useEdgesState,
@@ -28,6 +27,7 @@ import { SaveFolderModal } from './SaveFolderModal';
 import { CanvasToolbar, TOOL_MODES } from './CanvasToolbar';
 import { NodeSearchBar } from './NodeSearchBar';
 import { NodeContextMenu } from './NodeContextMenu';
+import { InteractiveMiniMap } from './InteractiveMiniMap';
 import { computeAutoLayout } from './autoLayout';
 import { useDialogueStorage, getStoredJson } from './useDialogueStorage';
 import { useCanvasClipboard } from './useCanvasClipboard';
@@ -391,6 +391,7 @@ export default function App() {
       />
     );
   }
+
   const isSelectMode = toolMode === TOOL_MODES.SELECT;
   const activeContextNode = contextMenu
     ? nodes.find((n) => n.id === contextMenu.nodeId) || null
@@ -448,7 +449,6 @@ export default function App() {
           setHasUnsavedChanges(true);
         }}
       />
-
       <main className="canvas-wrapper">
         <ReactFlow
           nodes={decoratedNodes}
@@ -491,27 +491,10 @@ export default function App() {
             isLocked={isCanvasLocked}
             onToggleLock={() => setIsCanvasLocked((prev) => !prev)}
           />
-          <MiniMap
-            pannable
-            zoomable
-            offsetScale={1.5}
-            nodeStrokeWidth={3}
-            nodeStrokeColor="#14171d"
-            nodeColor={(n) => {
-              if (n.type === NODE_TYPES.PLAYER) return CANVAS_CONFIG.PLAYER_MINIMAP_COLOR;
-              if (n.type === NODE_TYPES.COMMENT) return CANVAS_CONFIG.COMMENT_MINIMAP_COLOR;
-              if (n.type === NODE_TYPES.LINK) return CANVAS_CONFIG.LINK_MINIMAP_COLOR;
-              return CANVAS_CONFIG.NPC_MINIMAP_COLOR;
-            }}
-            style={{
-              backgroundColor: CANVAS_CONFIG.MINIMAP_BG,
-              width: 240,
-              height: 180,
-            }}
-          />
-
+          <InteractiveMiniMap />
         </ReactFlow>
       </main>
+
       <NodeContextMenu
         menuState={contextMenu}
         node={activeContextNode}
