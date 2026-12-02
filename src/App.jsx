@@ -494,14 +494,22 @@ export default function App() {
           <MiniMap
             pannable
             zoomable
+            offsetScale={1.5}
+            nodeStrokeWidth={3}
+            nodeStrokeColor="#14171d"
             nodeColor={(n) => {
               if (n.type === NODE_TYPES.PLAYER) return CANVAS_CONFIG.PLAYER_MINIMAP_COLOR;
               if (n.type === NODE_TYPES.COMMENT) return CANVAS_CONFIG.COMMENT_MINIMAP_COLOR;
               if (n.type === NODE_TYPES.LINK) return CANVAS_CONFIG.LINK_MINIMAP_COLOR;
               return CANVAS_CONFIG.NPC_MINIMAP_COLOR;
             }}
-            style={{ backgroundColor: CANVAS_CONFIG.MINIMAP_BG }}
+            style={{
+              backgroundColor: CANVAS_CONFIG.MINIMAP_BG,
+              width: 240,
+              height: 180,
+            }}
           />
+
         </ReactFlow>
       </main>
       <NodeContextMenu
