@@ -1,7 +1,18 @@
 {
   "title": "roderik",
-  "updatedAt": "2026-11-30T16:39:12.961Z",
-  "patterns": [],
+  "updatedAt": "2026-12-02T13:54:48.981Z",
+  "patterns": [
+    {
+      "id": "pat_1796219193893",
+      "charName": "Родерик",
+      "charTag": "RODERIK"
+    },
+    {
+      "id": "pat_1796219205124",
+      "charName": "Маркус",
+      "charTag": "MARKUS"
+    }
+  ],
   "tokens": {
     "general": [
       "<Boy/Girl>",
@@ -99,12 +110,12 @@
       "id": "node_e_0",
       "type": "npc",
       "position": {
-        "x": 1835,
-        "y": 80
+        "x": 1836.259921049895,
+        "y": 49.76189480252304
       },
       "data": {
-        "charName": "",
-        "charTag": "",
+        "charName": "Родерик",
+        "charTag": "RODERIK",
         "text": "Ох, так и знал, что нас кто-то сдаст.",
         "branchValue": "1"
       }
@@ -114,10 +125,10 @@
       "type": "npc",
       "position": {
         "x": 1835,
-        "y": 337
+        "y": 361
       },
       "data": {
-        "charName": "",
+        "charName": "Маркус",
         "charTag": "MARKUS",
         "text": "Если ответишь на наши вопросы, сохраним тебе жизнь, выбор за тобой.",
         "branchValue": null
@@ -128,11 +139,11 @@
       "type": "npc",
       "position": {
         "x": 1835,
-        "y": 594
+        "y": 641
       },
       "data": {
-        "charName": "",
-        "charTag": "",
+        "charName": "Родерик",
+        "charTag": "RODERIK",
         "text": "Чтоб вас Бездна поглотила, ничего вам не скажу!",
         "branchValue": null
       }
@@ -142,11 +153,11 @@
       "type": "player",
       "position": {
         "x": 1250,
-        "y": 851
+        "y": 918
       },
       "data": {
         "condition": "",
-        "text": "(Запугивание) Будешь молчать, мы тебе все кости переломаем."
+        "text": "<CUSTOM3103>[Запугивание]</Start> Будешь молчать, мы тебе все кости переломаем."
       }
     },
     {
@@ -154,12 +165,13 @@
       "type": "npc",
       "position": {
         "x": 1055,
-        "y": 1108
+        "y": 1198
       },
       "data": {
-        "charName": "",
-        "charTag": "",
-        "text": "(Успех) Не надо! Я скажу что вам надо, не трогайте меня.",
+        "charName": "Родерик",
+        "charTag": "RODERIK",
+        "text": "<StartAction>[Успех]</Start> Не надо! Я скажу что вам надо, не трогайте меня.",
+        "color": "green",
         "branchValue": null
       }
     },
@@ -168,7 +180,7 @@
       "type": "player",
       "position": {
         "x": 1055,
-        "y": 1365
+        "y": 1478
       },
       "data": {
         "condition": "",
@@ -180,11 +192,11 @@
       "type": "npc",
       "position": {
         "x": 1055,
-        "y": 1623
+        "y": 1755
       },
       "data": {
-        "charName": "",
-        "charTag": "",
+        "charName": "Родерик",
+        "charTag": "RODERIK",
         "text": "Не припоминаю такую. А, стой, это же та шлюха из портового района, да?",
         "branchValue": null
       }
@@ -194,7 +206,7 @@
       "type": "player",
       "position": {
         "x": 80,
-        "y": 1889
+        "y": 2035
       },
       "data": {
         "condition": "",
@@ -206,11 +218,11 @@
       "type": "npc",
       "position": {
         "x": 80,
-        "y": 2146
+        "y": 2312
       },
       "data": {
-        "charName": "",
-        "charTag": "",
+        "charName": "Родерик",
+        "charTag": "RODERIK",
         "text": "Она обычно крутится с другой бандой. У нас берёт хабс, иногда закладывает украшения.",
         "branchValue": null
       }
@@ -220,7 +232,7 @@
       "type": "player",
       "position": {
         "x": 470,
-        "y": 1889
+        "y": 2035
       },
       "data": {
         "condition": "",
@@ -232,11 +244,11 @@
       "type": "npc",
       "position": {
         "x": 470,
-        "y": 2146
+        "y": 2312
       },
       "data": {
-        "charName": "",
-        "charTag": "",
+        "charName": "Родерик",
+        "charTag": "RODERIK",
         "text": "Месяц назад. Она забирала у нас браслет, ошейник и серьги.",
         "branchValue": null
       }
@@ -246,10 +258,10 @@
       "type": "npc",
       "position": {
         "x": 470,
-        "y": 2412
+        "y": 2592
       },
       "data": {
-        "charName": "",
+        "charName": "Маркус",
         "charTag": "MARKUS",
         "text": "Какой ещё ошейник?",
         "branchValue": null
@@ -260,11 +272,11 @@
       "type": "npc",
       "position": {
         "x": 470,
-        "y": 2738
+        "y": 2901
       },
       "data": {
-        "charName": "",
-        "charTag": "",
+        "charName": "Родерик",
+        "charTag": "RODERIK",
         "text": "Ну этот, который бабы на шее носят, с камнями.",
         "branchValue": null
       }
@@ -274,7 +286,7 @@
       "type": "player",
       "position": {
         "x": 470,
-        "y": 2995
+        "y": 3178
       },
       "data": {
         "condition": "",
@@ -286,11 +298,11 @@
       "type": "npc",
       "position": {
         "x": 470,
-        "y": 3252
+        "y": 3455
       },
       "data": {
-        "charName": "",
-        "charTag": "",
+        "charName": "Родерик",
+        "charTag": "RODERIK",
         "text": "Да-да, чтоб вас.",
         "branchValue": null
       }
@@ -300,7 +312,7 @@
       "type": "player",
       "position": {
         "x": 1250,
-        "y": 1889
+        "y": 2035
       },
       "data": {
         "condition": "",
@@ -312,11 +324,11 @@
       "type": "npc",
       "position": {
         "x": 1250,
-        "y": 2146
+        "y": 2312
       },
       "data": {
-        "charName": "",
-        "charTag": "",
+        "charName": "Родерик",
+        "charTag": "RODERIK",
         "text": "Кто тебе сказал?",
         "branchValue": null
       }
@@ -326,10 +338,10 @@
       "type": "npc",
       "position": {
         "x": 1250,
-        "y": 2412
+        "y": 2592
       },
       "data": {
-        "charName": "",
+        "charName": "Маркус",
         "charTag": "MARKUS",
         "text": "Отвечай на вопрос.",
         "branchValue": null
@@ -340,11 +352,11 @@
       "type": "npc",
       "position": {
         "x": 1250,
-        "y": 2738
+        "y": 2901
       },
       "data": {
-        "charName": "",
-        "charTag": "",
+        "charName": "Родерик",
+        "charTag": "RODERIK",
         "text": "Нет, это были не мы.",
         "branchValue": null
       }
@@ -354,7 +366,7 @@
       "type": "player",
       "position": {
         "x": 1250,
-        "y": 2995
+        "y": 3178
       },
       "data": {
         "condition": "",
@@ -366,11 +378,11 @@
       "type": "npc",
       "position": {
         "x": 1250,
-        "y": 3252
+        "y": 3455
       },
       "data": {
-        "charName": "",
-        "charTag": "",
+        "charName": "Родерик",
+        "charTag": "RODERIK",
         "text": "Мы пустили об этом слух, чтобы подмять под себя бордель.",
         "branchValue": null
       }
@@ -380,7 +392,7 @@
       "type": "player",
       "position": {
         "x": 1250,
-        "y": 3509
+        "y": 3732
       },
       "data": {
         "condition": "",
@@ -392,11 +404,11 @@
       "type": "npc",
       "position": {
         "x": 1250,
-        "y": 3835
+        "y": 4041
       },
       "data": {
-        "charName": "",
-        "charTag": "",
+        "charName": "Родерик",
+        "charTag": "RODERIK",
         "text": "Нет, мы его даже искали, без толку.",
         "branchValue": null
       }
@@ -406,7 +418,7 @@
       "type": "player",
       "position": {
         "x": 2030,
-        "y": 1889
+        "y": 2035
       },
       "data": {
         "condition": "",
@@ -418,11 +430,11 @@
       "type": "npc",
       "position": {
         "x": 2030,
-        "y": 2146
+        "y": 2312
       },
       "data": {
-        "charName": "",
-        "charTag": "",
+        "charName": "Родерик",
+        "charTag": "RODERIK",
         "text": "Клиенты приносят. Доходяги всё нам отдают.",
         "branchValue": null
       }
@@ -432,7 +444,7 @@
       "type": "player",
       "position": {
         "x": 1055,
-        "y": 4092
+        "y": 4318
       },
       "data": {
         "condition": "",
@@ -444,10 +456,10 @@
       "type": "npc",
       "position": {
         "x": 1055,
-        "y": 4384
+        "y": 4595
       },
       "data": {
-        "charName": "",
+        "charName": "Маркус",
         "charTag": "MARKUS",
         "text": "Тогда я задам вопрос. Куда вы деваете ценности, которые приносят?",
         "branchValue": null
@@ -458,11 +470,11 @@
       "type": "npc",
       "position": {
         "x": 1055,
-        "y": 4641
+        "y": 4872
       },
       "data": {
-        "charName": "",
-        "charTag": "",
+        "charName": "Родерик",
+        "charTag": "RODERIK",
         "text": "Сбываем у одного ювелира.",
         "branchValue": null
       }
@@ -472,7 +484,7 @@
       "type": "player",
       "position": {
         "x": 1055,
-        "y": 4898
+        "y": 5149
       },
       "data": {
         "condition": "",
@@ -484,11 +496,11 @@
       "type": "npc",
       "position": {
         "x": 1055,
-        "y": 5155
+        "y": 5426
       },
       "data": {
-        "charName": "",
-        "charTag": "",
+        "charName": "Родерик",
+        "charTag": "RODERIK",
         "text": "Албарий Хольт. Мы работаем через него.",
         "branchValue": null
       }
@@ -498,7 +510,7 @@
       "type": "player",
       "position": {
         "x": 860,
-        "y": 5412
+        "y": 5703
       },
       "data": {
         "condition": "",
@@ -510,10 +522,10 @@
       "type": "npc",
       "position": {
         "x": 860,
-        "y": 5669
+        "y": 5980
       },
       "data": {
-        "charName": "",
+        "charName": "Маркус",
         "charTag": "MARKUS",
         "text": "Молись, чтобы мы больше не встретились.",
         "branchValue": null
@@ -524,7 +536,7 @@
       "type": "player",
       "position": {
         "x": 1250,
-        "y": 5412
+        "y": 5703
       },
       "data": {
         "condition": "",
@@ -536,10 +548,10 @@
       "type": "npc",
       "position": {
         "x": 1250,
-        "y": 5669
+        "y": 5980
       },
       "data": {
-        "charName": "",
+        "charName": "Маркус",
         "charTag": "MARKUS",
         "text": "Вот как? Что ж, хорошо.",
         "branchValue": null
@@ -550,7 +562,7 @@
       "type": "link",
       "position": {
         "x": 2030,
-        "y": 2412
+        "y": 2592
       },
       "data": {
         "links": [
@@ -566,7 +578,7 @@
       "type": "link",
       "position": {
         "x": 1640,
-        "y": 4092
+        "y": 4318
       },
       "data": {
         "links": [
@@ -581,7 +593,7 @@
       "type": "link",
       "position": {
         "x": 470,
-        "y": 3509
+        "y": 3732
       },
       "data": {
         "links": [
@@ -597,7 +609,7 @@
       "type": "link",
       "position": {
         "x": 80,
-        "y": 2412
+        "y": 2592
       },
       "data": {
         "links": [
@@ -613,12 +625,13 @@
       "type": "npc",
       "position": {
         "x": 2420,
-        "y": 1108
+        "y": 1198
       },
       "data": {
-        "charName": "",
-        "charTag": "",
-        "text": "(Провал) Стоя здесь, в крови моих братьев я вам не сдамся.",
+        "charName": "Родерик",
+        "charTag": "RODERIK",
+        "text": "<StartCheck>[Провал]</Start> Стоя здесь, в крови моих братьев я вам не сдамся.",
+        "color": "red",
         "branchValue": null
       }
     },
@@ -627,7 +640,7 @@
       "type": "player",
       "position": {
         "x": 3395,
-        "y": 851
+        "y": 918
       },
       "data": {
         "condition": "",
@@ -639,10 +652,10 @@
       "type": "npc",
       "position": {
         "x": 3395,
-        "y": 1108
+        "y": 1198
       },
       "data": {
-        "charName": "",
+        "charName": "Маркус",
         "charTag": "MARKUS",
         "text": "Маркус бьёт его по голове.",
         "branchValue": null
@@ -653,7 +666,7 @@
       "type": "player",
       "position": {
         "x": 3395,
-        "y": 1365
+        "y": 1478
       },
       "data": {
         "condition": "",
@@ -665,11 +678,11 @@
       "type": "npc",
       "position": {
         "x": 3395,
-        "y": 1623
+        "y": 1755
       },
       "data": {
-        "charName": "",
-        "charTag": "",
+        "charName": "Родерик",
+        "charTag": "RODERIK",
         "text": "Чёрта с два скажу.",
         "branchValue": null
       }
@@ -679,7 +692,7 @@
       "type": "player",
       "position": {
         "x": 3395,
-        "y": 1889
+        "y": 2035
       },
       "data": {
         "condition": "",
@@ -691,11 +704,11 @@
       "type": "npc",
       "position": {
         "x": 3395,
-        "y": 2146
+        "y": 2312
       },
       "data": {
-        "charName": "",
-        "charTag": "",
+        "charName": "Родерик",
+        "charTag": "RODERIK",
         "text": "А-а-ах, ну уж нет.",
         "branchValue": null
       }
@@ -705,7 +718,7 @@
       "type": "player",
       "position": {
         "x": 3200,
-        "y": 2412
+        "y": 2592
       },
       "data": {
         "condition": "",
@@ -717,7 +730,7 @@
       "type": "player",
       "position": {
         "x": 3590,
-        "y": 2412
+        "y": 2592
       },
       "data": {
         "condition": "",
@@ -729,7 +742,7 @@
       "type": "link",
       "position": {
         "x": 2420,
-        "y": 1365
+        "y": 1478
       },
       "data": {
         "links": [
@@ -742,7 +755,7 @@
       "type": "player",
       "position": {
         "x": 2810,
-        "y": 851
+        "y": 918
       },
       "data": {
         "condition": "",
@@ -754,11 +767,11 @@
       "type": "npc",
       "position": {
         "x": 2810,
-        "y": 1108
+        "y": 1198
       },
       "data": {
-        "charName": "",
-        "charTag": "",
+        "charName": "Родерик",
+        "charTag": "RODERIK",
         "text": "А ты что слепой?",
         "branchValue": null
       }
@@ -768,13 +781,57 @@
       "type": "link",
       "position": {
         "x": 2810,
-        "y": 1365
+        "y": 1478
       },
       "data": {
         "links": [
           "roderik#node_r_8",
           "roderik#node_r_2"
         ]
+      }
+    },
+    {
+      "id": "node_1796219536325",
+      "type": "comment",
+      "position": {
+        "x": 1250,
+        "y": 6257
+      },
+      "data": {
+        "text": "Маркус убивает Родерика"
+      }
+    },
+    {
+      "id": "node_1796219549589",
+      "type": "comment",
+      "position": {
+        "x": 860,
+        "y": 6257
+      },
+      "data": {
+        "text": "Оставили его живым"
+      }
+    },
+    {
+      "id": "node_1796219623301",
+      "type": "comment",
+      "position": {
+        "x": 3735.7504272460938,
+        "y": 915.2499389648438
+      },
+      "data": {
+        "text": "Добавь вариант в котором во время избиения герой может пожалеть его и вовремя остановить Маркуса"
+      }
+    },
+    {
+      "id": "node_1796219640629",
+      "type": "comment",
+      "position": {
+        "x": 2221,
+        "y": 70
+      },
+      "data": {
+        "text": "1) Сделать наводку на Ювелира. Чтобы у героев действительно была причина пойти к нему;\n2) Убрать Пафосное \"Стоя здесь на крови моих братьев\". Он не ультрамарин и не рыцарь.\n3) Добавь герою разные варианты отыгрыша.\n4) Добавить ветку (отдельную внутри этого диалога) Если герой решил оставить Родерика живым, но заетм все равно кликнул на него еще раз."
       }
     }
   ],
@@ -1528,6 +1585,38 @@
         "type": "arrowclosed",
         "color": "#94a3b8"
       }
+    },
+    {
+      "source": "node_e_19",
+      "target": "node_1796219536325",
+      "targetHandle": "top",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_e_19-node_1796219536325top"
+    },
+    {
+      "source": "node_e_20",
+      "target": "node_1796219549589",
+      "targetHandle": "top",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_e_20-node_1796219549589top"
     }
   ]
 }
