@@ -22,11 +22,21 @@ function LinkSlotInput({ value, onChange, placeholder }) {
         fontSize: '11px',
         padding: '5px 8px',
         cursor: isEditing ? 'text' : 'grab',
+        userSelect: isEditing ? 'text' : 'none',
+        outline: isEditing ? undefined : 'none',
+        borderColor: isEditing ? undefined : '#2d323e',
+        boxShadow: isEditing ? undefined : 'none',
       }}
+      tabIndex={isEditing ? 0 : -1}
       readOnly={!isEditing}
       placeholder={placeholder}
       value={value}
       onChange={onChange}
+      onMouseDown={(e) => {
+        if (!isEditing) {
+          e.preventDefault();
+        }
+      }}
       onDoubleClick={(e) => {
         e.stopPropagation();
         setIsEditing(true);
