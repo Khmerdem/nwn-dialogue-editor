@@ -1,6 +1,6 @@
 {
   "title": "test",
-  "updatedAt": "2026-12-02T12:33:15.716Z",
+  "updatedAt": "2026-12-02T12:38:49.719Z",
   "patterns": [
     {
       "id": "pat_1796136531516",
@@ -115,7 +115,7 @@
       "id": "node_1796136500500",
       "type": "npc",
       "position": {
-        "x": 1208,
+        "x": 1250,
         "y": 80
       },
       "data": {
@@ -130,7 +130,7 @@
       "type": "player",
       "position": {
         "x": 80,
-        "y": 356
+        "y": 361
       },
       "data": {
         "condition": "",
@@ -142,7 +142,7 @@
       "type": "player",
       "position": {
         "x": 470,
-        "y": 356
+        "y": 361
       },
       "data": {
         "condition": "Пачка пельменей в руках и пыво",
@@ -154,7 +154,7 @@
       "type": "player",
       "position": {
         "x": 1640,
-        "y": 356
+        "y": 361
       },
       "data": {
         "condition": "",
@@ -166,7 +166,7 @@
       "type": "npc",
       "position": {
         "x": 80,
-        "y": 631
+        "y": 641
       },
       "data": {
         "charName": "Бренен",
@@ -179,7 +179,7 @@
       "type": "player",
       "position": {
         "x": 80,
-        "y": 903
+        "y": 918
       },
       "data": {
         "condition": "",
@@ -191,7 +191,7 @@
       "type": "npc",
       "position": {
         "x": 1445,
-        "y": 631
+        "y": 641
       },
       "data": {
         "charName": "Аламонд",
@@ -204,7 +204,7 @@
       "type": "npc",
       "position": {
         "x": 2420,
-        "y": 631
+        "y": 641
       },
       "data": {
         "charName": "Аламонд",
@@ -218,7 +218,7 @@
       "type": "npc",
       "position": {
         "x": 470,
-        "y": 631
+        "y": 641
       },
       "data": {
         "charName": "Аламонд",
@@ -231,7 +231,7 @@
       "type": "link",
       "position": {
         "x": 80,
-        "y": 1175
+        "y": 1195
       },
       "data": {
         "text": "",
@@ -244,8 +244,8 @@
       "id": "node_1796137074492",
       "type": "comment",
       "position": {
-        "x": 484.06790459561375,
-        "y": 967.0472004978683
+        "x": 470,
+        "y": 918
       },
       "data": {
         "text": "Выливает пиво на прах Геркана"
@@ -256,7 +256,7 @@
       "type": "npc",
       "position": {
         "x": 1835,
-        "y": 903
+        "y": 918
       },
       "data": {
         "charName": "Аламонд",
@@ -268,8 +268,8 @@
       "id": "node_1796137163451",
       "type": "npc",
       "position": {
-        "x": 1126.9232993261078,
-        "y": 1463.853433171588
+        "x": 1250,
+        "y": 1472
       },
       "data": {
         "charName": "Бренен",
@@ -282,7 +282,7 @@
       "type": "npc",
       "position": {
         "x": 1250,
-        "y": 1175
+        "y": 1195
       },
       "data": {
         "charName": "Бренен",
@@ -294,8 +294,8 @@
       "id": "node_1796137164875",
       "type": "npc",
       "position": {
-        "x": 842.7869745598965,
-        "y": 987.6214025985054
+        "x": 860,
+        "y": 918
       },
       "data": {
         "charName": "Бренен",
@@ -308,7 +308,7 @@
       "type": "npc",
       "position": {
         "x": 1250,
-        "y": 903
+        "y": 918
       },
       "data": {
         "charName": "Геркан",
@@ -320,8 +320,8 @@
       "id": "node_1796137415316",
       "type": "link",
       "position": {
-        "x": 1224.0785662665846,
-        "y": 2002.880657127815
+        "x": 1250,
+        "y": 2026
       },
       "data": {
         "text": "",
@@ -334,8 +334,8 @@
       "id": "node_1796137421836",
       "type": "player",
       "position": {
-        "x": 1195.527577001655,
-        "y": 1746.4671067627512
+        "x": 1250,
+        "y": 1749
       },
       "data": {
         "condition": "",
@@ -347,7 +347,7 @@
       "type": "player",
       "position": {
         "x": 1835,
-        "y": 1175
+        "y": 1195
       },
       "data": {
         "condition": "",
@@ -358,8 +358,8 @@
       "id": "node_1796137624908",
       "type": "npc",
       "position": {
-        "x": 1600.1873873716465,
-        "y": 1451.6293735614363
+        "x": 1640,
+        "y": 1472
       },
       "data": {
         "charName": "Аламонд",
@@ -373,7 +373,7 @@
       "type": "npc",
       "position": {
         "x": 2030,
-        "y": 1447
+        "y": 1472
       },
       "data": {
         "charName": "Аламонд",
@@ -387,7 +387,7 @@
       "type": "npc",
       "position": {
         "x": 2030,
-        "y": 1719
+        "y": 1749
       },
       "data": {
         "charName": "Геркан",
@@ -400,7 +400,7 @@
       "type": "player",
       "position": {
         "x": 2030,
-        "y": 1991
+        "y": 2026
       },
       "data": {
         "condition": "",
@@ -412,7 +412,7 @@
       "type": "npc",
       "position": {
         "x": 2030,
-        "y": 2263
+        "y": 2303
       },
       "data": {
         "charName": "Аламонд",
@@ -424,8 +424,8 @@
       "id": "node_1796137869444",
       "type": "npc",
       "position": {
-        "x": 1250,
-        "y": 2600
+        "x": 1231.1406323772324,
+        "y": 2645
       },
       "data": {
         "charName": "Аламонд",
@@ -439,7 +439,7 @@
       "type": "comment",
       "position": {
         "x": 1250,
-        "y": 2941
+        "y": 2991
       },
       "data": {
         "text": "Ты уже говорил с Аламондом "
@@ -450,12 +450,26 @@
       "type": "npc",
       "position": {
         "x": 1250,
-        "y": 3221
+        "y": 3276
       },
       "data": {
         "charName": "",
         "charTag": "",
         "text": ""
+      }
+    },
+    {
+      "id": "node_1796215092734_0",
+      "type": "npc",
+      "position": {
+        "x": 748.2218028368579,
+        "y": 2758.722982525364
+      },
+      "data": {
+        "charName": "Аламонд",
+        "charTag": "ALAMOND",
+        "text": "",
+        "branchValue": "2"
       }
     }
   ],
@@ -521,7 +535,8 @@
         "type": "arrowclosed",
         "color": "#94a3b8"
       },
-      "id": "xy-edge__node_1796136542788-node_1796136786252"
+      "id": "xy-edge__node_1796136542788-node_1796136786252",
+      "selected": false
     },
     {
       "source": "node_1796136786252",
@@ -536,7 +551,8 @@
         "type": "arrowclosed",
         "color": "#94a3b8"
       },
-      "id": "xy-edge__node_1796136786252-node_1796136849732"
+      "id": "xy-edge__node_1796136786252-node_1796136849732",
+      "selected": false
     },
     {
       "source": "node_1796136549340",
@@ -599,7 +615,8 @@
         "type": "arrowclosed",
         "color": "#94a3b8"
       },
-      "id": "xy-edge__node_1796136849732-node_1796136967180"
+      "id": "xy-edge__node_1796136849732-node_1796136967180",
+      "selected": false
     },
     {
       "source": "node_1796136958084",
@@ -615,7 +632,8 @@
         "type": "arrowclosed",
         "color": "#94a3b8"
       },
-      "id": "xy-edge__node_1796136958084-node_1796137074492top"
+      "id": "xy-edge__node_1796136958084-node_1796137074492top",
+      "selected": false
     },
     {
       "source": "node_1796136900988",
@@ -630,7 +648,8 @@
         "type": "arrowclosed",
         "color": "#94a3b8"
       },
-      "id": "xy-edge__node_1796136900988-node_1796137163075"
+      "id": "xy-edge__node_1796136900988-node_1796137163075",
+      "selected": false
     },
     {
       "source": "node_1796136900988",
@@ -645,7 +664,8 @@
         "type": "arrowclosed",
         "color": "#94a3b8"
       },
-      "id": "xy-edge__node_1796136900988-node_1796137164875"
+      "id": "xy-edge__node_1796136900988-node_1796137164875",
+      "selected": false
     },
     {
       "source": "node_1796137285924",
@@ -724,7 +744,8 @@
         "type": "arrowclosed",
         "color": "#94a3b8"
       },
-      "id": "xy-edge__node_1796137421836-node_1796137415316"
+      "id": "xy-edge__node_1796137421836-node_1796137415316",
+      "selected": false
     },
     {
       "source": "node_1796137163075",
@@ -739,7 +760,8 @@
         "type": "arrowclosed",
         "color": "#94a3b8"
       },
-      "id": "xy-edge__node_1796137163075-node_1796137555932"
+      "id": "xy-edge__node_1796137163075-node_1796137555932",
+      "selected": false
     },
     {
       "source": "node_1796137555932",
@@ -754,7 +776,8 @@
         "type": "arrowclosed",
         "color": "#94a3b8"
       },
-      "id": "xy-edge__node_1796137555932-node_1796137624908"
+      "id": "xy-edge__node_1796137555932-node_1796137624908",
+      "selected": false
     },
     {
       "source": "node_1796137555932",
@@ -801,7 +824,8 @@
         "type": "arrowclosed",
         "color": "#94a3b8"
       },
-      "id": "xy-edge__node_1796137651732-node_1796137733881"
+      "id": "xy-edge__node_1796137651732-node_1796137733881",
+      "selected": false
     },
     {
       "source": "node_1796137733881",
