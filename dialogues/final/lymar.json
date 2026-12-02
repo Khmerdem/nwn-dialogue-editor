@@ -1,0 +1,978 @@
+{
+  "title": "lymar",
+  "updatedAt": "2026-11-30T16:36:27.888Z",
+  "patterns": [],
+  "tokens": {
+    "general": [
+      "<Boy/Girl>",
+      "<boy/girl>",
+      "<Brother/Sister>",
+      "<brother/sister>",
+      "<Class>",
+      "<class>",
+      "<Day/Night>",
+      "<day/night>",
+      "<FirstName>",
+      "<FullName>",
+      "<GameMonth>",
+      "<GameTime>",
+      "<GameYear>",
+      "<Good/Evil>",
+      "<good/evil>",
+      "<He/She>",
+      "<he/she>",
+      "<Him/Her>",
+      "<him/her>",
+      "<His/Her>",
+      "<his/hers>",
+      "<Lad/Lass>",
+      "<Lord/Lady>",
+      "<lord/lady>",
+      "<Male/Female>",
+      "<male/female>",
+      "<Man/Woman>",
+      "<man/woman>",
+      "<Master/Mistress>",
+      "<master/mistress>",
+      "<QuarterDay>",
+      "<quarterday>",
+      "<Race>",
+      "<race>",
+      "<Sir/Madam>",
+      "<sir/madam>",
+      "<StartAction>",
+      "<StartCheck>",
+      "<StartHighlight>",
+      "</Start>",
+      "<bitch/bastard>"
+    ],
+    "skill": [
+      "<CUSTOM3103>[Сочувствие животным]</Start>",
+      "<CUSTOM3103>[Оценка]</Start>",
+      "<CUSTOM3103>[Обман]</Start>",
+      "<CUSTOM3103>[Концетрация]</Start>",
+      "<CUSTOM3103>[Создание брони]</Start>",
+      "<CUSTOM3103>[Изготовление ловушек]</Start>",
+      "<CUSTOM3103>[Создание оружия]</Start>",
+      "<CUSTOM3103>[Обезвреживание ловушек]</Start>",
+      "<CUSTOM3103>[Дисциплина]</Start>",
+      "<CUSTOM3103>[Лечение]</Start>",
+      "<CUSTOM3103>[Маскировка]</Start>",
+      "<CUSTOM3103>[Запугивание]</Start>",
+      "<CUSTOM3103>[Тонкий слух]</Start>",
+      "<CUSTOM3103>[Знание]</Start>",
+      "<CUSTOM3103>[Тихое передвижение]</Start>",
+      "<CUSTOM3103>[Взлом замков]</Start>",
+      "<CUSTOM3103>[Парирование]</Start>",
+      "<CUSTOM3103>[Артистизм]</Start>",
+      "<CUSTOM3103>[Убеждение]</Start>",
+      "<CUSTOM3103>[Карманное воровство]</Start>",
+      "<CUSTOM3103>[Верховая езда]</Start>",
+      "<CUSTOM3103>[Поиск]</Start>",
+      "<CUSTOM3103>[Установка ловушек]</Start>",
+      "<CUSTOM3103>[Колдовство]</Start>",
+      "<CUSTOM3103>[Выслеживание]</Start>",
+      "<CUSTOM3103>[Насмешка]</Start>",
+      "<CUSTOM3103>[Акробатика]</Start>",
+      "<CUSTOM3103>[Использование магических устройств]</Start>"
+    ],
+    "ability": [
+      "<CUSTOM3103>[Сила]</Start>",
+      "<CUSTOM3103>[Ловкость]</Start>",
+      "<CUSTOM3103>[Телосложение]</Start>",
+      "<CUSTOM3103>[Интеллект]</Start>",
+      "<CUSTOM3103>[Мудрость]</Start>",
+      "<CUSTOM3103>[Харизма]</Start>"
+    ],
+    "spell": [
+      "[Spell: Magic Missile]",
+      "[Spell: Charm Person]",
+      "[Spell: Detect Magic]"
+    ],
+    "result": [
+      "<StartAction>[Успех]</Start>",
+      "<StartCheck>[Провал]</Start>"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "node_e_4",
+      "type": "npc",
+      "position": {
+        "x": 1055,
+        "y": 1444
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": "Чем могу быть вам полезным?",
+        "branchValue": "2"
+      }
+    },
+    {
+      "id": "node_r_4",
+      "type": "player",
+      "position": {
+        "x": 1055,
+        "y": 1701
+      },
+      "data": {
+        "condition": "",
+        "text": "Мы бы хотели узнать о вашей посетительнице. Она была здесь недавно. Аселия, может быть припоминаете?"
+      }
+    },
+    {
+      "id": "node_e_5",
+      "type": "npc",
+      "position": {
+        "x": 1055,
+        "y": 1967
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": "Аселия?.. Хм, не припоминаю.",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_r_6",
+      "type": "player",
+      "position": {
+        "x": 665,
+        "y": 2224
+      },
+      "data": {
+        "condition": "",
+        "text": "(Убеждение) (Дать 20 золотых) Видели такие монеты у неё в руках? Точно такие же она передавала вам за успокоительные. Возьмите себе, освежите память."
+      }
+    },
+    {
+      "id": "node_e_9",
+      "type": "npc",
+      "position": {
+        "x": 470,
+        "y": 2528
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": "(Успех) Да-да, точно! Точно! Вспомнил. Была такая. Приходила с врачом. Как там его звали? Совсем стар стал. Память подводит.",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_r_11",
+      "type": "player",
+      "position": {
+        "x": 275,
+        "y": 2813
+      },
+      "data": {
+        "condition": "",
+        "text": "(Дать ещё 10 монет) Попробуйте вспомнить, вот как выглядели его деньги."
+      }
+    },
+    {
+      "id": "node_e_11",
+      "type": "npc",
+      "position": {
+        "x": 275,
+        "y": 3079
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": "Аларис Фальк! Вот как его звали! Точно! Они приходили и взяли, успокоительное. Снотворное, но это она брала часто. Там ещё был настой корня тароилла, зелье лечения глубоких ран, сушеные листья архиама, молотый гепкар морозный и эссенцию вахриила. И перевязочные материалы. А ещё там были перчатки. Да! Новые перчатки.",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_e_12",
+      "type": "npc",
+      "position": {
+        "x": 275,
+        "y": 3478
+      },
+      "data": {
+        "charName": "",
+        "charTag": "MARKUS",
+        "text": "Не похоже на набор юного алхимика, на что похоже?",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_r_20",
+      "type": "player",
+      "position": {
+        "x": 80,
+        "y": 3735
+      },
+      "data": {
+        "condition": "",
+        "text": "(Интеллект) Эти препараты безобидны, но могут указывать на операцию самого определённого характера. На какую? Я знаю ответ. А вы?"
+      }
+    },
+    {
+      "id": "node_e_13",
+      "type": "npc",
+      "position": {
+        "x": 470,
+        "y": 4020
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": "Это был аборт! Точно! Да! Она пришла с животом и после приходила без него.",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_e_14",
+      "type": "npc",
+      "position": {
+        "x": 470,
+        "y": 4286
+      },
+      "data": {
+        "charName": "",
+        "charTag": "MARKUS",
+        "text": "По закону города, подобные операции проводятся с разрешения старшего лекаря и администрации округа. У них было это разрешение?",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_e_15",
+      "type": "npc",
+      "position": {
+        "x": 470,
+        "y": 4571
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": "Да! Конечно! Аларис мне его показывал.",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_e_16",
+      "type": "npc",
+      "position": {
+        "x": 470,
+        "y": 4828
+      },
+      "data": {
+        "charName": "",
+        "charTag": "MARKUS",
+        "text": "Так почему вы не ответили сразу?",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_e_17",
+      "type": "npc",
+      "position": {
+        "x": 470,
+        "y": 5085
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": "Испугался.",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_e_18",
+      "type": "npc",
+      "position": {
+        "x": 470,
+        "y": 5342
+      },
+      "data": {
+        "charName": "",
+        "charTag": "MARKUS",
+        "text": "Я так и понял.",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_r_19",
+      "type": "player",
+      "position": {
+        "x": 470,
+        "y": 5599
+      },
+      "data": {
+        "condition": "",
+        "text": "Всего доброго."
+      }
+    },
+    {
+      "id": "node_link_r_20_0",
+      "type": "link",
+      "position": {
+        "x": 80,
+        "y": 4020
+      },
+      "data": {
+        "links": [
+          "lymar#node_e_13"
+        ]
+      }
+    },
+    {
+      "id": "node_r_13",
+      "type": "player",
+      "position": {
+        "x": 470,
+        "y": 3735
+      },
+      "data": {
+        "condition": "",
+        "text": "Без понятия."
+      }
+    },
+    {
+      "id": "node_r_9",
+      "type": "player",
+      "position": {
+        "x": 860,
+        "y": 2813
+      },
+      "data": {
+        "condition": "",
+        "text": "Больше монет не будет."
+      }
+    },
+    {
+      "id": "node_e_10",
+      "type": "npc",
+      "position": {
+        "x": 860,
+        "y": 3079
+      },
+      "data": {
+        "charName": "",
+        "charTag": "MARKUS",
+        "text": "Кажется этот господин не понимает всей важности нашего дела.",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_link_e_10_0",
+      "type": "link",
+      "position": {
+        "x": 860,
+        "y": 3478
+      },
+      "data": {
+        "links": [
+          "lymar#node_e_11"
+        ]
+      }
+    },
+    {
+      "id": "node_e_7",
+      "type": "npc",
+      "position": {
+        "x": 1250,
+        "y": 2528
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": "(Провал) Вы знаете, я вижу монеты, а вспомнить не могу.",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_e_8",
+      "type": "npc",
+      "position": {
+        "x": 1250,
+        "y": 2813
+      },
+      "data": {
+        "charName": "",
+        "charTag": "MARKUS",
+        "text": "Идём, <FirstName>. Старик ничего не расскажет.",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_r_5",
+      "type": "player",
+      "position": {
+        "x": 1835,
+        "y": 2224
+      },
+      "data": {
+        "condition": "",
+        "text": "(Запугивание) Кажется этот господин не идёт нам навстречу. Вы знаете, что бывает с теми, кто препятствует правосудию?"
+      }
+    },
+    {
+      "id": "node_e_6",
+      "type": "npc",
+      "position": {
+        "x": 1640,
+        "y": 2528
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": "(Провал) Чего?! Вы мне угрожаете сейчас, я буду жаловаться!",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_link_e_6_0",
+      "type": "link",
+      "position": {
+        "x": 1640,
+        "y": 2813
+      },
+      "data": {
+        "links": [
+          "lymar#node_e_8"
+        ]
+      }
+    },
+    {
+      "id": "node_link_r_5_0",
+      "type": "link",
+      "position": {
+        "x": 2030,
+        "y": 2528
+      },
+      "data": {
+        "links": [
+          "lymar#node_e_9"
+        ]
+      }
+    },
+    {
+      "id": "node_e_0",
+      "type": "npc",
+      "position": {
+        "x": 1055,
+        "y": 80
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": "Вот всё о чём вы просили, леди Винианель, доставили первым кораблём.",
+        "branchValue": "1"
+      }
+    },
+    {
+      "id": "node_e_1",
+      "type": "npc",
+      "position": {
+        "x": 1055,
+        "y": 337
+      },
+      "data": {
+        "charName": "",
+        "charTag": "VI",
+        "text": "Так быстро? Какое счастье! Благодарю вас! Может быть вам добавить пару золотых сверху? Понимаю, это не много, но очень хочу сделать вам подарок.",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_e_2",
+      "type": "npc",
+      "position": {
+        "x": 1055,
+        "y": 641
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": "Золотые? Конечно не откажусь!",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_e_3",
+      "type": "npc",
+      "position": {
+        "x": 1055,
+        "y": 898
+      },
+      "data": {
+        "charName": "",
+        "charTag": "VI",
+        "text": "Вот, возьмите. Надеюсь они вам пригодятся.",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_link_e_3_0",
+      "type": "link",
+      "position": {
+        "x": 1055,
+        "y": 1155
+      },
+      "data": {
+        "links": [
+          "lymar#node_e_4"
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_imp_1_node_e_18_node_r_19",
+      "source": "node_e_18",
+      "target": "node_r_19",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_2_node_e_17_node_e_18",
+      "source": "node_e_17",
+      "target": "node_e_18",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_3_node_e_16_node_e_17",
+      "source": "node_e_16",
+      "target": "node_e_17",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_4_node_e_15_node_e_16",
+      "source": "node_e_15",
+      "target": "node_e_16",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_5_node_e_14_node_e_15",
+      "source": "node_e_14",
+      "target": "node_e_15",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_6_node_e_13_node_e_14",
+      "source": "node_e_13",
+      "target": "node_e_14",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_7_node_r_20_node_link_r_20_0",
+      "source": "node_r_20",
+      "target": "node_link_r_20_0",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_8_node_e_12_node_r_20",
+      "source": "node_e_12",
+      "target": "node_r_20",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_9_node_r_13_node_e_13",
+      "source": "node_r_13",
+      "target": "node_e_13",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_10_node_e_12_node_r_13",
+      "source": "node_e_12",
+      "target": "node_r_13",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_11_node_e_11_node_e_12",
+      "source": "node_e_11",
+      "target": "node_e_12",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_12_node_r_11_node_e_11",
+      "source": "node_r_11",
+      "target": "node_e_11",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_13_node_e_9_node_r_11",
+      "source": "node_e_9",
+      "target": "node_r_11",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_14_node_e_10_node_link_e_10_0",
+      "source": "node_e_10",
+      "target": "node_link_e_10_0",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_15_node_r_9_node_e_10",
+      "source": "node_r_9",
+      "target": "node_e_10",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_16_node_e_9_node_r_9",
+      "source": "node_e_9",
+      "target": "node_r_9",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_17_node_r_6_node_e_9",
+      "source": "node_r_6",
+      "target": "node_e_9",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_18_node_e_7_node_e_8",
+      "source": "node_e_7",
+      "target": "node_e_8",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_19_node_r_6_node_e_7",
+      "source": "node_r_6",
+      "target": "node_e_7",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_20_node_e_5_node_r_6",
+      "source": "node_e_5",
+      "target": "node_r_6",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_21_node_e_6_node_link_e_6_0",
+      "source": "node_e_6",
+      "target": "node_link_e_6_0",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_22_node_r_5_node_e_6",
+      "source": "node_r_5",
+      "target": "node_e_6",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_23_node_r_5_node_link_r_5_0",
+      "source": "node_r_5",
+      "target": "node_link_r_5_0",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_24_node_e_5_node_r_5",
+      "source": "node_e_5",
+      "target": "node_r_5",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_25_node_r_4_node_e_5",
+      "source": "node_r_4",
+      "target": "node_e_5",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_26_node_e_4_node_r_4",
+      "source": "node_e_4",
+      "target": "node_r_4",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_27_node_e_3_node_link_e_3_0",
+      "source": "node_e_3",
+      "target": "node_link_e_3_0",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_28_node_e_2_node_e_3",
+      "source": "node_e_2",
+      "target": "node_e_3",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_29_node_e_1_node_e_2",
+      "source": "node_e_1",
+      "target": "node_e_2",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_30_node_e_0_node_e_1",
+      "source": "node_e_0",
+      "target": "node_e_1",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    }
+  ]
+}
