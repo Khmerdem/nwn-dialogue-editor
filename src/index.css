@@ -807,3 +807,114 @@ body, html, #root {
 .custom-node.search-match {
   box-shadow: 0 0 0 2px #fbbf24, 0 8px 24px rgba(251, 191, 36, 0.35);
 }
+
+/* --- ШИРОКИЕ ВЫДЕЛЯЕМЫЕ ВЕРХНЯЯ И НИЖНЯЯ ГРАНИЦЫ ДЛЯ СОЕДИНЕНИЯ НОД --- */
+.custom-node .react-flow__handle-top,
+.custom-node .react-flow__handle-bottom {
+  width: 100%;
+  height: 12px;
+  left: 0;
+  transform: none;
+  border-radius: 0;
+  border: none;
+  background: transparent;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+  z-index: 10;
+}
+
+.custom-node .react-flow__handle-top {
+  top: -6px;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+}
+
+.custom-node .react-flow__handle-bottom {
+  bottom: -6px;
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+
+/* Центральный индикатор-полоска, чтобы границы всегда были заметны */
+.custom-node .react-flow__handle-top::after,
+.custom-node .react-flow__handle-bottom::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 44px;
+  height: 4px;
+  border-radius: 2px;
+  background-color: #d97706;
+  opacity: 0.75;
+  transition: width 0.15s ease, opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.custom-node .react-flow__handle-top::after {
+  top: 4px;
+}
+
+.custom-node .react-flow__handle-bottom::after {
+  bottom: 4px;
+}
+
+/* Подсветка всей верхней/нижней границы при наведении или подведении стрелки */
+.custom-node .react-flow__handle-top:hover,
+.custom-node .react-flow__handle-bottom:hover,
+.custom-node .react-flow__handle-top.connectingto,
+.custom-node .react-flow__handle-bottom.connectingto,
+.custom-node .react-flow__handle-top.valid,
+.custom-node .react-flow__handle-bottom.valid {
+  background-color: rgba(251, 191, 36, 0.25);
+  box-shadow: inset 0 0 0 2px #fbbf24;
+}
+
+.custom-node .react-flow__handle-top:hover::after,
+.custom-node .react-flow__handle-bottom:hover::after,
+.custom-node .react-flow__handle-top.connectingto::after,
+.custom-node .react-flow__handle-bottom.connectingto::after {
+  width: 85%;
+  opacity: 1;
+  background-color: #fbbf24;
+}
+
+/* Цвета границ для карточек Игрока, Комментария и Ссылки */
+.player-node .react-flow__handle-top::after,
+.player-node .react-flow__handle-bottom::after {
+  background-color: #14b8a6;
+}
+
+.player-node .react-flow__handle-top:hover,
+.player-node .react-flow__handle-bottom:hover,
+.player-node .react-flow__handle-top.connectingto,
+.player-node .react-flow__handle-bottom.connectingto {
+  background-color: rgba(45, 212, 191, 0.25);
+  box-shadow: inset 0 0 0 2px #2dd4bf;
+}
+
+.player-node .react-flow__handle-top:hover::after,
+.player-node .react-flow__handle-bottom:hover::after {
+  background-color: #2dd4bf;
+}
+
+.comment-node .react-flow__handle-top::after,
+.comment-node .react-flow__handle-bottom::after {
+  background-color: #a855f7;
+}
+
+.comment-node .react-flow__handle-top:hover,
+.comment-node .react-flow__handle-bottom:hover,
+.comment-node .react-flow__handle-top.connectingto,
+.comment-node .react-flow__handle-bottom.connectingto {
+  background-color: rgba(192, 132, 252, 0.25);
+  box-shadow: inset 0 0 0 2px #c084fc;
+}
+
+.link-node .react-flow__handle-top::after {
+  background-color: #38bdf8;
+}
+
+.link-node .react-flow__handle-top:hover,
+.link-node .react-flow__handle-top.connectingto {
+  background-color: rgba(56, 189, 248, 0.25);
+  box-shadow: inset 0 0 0 2px #38bdf8;
+}
