@@ -13,6 +13,7 @@ import {
 import '@xyflow/react/dist/style.css';
 import {
   GITHUB_CONFIG,
+  DIALOGUE_ROOT_FOLDERS,
   STORAGE_KEYS,
   NODE_TYPES,
   CANVAS_CONFIG,
@@ -23,6 +24,7 @@ import { NODE_COMPONENTS } from './nodes';
 import { MainMenu } from './MainMenu';
 import { Sidebar } from './Sidebar';
 import { PatternsHubModal } from './PatternsHubModal';
+import { SaveFolderModal } from './SaveFolderModal';
 import { CanvasToolbar, TOOL_MODES } from './CanvasToolbar';
 import { NodeSearchBar } from './NodeSearchBar';
 import { NodeContextMenu } from './NodeContextMenu';
@@ -197,10 +199,20 @@ export default function App() {
     configureGithubToken,
     isLoadingCloud,
     isExitingToMenu,
+    currentMenuFolder,
+    setCurrentMenuFolder,
+    cloudFolders,
     cloudFiles,
+    allFoldersList,
+    activeDialogueFolder,
+    setActiveDialogueFolder,
     refreshCloudList,
     selectCloudFile,
-    saveCloud,
+    isSaveModalOpen,
+    setIsSaveModalOpen,
+    openSaveDialog,
+    handleCreateSubfolder,
+    saveCloudToFolder,
     saveAndBackToMenu,
     isHubOpen,
     setIsHubOpen,
@@ -340,10 +352,11 @@ export default function App() {
     [nodes, searchMatchIds, handleNavigateToLink]
   );
 
-  const handleCreateNew = () => {
+  const handleCreateNew = (targetFolderFromMenu = null) => {
     const name = window.prompt('Введите название нового файла диалога:', GITHUB_CONFIG.DEFAULT_FILENAME);
     if (name === null) return;
     setDialogueTitle(name.trim().replace(/\.json$/i, '') || GITHUB_CONFIG.DEFAULT_FILENAME);
+    setActiveDialogueFolder(targetFolderFromMenu || DIALOGUE_ROOT_FOLDERS[0].path);
     setPatterns(DEFAULT_PATTERNS);
     setNodes([]);
     setEdges([]);
@@ -354,6 +367,7 @@ export default function App() {
 
   const handleImportPc = (e) => {
     const file = e.target.files && e.target.files.item(0);
+    setActiveDialogueFolder(currentMenuFolder || DIALOGUE_ROOT_FOLDERS[0].path);
     importFromPc(file, enterEditor);
     e.target.value = '';
   };
@@ -361,7 +375,11 @@ export default function App() {
   if (screen === SCREENS.MENU) {
     return (
       <MainMenu
+        currentMenuFolder={currentMenuFolder}
+        onSelectMenuFolder={setCurrentMenuFolder}
+        cloudFolders={cloudFolders}
         cloudFiles={cloudFiles}
+        allFoldersList={allFoldersList}
         isLoading={isLoadingCloud}
         githubToken={githubToken}
         onRefresh={refreshCloudList}
@@ -369,10 +387,10 @@ export default function App() {
         onCreateNew={handleCreateNew}
         onImportPc={handleImportPc}
         onSelectCloudFile={selectCloudFile}
+        onCreateSubfolder={handleCreateSubfolder}
       />
     );
   }
-
   const isSelectMode = toolMode === TOOL_MODES.SELECT;
   const activeContextNode = contextMenu
     ? nodes.find((n) => n.id === contextMenu.nodeId) || null
@@ -391,9 +409,7 @@ export default function App() {
         busy={isLoadingCloud || isExitingToMenu}
         isExitingToMenu={isExitingToMenu}
         onBackToMenu={saveAndBackToMenu}
-        onSaveCloud={async () => {
-          if (await saveCloud(false)) setHasUnsavedChanges(false);
-        }}
+        onSaveCloud={openSaveDialog}
         onDownloadPc={() => downloadToPc(dialogueTitle)}
         onExportDlg={() => exportDialogueToDlg(dialogueTitle, nodes, edges)}
         lastLocalSave={lastLocalSave}
@@ -488,7 +504,6 @@ export default function App() {
           />
         </ReactFlow>
       </main>
-
       <NodeContextMenu
         menuState={contextMenu}
         node={activeContextNode}
@@ -530,6 +545,21 @@ export default function App() {
             );
             return exists ? prev : [...prev, hubPat];
           });
+        }}
+      />
+
+      <SaveFolderModal
+        isOpen={isSaveModalOpen}
+        isLoading={isLoadingCloud}
+        folders={allFoldersList}
+        defaultFolderPath={activeDialogueFolder}
+        dialogueTitle={dialogueTitle}
+        onClose={() => setIsSaveModalOpen(false)}
+        onCreateFolder={handleCreateSubfolder}
+        onConfirmSave={async (targetFolder) => {
+          if (await saveCloudToFolder(targetFolder, false)) {
+            setHasUnsavedChanges(false);
+          }
         }}
       />
 
