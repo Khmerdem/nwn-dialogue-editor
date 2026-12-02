@@ -12,7 +12,9 @@ export function useCanvasClipboard({
   setEdges,
   attachNodeCallbacks,
   setHasUnsavedChanges,
+  saveHistorySnapshot,
 }) {
+
   const [clipboard, setClipboard] = useState(null); // { nodes: [], edges: [] }
 
   const copySelection = useCallback(
