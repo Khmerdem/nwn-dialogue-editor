@@ -1,0 +1,169 @@
+{
+  "title": "object_ratnora2",
+  "updatedAt": "2026-11-30T16:38:38.576Z",
+  "patterns": [],
+  "tokens": {
+    "general": [
+      "<Boy/Girl>",
+      "<boy/girl>",
+      "<Brother/Sister>",
+      "<brother/sister>",
+      "<Class>",
+      "<class>",
+      "<Day/Night>",
+      "<day/night>",
+      "<FirstName>",
+      "<FullName>",
+      "<GameMonth>",
+      "<GameTime>",
+      "<GameYear>",
+      "<Good/Evil>",
+      "<good/evil>",
+      "<He/She>",
+      "<he/she>",
+      "<Him/Her>",
+      "<him/her>",
+      "<His/Her>",
+      "<his/hers>",
+      "<Lad/Lass>",
+      "<Lord/Lady>",
+      "<lord/lady>",
+      "<Male/Female>",
+      "<male/female>",
+      "<Man/Woman>",
+      "<man/woman>",
+      "<Master/Mistress>",
+      "<master/mistress>",
+      "<QuarterDay>",
+      "<quarterday>",
+      "<Race>",
+      "<race>",
+      "<Sir/Madam>",
+      "<sir/madam>",
+      "<StartAction>",
+      "<StartCheck>",
+      "<StartHighlight>",
+      "</Start>",
+      "<bitch/bastard>"
+    ],
+    "skill": [
+      "<CUSTOM3103>[Сочувствие животным]</Start>",
+      "<CUSTOM3103>[Оценка]</Start>",
+      "<CUSTOM3103>[Обман]</Start>",
+      "<CUSTOM3103>[Концетрация]</Start>",
+      "<CUSTOM3103>[Создание брони]</Start>",
+      "<CUSTOM3103>[Изготовление ловушек]</Start>",
+      "<CUSTOM3103>[Создание оружия]</Start>",
+      "<CUSTOM3103>[Обезвреживание ловушек]</Start>",
+      "<CUSTOM3103>[Дисциплина]</Start>",
+      "<CUSTOM3103>[Лечение]</Start>",
+      "<CUSTOM3103>[Маскировка]</Start>",
+      "<CUSTOM3103>[Запугивание]</Start>",
+      "<CUSTOM3103>[Тонкий слух]</Start>",
+      "<CUSTOM3103>[Знание]</Start>",
+      "<CUSTOM3103>[Тихое передвижение]</Start>",
+      "<CUSTOM3103>[Взлом замков]</Start>",
+      "<CUSTOM3103>[Парирование]</Start>",
+      "<CUSTOM3103>[Артистизм]</Start>",
+      "<CUSTOM3103>[Убеждение]</Start>",
+      "<CUSTOM3103>[Карманное воровство]</Start>",
+      "<CUSTOM3103>[Верховая езда]</Start>",
+      "<CUSTOM3103>[Поиск]</Start>",
+      "<CUSTOM3103>[Установка ловушек]</Start>",
+      "<CUSTOM3103>[Колдовство]</Start>",
+      "<CUSTOM3103>[Выслеживание]</Start>",
+      "<CUSTOM3103>[Насмешка]</Start>",
+      "<CUSTOM3103>[Акробатика]</Start>",
+      "<CUSTOM3103>[Использование магических устройств]</Start>"
+    ],
+    "ability": [
+      "<CUSTOM3103>[Сила]</Start>",
+      "<CUSTOM3103>[Ловкость]</Start>",
+      "<CUSTOM3103>[Телосложение]</Start>",
+      "<CUSTOM3103>[Интеллект]</Start>",
+      "<CUSTOM3103>[Мудрость]</Start>",
+      "<CUSTOM3103>[Харизма]</Start>"
+    ],
+    "spell": [
+      "[Spell: Magic Missile]",
+      "[Spell: Charm Person]",
+      "[Spell: Detect Magic]"
+    ],
+    "result": [
+      "<StartAction>[Успех]</Start>",
+      "<StartCheck>[Провал]</Start>"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "node_e_0",
+      "type": "npc",
+      "position": {
+        "x": 275,
+        "y": 80
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": "В кирпичной стене зияет неровная дыра, края которой опалены и покрыты копотью. Похоже, взрыв произошёл по ту сторону - в подвале. Сквозь пролом виднеется тёмное помещение, пропитанное пылью и затхлым воздухом.",
+        "branchValue": "1"
+      }
+    },
+    {
+      "id": "node_r_1",
+      "type": "player",
+      "position": {
+        "x": 80,
+        "y": 422
+      },
+      "data": {
+        "condition": "",
+        "text": "<CUSTOM3103>Залезть.<CUSTOM3100>"
+      }
+    },
+    {
+      "id": "node_r_0",
+      "type": "player",
+      "position": {
+        "x": 470,
+        "y": 422
+      },
+      "data": {
+        "condition": "",
+        "text": "Уйти."
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_imp_1_node_e_0_node_r_1",
+      "source": "node_e_0",
+      "target": "node_r_1",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_2_node_e_0_node_r_0",
+      "source": "node_e_0",
+      "target": "node_r_0",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    }
+  ]
+}
