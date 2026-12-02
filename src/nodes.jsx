@@ -23,38 +23,38 @@ function DoubleClickInput({ value, onChange, placeholder, style }) {
   }, [isEditing]);
 
   return (
-    <input
-      ref={inputRef}
-      className={`node-input ${isEditing ? 'nodrag' : ''}`}
-      style={{
-        ...style,
-        cursor: isEditing ? 'text' : 'grab',
-        userSelect: isEditing ? 'text' : 'none',
-        outline: isEditing ? undefined : 'none',
-        borderColor: isEditing ? undefined : '#2d323e',
-        boxShadow: isEditing ? undefined : 'none',
-      }}
-      tabIndex={isEditing ? 0 : -1}
-      readOnly={!isEditing}
-      placeholder={placeholder}
-      value={value}
-      onChange={onChange}
-      onMouseDown={(e) => {
-        if (!isEditing) {
-          e.preventDefault();
-        }
-      }}
+    <div
+      style={{ flex: 1, minWidth: 0, cursor: isEditing ? 'text' : 'grab' }}
       onDoubleClick={(e) => {
         e.stopPropagation();
         setIsEditing(true);
       }}
-      onBlur={() => setIsEditing(false)}
-      onKeyDown={(e) => {
-        if (e.key === 'Escape') {
-          setIsEditing(false);
-        }
-      }}
-    />
+    >
+      <input
+        ref={inputRef}
+        className={`node-input ${isEditing ? 'nodrag' : ''}`}
+        style={{
+          ...style,
+          width: '100%',
+          pointerEvents: isEditing ? 'auto' : 'none',
+          userSelect: isEditing ? 'text' : 'none',
+          outline: isEditing ? undefined : 'none',
+          borderColor: isEditing ? undefined : '#2d323e',
+          boxShadow: isEditing ? undefined : 'none',
+        }}
+        tabIndex={isEditing ? 0 : -1}
+        readOnly={!isEditing}
+        placeholder={placeholder}
+        value={value}
+        onChange={onChange}
+        onBlur={() => setIsEditing(false)}
+        onKeyDown={(e) => {
+          if (e.key === 'Escape') {
+            setIsEditing(false);
+          }
+        }}
+      />
+    </div>
   );
 }
 
@@ -76,40 +76,40 @@ function AutoGrowTextarea({ value, onChange, placeholder }) {
   }, [isEditing]);
 
   return (
-    <textarea
-      ref={textareaRef}
-      className={`node-textarea ${isEditing ? 'nodrag' : ''}`}
-      style={{
-        overflow: 'hidden',
-        resize: 'none',
-        minHeight: '64px',
-        cursor: isEditing ? 'text' : 'grab',
-        userSelect: isEditing ? 'text' : 'none',
-        outline: isEditing ? undefined : 'none',
-        borderColor: isEditing ? undefined : '#2d323e',
-        boxShadow: isEditing ? undefined : 'none',
-      }}
-      tabIndex={isEditing ? 0 : -1}
-      readOnly={!isEditing}
-      placeholder={placeholder}
-      value={value}
-      onChange={onChange}
-      onMouseDown={(e) => {
-        if (!isEditing) {
-          e.preventDefault();
-        }
-      }}
+    <div
+      style={{ width: '100%', cursor: isEditing ? 'text' : 'grab' }}
       onDoubleClick={(e) => {
         e.stopPropagation();
         setIsEditing(true);
       }}
-      onBlur={() => setIsEditing(false)}
-      onKeyDown={(e) => {
-        if (e.key === 'Escape') {
-          setIsEditing(false);
-        }
-      }}
-    />
+    >
+      <textarea
+        ref={textareaRef}
+        className={`node-textarea ${isEditing ? 'nodrag' : ''}`}
+        style={{
+          width: '100%',
+          overflow: 'hidden',
+          resize: 'none',
+          minHeight: '64px',
+          pointerEvents: isEditing ? 'auto' : 'none',
+          userSelect: isEditing ? 'text' : 'none',
+          outline: isEditing ? undefined : 'none',
+          borderColor: isEditing ? undefined : '#2d323e',
+          boxShadow: isEditing ? undefined : 'none',
+        }}
+        tabIndex={isEditing ? 0 : -1}
+        readOnly={!isEditing}
+        placeholder={placeholder}
+        value={value}
+        onChange={onChange}
+        onBlur={() => setIsEditing(false)}
+        onKeyDown={(e) => {
+          if (e.key === 'Escape') {
+            setIsEditing(false);
+          }
+        }}
+      />
+    </div>
   );
 }
 
