@@ -29,7 +29,7 @@ export function useCanvasHistory({
     if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
   }, []);
 
-  // Сохранение снимка графа в историю перед удалением
+  // Сохранение снимка графа в историю
   const pushSnapshot = useCallback(
     (snapshotNodes, snapshotEdges) => {
       const cleanNodes = snapshotNodes.map(({ id, type, position, data }) => ({
@@ -149,7 +149,7 @@ export function useCanvasHistory({
         return;
       }
 
-      // Ctrl+Z / Cmd+Z
+      // Ctrl+Z / Cmd+Z (на любой раскладке)
       if ((e.ctrlKey || e.metaKey) && e.code === 'KeyZ' && !e.shiftKey) {
         if (undoStack.length > 0) {
           e.preventDefault();
@@ -192,6 +192,7 @@ export function useCanvasHistory({
 
   return {
     requestDeleteNodes,
+    saveHistorySnapshot: () => pushSnapshot(nodes, edges),
     undo,
     canUndo: undoStack.length > 0,
     warningToast,
