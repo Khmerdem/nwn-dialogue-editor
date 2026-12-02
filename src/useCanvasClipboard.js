@@ -14,7 +14,6 @@ export function useCanvasClipboard({
   setHasUnsavedChanges,
   saveHistorySnapshot,
 }) {
-
   const [clipboard, setClipboard] = useState(null); // { nodes: [], edges: [] }
 
   const copySelection = useCallback(
@@ -54,16 +53,19 @@ export function useCanvasClipboard({
       setClipboard({ nodes: copiedNodes, edges: copiedEdges });
 
       if (shouldCut) {
+        if (saveHistorySnapshot) saveHistorySnapshot();
         setNodes((nds) => nds.filter((n) => !targetIds.has(n.id)));
         setEdges((eds) => eds.filter((e) => !targetIds.has(e.source) && !targetIds.has(e.target)));
         setHasUnsavedChanges(true);
       }
     },
-    [nodes, edges, setNodes, setEdges, setHasUnsavedChanges]
+    [nodes, edges, setNodes, setEdges, setHasUnsavedChanges, saveHistorySnapshot]
   );
 
   const pasteClipboard = useCallback(() => {
     if (!clipboard || clipboard.nodes.length === 0) return;
+
+    if (saveHistorySnapshot) saveHistorySnapshot();
 
     const timestamp = Date.now();
     const idMap = new Map();
@@ -115,7 +117,6 @@ export function useCanvasClipboard({
       setEdges((eds) => [...eds, ...newEdges]);
     }
 
-    // Сдвигаем сохранённую позицию в буфере, чтобы повторный Ctrl+V вставлял каскадом
     setClipboard((prev) =>
       prev
         ? {
@@ -132,7 +133,7 @@ export function useCanvasClipboard({
     );
 
     setHasUnsavedChanges(true);
-  }, [clipboard, attachNodeCallbacks, setNodes, setEdges, setHasUnsavedChanges]);
+  }, [clipboard, attachNodeCallbacks, setNodes, setEdges, setHasUnsavedChanges, saveHistorySnapshot]);
 
   useEffect(() => {
     if (!isActive) return undefined;
