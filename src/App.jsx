@@ -415,6 +415,7 @@ export default function App() {
           onNodesChange={handleNodesChangeWrapped}
           onEdgesChange={handleEdgesChangeWrapped}
           onConnect={onConnect}
+          connectionRadius={35}
           onNodeContextMenu={(e, node) => {
             const targetTag = e.target?.tagName;
             if (targetTag === 'INPUT' || targetTag === 'TEXTAREA') {
