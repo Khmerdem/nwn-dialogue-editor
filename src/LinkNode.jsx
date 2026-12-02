@@ -1,29 +1,70 @@
-import React from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Handle, Position } from '@xyflow/react';
-import { Link2, Plus, X, ExternalLink } from 'lucide-react';
+import { Link2, Plus, Trash2, Navigation } from 'lucide-react';
 import { MAX_LINKS_PER_NODE } from './constants';
+
+function LinkSlotInput({ value, onChange, placeholder }) {
+  const [isEditing, setIsEditing] = useState(false);
+  const inputRef = useRef(null);
+
+  useEffect(() => {
+    if (isEditing && inputRef.current) {
+      inputRef.current.focus();
+    }
+  }, [isEditing]);
+
+  return (
+    <input
+      ref={inputRef}
+      className={`node-input ${isEditing ? 'nodrag' : ''}`}
+      style={{
+        fontFamily: 'monospace',
+        fontSize: '11px',
+        padding: '5px 8px',
+        cursor: isEditing ? 'text' : 'grab',
+      }}
+      readOnly={!isEditing}
+      placeholder={placeholder}
+      value={value}
+      onChange={onChange}
+      onDoubleClick={(e) => {
+        e.stopPropagation();
+        setIsEditing(true);
+      }}
+      onBlur={() => setIsEditing(false)}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') {
+          setIsEditing(false);
+        }
+      }}
+    />
+  );
+}
 
 export function LinkNode({ id, data }) {
   const links = Array.isArray(data.links) && data.links.length > 0 ? data.links : [''];
 
-  const updateLinkAt = (index, value) => {
-    const next = [...links];
-    next[index] = value;
-    data.onChange(id, 'links', next);
+  const updateLinks = (nextLinks) => {
+    data.onChange(id, 'links', nextLinks);
   };
 
-  const removeLinkAt = (index) => {
-    if (links.length === 1) {
-      data.onChange(id, 'links', ['']);
+  const handleLinkChange = (index, val) => {
+    const next = [...links];
+    next[index] = val;
+    updateLinks(next);
+  };
+
+  const handleAddSlot = () => {
+    if (links.length >= MAX_LINKS_PER_NODE) return;
+    updateLinks([...links, '']);
+  };
+
+  const handleRemoveSlot = (index) => {
+    if (links.length <= 1) {
+      updateLinks(['']);
       return;
     }
-    const next = links.filter((_, i) => i !== index);
-    data.onChange(id, 'links', next);
-  };
-
-  const addLinkSlot = () => {
-    if (links.length >= MAX_LINKS_PER_NODE) return;
-    data.onChange(id, 'links', [...links, '']);
+    updateLinks(links.filter((_, i) => i !== index));
   };
 
   return (
@@ -33,52 +74,54 @@ export function LinkNode({ id, data }) {
         <span>
           ССЫЛКА ({links.length}/{MAX_LINKS_PER_NODE})
         </span>
-        <Link2 size={13} />
+        <Link2 size={14} />
       </div>
       <div className="node-body">
-        <div className="links-scroll-list nodrag">
-          {links.map((linkVal, idx) => (
-            <div key={idx} className="link-slot-row">
-              <input
-                className="node-input nodrag"
-                style={{ fontFamily: 'monospace', fontSize: '12px' }}
-                placeholder={`Ссылка #${idx + 1}...`}
-                value={linkVal}
-                onChange={(e) => updateLinkAt(idx, e.target.value)}
-              />
-              <button
-                type="button"
-                className="icon-btn"
-                title="Перейти к указанной ноде"
-                disabled={!linkVal.trim()}
-                onClick={() => data.onNavigateToLink && data.onNavigateToLink(linkVal)}
-              >
-                <ExternalLink size={13} color={linkVal.trim() ? '#38bdf8' : '#64748b'} />
-              </button>
-              <button
-                type="button"
-                className="icon-btn"
-                title="Очистить или удалить слот"
-                onClick={() => removeLinkAt(idx)}
-              >
-                <X size={13} />
-              </button>
-            </div>
-          ))}
-        </div>
+        {links.map((linkVal, idx) => (
+          <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+            <LinkSlotInput
+              placeholder="имя_файла#node_..."
+              value={linkVal}
+              onChange={(e) => handleLinkChange(idx, e.target.value)}
+            />
+            <button
+              type="button"
+              className="icon-btn nodrag"
+              title="Перейти к указанной ноде"
+              disabled={!linkVal.trim()}
+              style={{ opacity: linkVal.trim() ? 1 : 0.35 }}
+              onClick={() => data.onNavigateToLink && data.onNavigateToLink(linkVal)}
+            >
+              <Navigation size={13} color="#38bdf8" />
+            </button>
+            <button
+              type="button"
+              className="icon-btn nodrag"
+              title="Удалить слот ссылки"
+              onClick={() => handleRemoveSlot(idx)}
+            >
+              <Trash2 size={13} />
+            </button>
+          </div>
+        ))}
 
         {links.length < MAX_LINKS_PER_NODE && (
           <button
             type="button"
             className="btn nodrag"
-            style={{ width: '100%', justifyContent: 'center', padding: '5px', fontSize: '11px' }}
-            onClick={addLinkSlot}
+            style={{
+              width: '100%',
+              justifyContent: 'center',
+              padding: '4px 8px',
+              fontSize: '11px',
+              marginTop: '2px',
+            }}
+            onClick={handleAddSlot}
           >
-            <Plus size={12} /> Добавить слот ({links.length}/{MAX_LINKS_PER_NODE})
+            <Plus size={12} /> Добавить ссылку
           </button>
         )}
       </div>
-      <Handle type="source" position={Position.Bottom} />
     </div>
   );
 }
