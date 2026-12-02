@@ -1,8 +1,28 @@
-import { useState, useCallback, useEffect } from 'react';
+import { useCallback, useEffect } from 'react';
 import { MarkerType } from '@xyflow/react';
 import { CANVAS_CONFIG } from './constants';
 
+const CLIPBOARD_STORAGE_KEY = 'nwn_dialogue_clipboard_v1';
 const PASTE_OFFSET_PX = 40;
+
+function readSharedClipboard() {
+  try {
+    const raw = localStorage.getItem(CLIPBOARD_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return parsed && Array.isArray(parsed.nodes) ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeSharedClipboard(payload) {
+  try {
+    localStorage.setItem(CLIPBOARD_STORAGE_KEY, JSON.stringify(payload));
+  } catch (err) {
+    console.warn('Не удалось записать буфер обмена:', err);
+  }
+}
 
 export function useCanvasClipboard({
   isActive,
@@ -14,8 +34,6 @@ export function useCanvasClipboard({
   setHasUnsavedChanges,
   saveHistorySnapshot,
 }) {
-  const [clipboard, setClipboard] = useState(null); // { nodes: [], edges: [] }
-
   const copySelection = useCallback(
     (explicitNodeIds = null, shouldCut = false) => {
       const targetIds = explicitNodeIds
@@ -50,7 +68,11 @@ export function useCanvasClipboard({
           targetHandle: e.targetHandle,
         }));
 
-      setClipboard({ nodes: copiedNodes, edges: copiedEdges });
+      writeSharedClipboard({
+        nodes: copiedNodes,
+        edges: copiedEdges,
+        pasteCount: 0,
+      });
 
       if (shouldCut) {
         if (saveHistorySnapshot) saveHistorySnapshot();
@@ -63,22 +85,25 @@ export function useCanvasClipboard({
   );
 
   const pasteClipboard = useCallback(() => {
-    if (!clipboard || clipboard.nodes.length === 0) return;
+    const shared = readSharedClipboard();
+    if (!shared || shared.nodes.length === 0) return;
 
     if (saveHistorySnapshot) saveHistorySnapshot();
 
+    const step = (shared.pasteCount || 0) + 1;
+    const offset = PASTE_OFFSET_PX * step;
     const timestamp = Date.now();
     const idMap = new Map();
 
-    const newRawNodes = clipboard.nodes.map((item, idx) => {
+    const newRawNodes = shared.nodes.map((item, idx) => {
       const newId = `node_${timestamp}_${idx}_${Math.random().toString(36).slice(2, 6)}`;
       idMap.set(item.id, newId);
       return {
         id: newId,
         type: item.type,
         position: {
-          x: item.position.x + PASTE_OFFSET_PX,
-          y: item.position.y + PASTE_OFFSET_PX,
+          x: item.position.x + offset,
+          y: item.position.y + offset,
         },
         selected: true,
         data: {
@@ -88,7 +113,7 @@ export function useCanvasClipboard({
       };
     });
 
-    const newEdges = clipboard.edges
+    const newEdges = (shared.edges || [])
       .map((e, idx) => {
         const mappedSource = idMap.get(e.source);
         const mappedTarget = idMap.get(e.target);
@@ -117,23 +142,13 @@ export function useCanvasClipboard({
       setEdges((eds) => [...eds, ...newEdges]);
     }
 
-    setClipboard((prev) =>
-      prev
-        ? {
-            ...prev,
-            nodes: prev.nodes.map((n) => ({
-              ...n,
-              position: {
-                x: n.position.x + PASTE_OFFSET_PX,
-                y: n.position.y + PASTE_OFFSET_PX,
-              },
-            })),
-          }
-        : null
-    );
+    writeSharedClipboard({
+      ...shared,
+      pasteCount: step,
+    });
 
     setHasUnsavedChanges(true);
-  }, [clipboard, attachNodeCallbacks, setNodes, setEdges, setHasUnsavedChanges, saveHistorySnapshot]);
+  }, [attachNodeCallbacks, setNodes, setEdges, setHasUnsavedChanges, saveHistorySnapshot]);
 
   useEffect(() => {
     if (!isActive) return undefined;
