@@ -1,0 +1,962 @@
+{
+  "title": "di_trofey",
+  "updatedAt": "2026-11-30T16:31:14.032Z",
+  "patterns": [],
+  "tokens": {
+    "general": [
+      "<Boy/Girl>",
+      "<boy/girl>",
+      "<Brother/Sister>",
+      "<brother/sister>",
+      "<Class>",
+      "<class>",
+      "<Day/Night>",
+      "<day/night>",
+      "<FirstName>",
+      "<FullName>",
+      "<GameMonth>",
+      "<GameTime>",
+      "<GameYear>",
+      "<Good/Evil>",
+      "<good/evil>",
+      "<He/She>",
+      "<he/she>",
+      "<Him/Her>",
+      "<him/her>",
+      "<His/Her>",
+      "<his/hers>",
+      "<Lad/Lass>",
+      "<Lord/Lady>",
+      "<lord/lady>",
+      "<Male/Female>",
+      "<male/female>",
+      "<Man/Woman>",
+      "<man/woman>",
+      "<Master/Mistress>",
+      "<master/mistress>",
+      "<QuarterDay>",
+      "<quarterday>",
+      "<Race>",
+      "<race>",
+      "<Sir/Madam>",
+      "<sir/madam>",
+      "<StartAction>",
+      "<StartCheck>",
+      "<StartHighlight>",
+      "</Start>",
+      "<bitch/bastard>"
+    ],
+    "skill": [
+      "<CUSTOM3103>[Сочувствие животным]</Start>",
+      "<CUSTOM3103>[Оценка]</Start>",
+      "<CUSTOM3103>[Обман]</Start>",
+      "<CUSTOM3103>[Концетрация]</Start>",
+      "<CUSTOM3103>[Создание брони]</Start>",
+      "<CUSTOM3103>[Изготовление ловушек]</Start>",
+      "<CUSTOM3103>[Создание оружия]</Start>",
+      "<CUSTOM3103>[Обезвреживание ловушек]</Start>",
+      "<CUSTOM3103>[Дисциплина]</Start>",
+      "<CUSTOM3103>[Лечение]</Start>",
+      "<CUSTOM3103>[Маскировка]</Start>",
+      "<CUSTOM3103>[Запугивание]</Start>",
+      "<CUSTOM3103>[Тонкий слух]</Start>",
+      "<CUSTOM3103>[Знание]</Start>",
+      "<CUSTOM3103>[Тихое передвижение]</Start>",
+      "<CUSTOM3103>[Взлом замков]</Start>",
+      "<CUSTOM3103>[Парирование]</Start>",
+      "<CUSTOM3103>[Артистизм]</Start>",
+      "<CUSTOM3103>[Убеждение]</Start>",
+      "<CUSTOM3103>[Карманное воровство]</Start>",
+      "<CUSTOM3103>[Верховая езда]</Start>",
+      "<CUSTOM3103>[Поиск]</Start>",
+      "<CUSTOM3103>[Установка ловушек]</Start>",
+      "<CUSTOM3103>[Колдовство]</Start>",
+      "<CUSTOM3103>[Выслеживание]</Start>",
+      "<CUSTOM3103>[Насмешка]</Start>",
+      "<CUSTOM3103>[Акробатика]</Start>",
+      "<CUSTOM3103>[Использование магических устройств]</Start>"
+    ],
+    "ability": [
+      "<CUSTOM3103>[Сила]</Start>",
+      "<CUSTOM3103>[Ловкость]</Start>",
+      "<CUSTOM3103>[Телосложение]</Start>",
+      "<CUSTOM3103>[Интеллект]</Start>",
+      "<CUSTOM3103>[Мудрость]</Start>",
+      "<CUSTOM3103>[Харизма]</Start>"
+    ],
+    "spell": [
+      "[Spell: Magic Missile]",
+      "[Spell: Charm Person]",
+      "[Spell: Detect Magic]"
+    ],
+    "result": [
+      "<StartAction>[Успех]</Start>",
+      "<StartCheck>[Провал]</Start>"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "node_e_17",
+      "type": "npc",
+      "position": {
+        "x": 275,
+        "y": 9631
+      },
+      "data": {
+        "charName": "",
+        "charTag": "GERK_WIBERN",
+        "text": "На стене висит голова виверны. Даже после смерти чудовище смотрит со злобой и жаждой убийства. На золотой табличке под головой написано \"Горы Эрфаст 1358 год\".",
+        "branchValue": "8"
+      }
+    },
+    {
+      "id": "node_r_20",
+      "type": "player",
+      "position": {
+        "x": 275,
+        "y": 9935
+      },
+      "data": {
+        "condition": "",
+        "text": "Страшное чудище и пасть огромная, точно голову откусит. Хотел бы и я когда-нибудь повесить на стену подобный трофей."
+      }
+    },
+    {
+      "id": "node_e_15",
+      "type": "npc",
+      "position": {
+        "x": 275,
+        "y": 8463
+      },
+      "data": {
+        "charName": "",
+        "charTag": "GerkRakov",
+        "text": "Красивая раковина отливает рубиновым цветом. Внизу табличка\n\n\"Осколок сердца Хоброка, морского чудовища из Лунного моря.\n1355 год\"",
+        "branchValue": "7"
+      }
+    },
+    {
+      "id": "node_r_17",
+      "type": "player",
+      "position": {
+        "x": 275,
+        "y": 8786
+      },
+      "data": {
+        "condition": "",
+        "text": "Вот это трофей."
+      }
+    },
+    {
+      "id": "node_e_16",
+      "type": "npc",
+      "position": {
+        "x": 275,
+        "y": 9043
+      },
+      "data": {
+        "charName": "",
+        "charTag": "GerkRakov",
+        "text": "В левой части раковины вы замечаете маленький символ, кажется он него исходит тепло.",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_r_19",
+      "type": "player",
+      "position": {
+        "x": 80,
+        "y": 9309
+      },
+      "data": {
+        "condition": "",
+        "text": "<CUSTOM3103>Прикоснуться.<CUSTOM3100>"
+      }
+    },
+    {
+      "id": "node_r_18",
+      "type": "player",
+      "position": {
+        "x": 470,
+        "y": 9309
+      },
+      "data": {
+        "condition": "",
+        "text": "Уйти."
+      }
+    },
+    {
+      "id": "node_e_12",
+      "type": "npc",
+      "position": {
+        "x": 275,
+        "y": 6744
+      },
+      "data": {
+        "charName": "",
+        "charTag": "GERK_ARMOR",
+        "text": "На деревянной стойке крепятся металлические доспехи, покрытые пылью следами боя. Блеск давних годов теперь затмён временем, но изящные детали всё ещё придают им величие.",
+        "branchValue": "6"
+      }
+    },
+    {
+      "id": "node_r_13",
+      "type": "player",
+      "position": {
+        "x": 275,
+        "y": 7048
+      },
+      "data": {
+        "condition": "",
+        "text": "Геркан же волшебник, зачем ему доспехи? "
+      }
+    },
+    {
+      "id": "node_e_13",
+      "type": "npc",
+      "position": {
+        "x": 275,
+        "y": 7305
+      },
+      "data": {
+        "charName": "",
+        "charTag": "GERK_ARMOR",
+        "text": "На стойке надпись:\n\"Доспехи лорда Палгриса. Он утверждал, что любой маг беззащитен в ближнем бою. Теперь это мои доспехи.\"",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_r_14",
+      "type": "player",
+      "position": {
+        "x": 275,
+        "y": 7609
+      },
+      "data": {
+        "condition": "",
+        "text": "Сначала ты смеёшься над волшебником, а потом твои доспехи пылятся в углу его дома. Бесславный конец."
+      }
+    },
+    {
+      "id": "node_e_14",
+      "type": "npc",
+      "position": {
+        "x": 275,
+        "y": 7875
+      },
+      "data": {
+        "charName": "",
+        "charTag": "GERK_ARMOR",
+        "text": "Вы замечаете на шлеме какой-то символ. Кажется от него исходит тепло.",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_r_16",
+      "type": "player",
+      "position": {
+        "x": 80,
+        "y": 8141
+      },
+      "data": {
+        "condition": "",
+        "text": "<CUSTOM3103>Прикоснуться.<CUSTOM3100>"
+      }
+    },
+    {
+      "id": "node_r_15",
+      "type": "player",
+      "position": {
+        "x": 470,
+        "y": 8141
+      },
+      "data": {
+        "condition": "",
+        "text": "Уйти."
+      }
+    },
+    {
+      "id": "node_e_11",
+      "type": "npc",
+      "position": {
+        "x": 275,
+        "y": 6033
+      },
+      "data": {
+        "charName": "",
+        "charTag": "GERK_BOOKSHELF",
+        "text": "На шикарной по своей форме полке стоит несколько книг в красивых переплётах. По сравнению с другими полками эта выглядит роскошно. У книг самые разные названия, все они сложные и с трудом произносятся. У всех один автор - Гарсилиус Октопус.",
+        "branchValue": "5"
+      }
+    },
+    {
+      "id": "node_r_12",
+      "type": "player",
+      "position": {
+        "x": 275,
+        "y": 6394
+      },
+      "data": {
+        "condition": "",
+        "text": "Все эти книги о магии. Забавно, что они стоят в самом заметном месте и так богато украшены. Видимо дядя очень любит этого автора."
+      }
+    },
+    {
+      "id": "node_e_8",
+      "type": "npc",
+      "position": {
+        "x": 275,
+        "y": 4351
+      },
+      "data": {
+        "charName": "",
+        "charTag": "GERK_BUCKET",
+        "text": "В комнате стоит урна с различными письмами",
+        "branchValue": "4"
+      }
+    },
+    {
+      "id": "node_r_9",
+      "type": "player",
+      "position": {
+        "x": 275,
+        "y": 4608
+      },
+      "data": {
+        "condition": "",
+        "text": "Здесь какие-то письма."
+      }
+    },
+    {
+      "id": "node_e_9",
+      "type": "npc",
+      "position": {
+        "x": 275,
+        "y": 4865
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": "От этой мусорки пахнет женскими духами, многие письма запечатаны. Среди тех, что вскрыты, вы замечаете приглашения на ужин. Все они написаны аккуратным почерком.",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_r_10",
+      "type": "player",
+      "position": {
+        "x": 275,
+        "y": 5169
+      },
+      "data": {
+        "condition": "",
+        "text": "Они любовные! Подумать только - дядя оставляет их без ответа."
+      }
+    },
+    {
+      "id": "node_e_10",
+      "type": "npc",
+      "position": {
+        "x": 275,
+        "y": 5426
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": "Последнее приглашение датировано неделей назад.",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_r_11",
+      "type": "player",
+      "position": {
+        "x": 275,
+        "y": 5683
+      },
+      "data": {
+        "condition": "",
+        "text": "Неужели Геркан затворник, или он пресытился вниманием? В любом случае, лучше не говорить, что я рылся в его почте."
+      }
+    },
+    {
+      "id": "node_e_6",
+      "type": "npc",
+      "position": {
+        "x": 275,
+        "y": 3241
+      },
+      "data": {
+        "charName": "",
+        "charTag": "GERK_NOTE",
+        "text": "На столе лежит письмо:\n\"Дорогой друг!\nНадеюсь, ты примешь моё приглашение и согласишься на участие в экспедиции в Затопленный лес, о которой я тебе рассказывал. Твои навыки здорово бы пригодились. Знаю, что ты отошёл от дел и твои приключения уже в прошлом, однако, пойми меня правильно - экспедиция не состоится без тебя.",
+        "branchValue": "3"
+      }
+    },
+    {
+      "id": "node_e_7",
+      "type": "npc",
+      "position": {
+        "x": 275,
+        "y": 3659
+      },
+      "data": {
+        "charName": "",
+        "charTag": "GERK_NOTE",
+        "text": " Бреннен ожидает неприятности в руинах. Хорошенько подумай над моим предложением! Да и в конце концов поддержи старика Иштвана в его чудачестве.\n\nТвой друг, Сеновирт.\"",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_r_8",
+      "type": "player",
+      "position": {
+        "x": 275,
+        "y": 4001
+      },
+      "data": {
+        "condition": "",
+        "text": "Кажется дядя всё же принял его приглашение. Интересно, что же произошло во время этого похода? Надо будет его как следует расспросить."
+      }
+    },
+    {
+      "id": "node_e_4",
+      "type": "npc",
+      "position": {
+        "x": 275,
+        "y": 1893
+      },
+      "data": {
+        "charName": "",
+        "charTag": "GerkStatue",
+        "text": "На столе стоит каменная статуэтка. На ней выдолблена подпись\n\n\"Да благословит и защитит мать-богиня Кудариики магика с Севера Герка. Он большого друг народа Асакха из Чалта, ведь он даровал нашим землям покой и принёс в наши дома благодать. И пусть будет проклято имя Зехира за его подлые деяния и богохульства во время праздника Улыбающейся луны. И будем мы рады принять Герка так же, как ненавидим Зехира.",
+        "branchValue": "2"
+      }
+    },
+    {
+      "id": "node_r_4",
+      "type": "player",
+      "position": {
+        "x": 275,
+        "y": 2368
+      },
+      "data": {
+        "condition": "",
+        "text": "Кажется дядя здорово помог этому племени. Интересно, когда он успел посетить Чалт? Вот бы и мне однажды там побывать..."
+      }
+    },
+    {
+      "id": "node_e_5",
+      "type": "npc",
+      "position": {
+        "x": 275,
+        "y": 2653
+      },
+      "data": {
+        "charName": "",
+        "charTag": "GerkStatue",
+        "text": "Вы замечаете с правой стороны статуи какой-то символ. Кажется от него исходит тепло.",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_r_6",
+      "type": "player",
+      "position": {
+        "x": 80,
+        "y": 2919
+      },
+      "data": {
+        "condition": "",
+        "text": "<CUSTOM3103>Прикоснуться.<CUSTOM3100>"
+      }
+    },
+    {
+      "id": "node_r_5",
+      "type": "player",
+      "position": {
+        "x": 470,
+        "y": 2919
+      },
+      "data": {
+        "condition": "",
+        "text": "Уйти."
+      }
+    },
+    {
+      "id": "node_e_0",
+      "type": "npc",
+      "position": {
+        "x": 275,
+        "y": 80
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": "На столе стоят жёлтые цветы в прозрачном сосуде, возле которого в рамке записка:",
+        "branchValue": "1"
+      }
+    },
+    {
+      "id": "node_e_1",
+      "type": "npc",
+      "position": {
+        "x": 275,
+        "y": 346
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": "\"Этот цветок создан в результате моих экспериментов с увядающими материями. На момент написания этого письма розе 34 дня и восемь часов. Вы заявляли, что мои опыты не имеют смысла и не приведут к какому-либо успешному результату. Как Вы можете заметить этот вывод оказался ошибочным. ",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_e_2",
+      "type": "npc",
+      "position": {
+        "x": 275,
+        "y": 726
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": "Однако, я пишу это письмо не затем, чтобы уязвить Вас, а для того, чтобы выразить свою благодарность. От всего сердца выражаю Вам признательность за моё обучение в составе 3-ей академической группы и Ваш вклад в мою научную деятельность. Примите этот дар и мой поклон, в знак моего глубочайшего уважения к Вашим преподавательским и магическим талантам. \n",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_e_3",
+      "type": "npc",
+      "position": {
+        "x": 275,
+        "y": 1163
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": "P.S. Если Вам интересны мои научные изыскания я могу прислать всю имеющуюся документацию. В то же время прошу не относиться строго к форме её заполнения. Надеюсь, что когда-нибудь смогу приблизиться к Вашему уровню. \n \nС наилучшими пожеланиями Маргарита Лоантиль! \"",
+        "branchValue": null
+      }
+    },
+    {
+      "id": "node_r_3",
+      "type": "player",
+      "position": {
+        "x": 275,
+        "y": 1562
+      },
+      "data": {
+        "condition": "",
+        "text": "Хм, кажется мой дядя искусный чародей. Я могу многому научиться у него. "
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_imp_1_node_e_17_node_r_20",
+      "source": "node_e_17",
+      "target": "node_r_20",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_2_node_e_16_node_r_19",
+      "source": "node_e_16",
+      "target": "node_r_19",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_3_node_e_16_node_r_18",
+      "source": "node_e_16",
+      "target": "node_r_18",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_4_node_r_17_node_e_16",
+      "source": "node_r_17",
+      "target": "node_e_16",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_5_node_e_15_node_r_17",
+      "source": "node_e_15",
+      "target": "node_r_17",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_6_node_e_14_node_r_16",
+      "source": "node_e_14",
+      "target": "node_r_16",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_7_node_e_14_node_r_15",
+      "source": "node_e_14",
+      "target": "node_r_15",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_8_node_r_14_node_e_14",
+      "source": "node_r_14",
+      "target": "node_e_14",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_9_node_e_13_node_r_14",
+      "source": "node_e_13",
+      "target": "node_r_14",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_10_node_r_13_node_e_13",
+      "source": "node_r_13",
+      "target": "node_e_13",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_11_node_e_12_node_r_13",
+      "source": "node_e_12",
+      "target": "node_r_13",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_12_node_e_11_node_r_12",
+      "source": "node_e_11",
+      "target": "node_r_12",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_13_node_e_10_node_r_11",
+      "source": "node_e_10",
+      "target": "node_r_11",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_14_node_r_10_node_e_10",
+      "source": "node_r_10",
+      "target": "node_e_10",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_15_node_e_9_node_r_10",
+      "source": "node_e_9",
+      "target": "node_r_10",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_16_node_r_9_node_e_9",
+      "source": "node_r_9",
+      "target": "node_e_9",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_17_node_e_8_node_r_9",
+      "source": "node_e_8",
+      "target": "node_r_9",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_18_node_e_7_node_r_8",
+      "source": "node_e_7",
+      "target": "node_r_8",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_19_node_e_6_node_e_7",
+      "source": "node_e_6",
+      "target": "node_e_7",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_20_node_e_5_node_r_6",
+      "source": "node_e_5",
+      "target": "node_r_6",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_21_node_e_5_node_r_5",
+      "source": "node_e_5",
+      "target": "node_r_5",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_22_node_r_4_node_e_5",
+      "source": "node_r_4",
+      "target": "node_e_5",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_23_node_e_4_node_r_4",
+      "source": "node_e_4",
+      "target": "node_r_4",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_24_node_e_3_node_r_3",
+      "source": "node_e_3",
+      "target": "node_r_3",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_25_node_e_2_node_e_3",
+      "source": "node_e_2",
+      "target": "node_e_3",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_26_node_e_1_node_e_2",
+      "source": "node_e_1",
+      "target": "node_e_2",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    },
+    {
+      "id": "edge_imp_27_node_e_0_node_e_1",
+      "source": "node_e_0",
+      "target": "node_e_1",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      }
+    }
+  ]
+}
