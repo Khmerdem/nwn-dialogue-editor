@@ -1,6 +1,6 @@
 {
   "title": "test",
-  "updatedAt": "2026-12-01T15:12:13.332Z",
+  "updatedAt": "2026-12-02T11:46:39.267Z",
   "patterns": [
     {
       "id": "pat_1796136531516",
@@ -209,7 +209,8 @@
       "data": {
         "charName": "Аламонд",
         "charTag": "ALAMOND",
-        "text": "<StartCheck>[Провал]</Start>"
+        "text": "<StartCheck>[Провал]</Start>",
+        "color": "gray"
       }
     },
     {
@@ -363,20 +364,22 @@
       "data": {
         "charName": "Аламонд",
         "charTag": "ALAMOND",
-        "text": "<StartAction>[Успех]</Start>"
+        "text": "<StartAction>[Успех]</Start>",
+        "color": "green"
       }
     },
     {
       "id": "node_1796137625874",
       "type": "npc",
       "position": {
-        "x": 2030,
-        "y": 1443
+        "x": 2081.9094368430674,
+        "y": 1448.4288167681507
       },
       "data": {
         "charName": "Аламонд",
         "charTag": "ALAMOND",
-        "text": "<StartCheck>[Провал]</Start> Ну ты слабак, конечно."
+        "text": "<StartCheck>[Провал]</Start> Ну ты слабак, конечно.",
+        "color": "red"
       }
     },
     {
@@ -440,6 +443,19 @@
       },
       "data": {
         "text": "Ты уже говорил с Аламондом "
+      }
+    },
+    {
+      "id": "node_1796211990507",
+      "type": "npc",
+      "position": {
+        "x": 1648.2869297115076,
+        "y": 2604.980132006707
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": ""
       }
     }
   ],
@@ -639,7 +655,8 @@
         "type": "arrowclosed",
         "color": "#94a3b8"
       },
-      "id": "xy-edge__node_1796137285924-node_1796137164052"
+      "id": "xy-edge__node_1796137285924-node_1796137164052",
+      "selected": false
     },
     {
       "source": "node_1796137164052",
@@ -670,7 +687,8 @@
         "type": "arrowclosed",
         "color": "#94a3b8"
       },
-      "id": "xy-edge__node_1796136900988-node_1796137285924"
+      "id": "xy-edge__node_1796136900988-node_1796137285924",
+      "selected": false
     },
     {
       "source": "node_1796137163451",
@@ -746,7 +764,8 @@
         "type": "arrowclosed",
         "color": "#94a3b8"
       },
-      "id": "xy-edge__node_1796137555932-node_1796137625874"
+      "id": "xy-edge__node_1796137555932-node_1796137625874",
+      "selected": false
     },
     {
       "source": "node_1796137625874",
@@ -761,7 +780,8 @@
         "type": "arrowclosed",
         "color": "#94a3b8"
       },
-      "id": "xy-edge__node_1796137625874-node_1796137651732"
+      "id": "xy-edge__node_1796137625874-node_1796137651732",
+      "selected": false
     },
     {
       "source": "node_1796137651732",
@@ -791,7 +811,8 @@
         "type": "arrowclosed",
         "color": "#94a3b8"
       },
-      "id": "xy-edge__node_1796137733881-node_1796137762068"
+      "id": "xy-edge__node_1796137733881-node_1796137762068",
+      "selected": false
     }
   ]
 }
