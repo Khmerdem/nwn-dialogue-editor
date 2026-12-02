@@ -1,4 +1,4 @@
-import React, { useRef, useLayoutEffect } from 'react';
+import React, { useState, useRef, useLayoutEffect, useEffect } from 'react';
 import { Handle, Position } from '@xyflow/react';
 import { User, MessageSquare, Crown } from 'lucide-react';
 import { NODE_TYPES, NPC_COLORS } from './constants';
@@ -12,7 +12,44 @@ const charCountStyle = {
   fontFamily: 'monospace',
 };
 
+function DoubleClickInput({ value, onChange, placeholder, style }) {
+  const [isEditing, setIsEditing] = useState(false);
+  const inputRef = useRef(null);
+
+  useEffect(() => {
+    if (isEditing && inputRef.current) {
+      inputRef.current.focus();
+    }
+  }, [isEditing]);
+
+  return (
+    <input
+      ref={inputRef}
+      className={`node-input ${isEditing ? 'nodrag' : ''}`}
+      style={{
+        ...style,
+        cursor: isEditing ? 'text' : 'grab',
+      }}
+      readOnly={!isEditing}
+      placeholder={placeholder}
+      value={value}
+      onChange={onChange}
+      onDoubleClick={(e) => {
+        e.stopPropagation();
+        setIsEditing(true);
+      }}
+      onBlur={() => setIsEditing(false)}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') {
+          setIsEditing(false);
+        }
+      }}
+    />
+  );
+}
+
 function AutoGrowTextarea({ value, onChange, placeholder }) {
+  const [isEditing, setIsEditing] = useState(false);
   const textareaRef = useRef(null);
 
   useLayoutEffect(() => {
@@ -22,14 +59,36 @@ function AutoGrowTextarea({ value, onChange, placeholder }) {
     el.style.height = `${Math.max(64, el.scrollHeight)}px`;
   }, [value]);
 
+  useEffect(() => {
+    if (isEditing && textareaRef.current) {
+      textareaRef.current.focus();
+    }
+  }, [isEditing]);
+
   return (
     <textarea
       ref={textareaRef}
-      className="node-textarea nodrag"
-      style={{ overflow: 'hidden', resize: 'none', minHeight: '64px' }}
+      className={`node-textarea ${isEditing ? 'nodrag' : ''}`}
+      style={{
+        overflow: 'hidden',
+        resize: 'none',
+        minHeight: '64px',
+        cursor: isEditing ? 'text' : 'grab',
+      }}
+      readOnly={!isEditing}
       placeholder={placeholder}
       value={value}
       onChange={onChange}
+      onDoubleClick={(e) => {
+        e.stopPropagation();
+        setIsEditing(true);
+      }}
+      onBlur={() => setIsEditing(false)}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') {
+          setIsEditing(false);
+        }
+      }}
     />
   );
 }
@@ -68,14 +127,12 @@ export function NpcNode({ id, data }) {
       </div>
       <div className="node-body">
         <div className="node-row">
-          <input
-            className="node-input nodrag"
+          <DoubleClickInput
             placeholder="Имя персонажа"
             value={data.charName || ''}
             onChange={(e) => data.onChange(id, 'charName', e.target.value)}
           />
-          <input
-            className="node-input nodrag"
+          <DoubleClickInput
             style={{ fontFamily: 'monospace' }}
             placeholder="Tag (напр. npc_guard)"
             value={data.charTag || ''}
@@ -83,7 +140,7 @@ export function NpcNode({ id, data }) {
           />
         </div>
         <AutoGrowTextarea
-          placeholder="Текст реплики персонажа..."
+          placeholder="Дважды кликните для ввода текста..."
           value={textValue}
           onChange={(e) => data.onChange(id, 'text', e.target.value)}
         />
@@ -105,15 +162,14 @@ export function PlayerNode({ id, data }) {
         <User size={14} />
       </div>
       <div className="node-body">
-        <input
-          className="node-input nodrag"
+        <DoubleClickInput
           style={{ fontFamily: 'monospace', color: '#5eead4' }}
           placeholder="Проверка / Условие (напр. [Persuade DC 15])"
           value={data.condition || ''}
           onChange={(e) => data.onChange(id, 'condition', e.target.value)}
         />
         <AutoGrowTextarea
-          placeholder="Вариант ответа игрока..."
+          placeholder="Дважды кликните для ввода ответа..."
           value={textValue}
           onChange={(e) => data.onChange(id, 'text', e.target.value)}
         />
@@ -135,7 +191,7 @@ export function CommentNode({ id, data }) {
       </div>
       <div className="node-body">
         <AutoGrowTextarea
-          placeholder="Заметка сценариста, пометка по квесту..."
+          placeholder="Дважды кликните для ввода заметки..."
           value={data.text || ''}
           onChange={(e) => data.onChange(id, 'text', e.target.value)}
         />
