@@ -37,8 +37,15 @@ function placeCaretAtPoint(el, clientX, clientY) {
 
 function DoubleClickInput({ value, onChange, placeholder, style }) {
   const [isEditing, setIsEditing] = useState(false);
+  const [draftValue, setDraftValue] = useState(value || '');
   const inputRef = useRef(null);
   const clickCoordsRef = useRef(null);
+
+  useEffect(() => {
+    if (!isEditing) {
+      setDraftValue(value || '');
+    }
+  }, [value, isEditing]);
 
   useEffect(() => {
     if (isEditing && inputRef.current) {
@@ -52,12 +59,19 @@ function DoubleClickInput({ value, onChange, placeholder, style }) {
     }
   }, [isEditing]);
 
+  const commitValue = (nextVal) => {
+    if (nextVal !== (value || '')) {
+      onChange({ target: { value: nextVal } });
+    }
+  };
+
   return (
     <div
       style={{ flex: 1, minWidth: 0, cursor: isEditing ? 'text' : 'grab' }}
       onDoubleClick={(e) => {
         e.stopPropagation();
         clickCoordsRef.current = { x: e.clientX, y: e.clientY };
+        setDraftValue(value || '');
         setIsEditing(true);
       }}
     >
@@ -76,11 +90,17 @@ function DoubleClickInput({ value, onChange, placeholder, style }) {
         tabIndex={isEditing ? 0 : -1}
         readOnly={!isEditing}
         placeholder={placeholder}
-        value={value}
-        onChange={onChange}
-        onBlur={() => setIsEditing(false)}
+        value={isEditing ? draftValue : value || ''}
+        onChange={(e) => {
+          setDraftValue(e.target.value);
+        }}
+        onBlur={() => {
+          commitValue(draftValue);
+          setIsEditing(false);
+        }}
         onKeyDown={(e) => {
-          if (e.key === 'Escape') {
+          if (e.key === 'Escape' || e.key === 'Enter') {
+            commitValue(draftValue);
             setIsEditing(false);
           }
         }}
@@ -91,15 +111,29 @@ function DoubleClickInput({ value, onChange, placeholder, style }) {
 
 function AutoGrowTextarea({ value, onChange, placeholder }) {
   const [isEditing, setIsEditing] = useState(false);
+  const [draftValue, setDraftValue] = useState(value || '');
   const textareaRef = useRef(null);
   const clickCoordsRef = useRef(null);
+
+  useEffect(() => {
+    if (!isEditing) {
+      setDraftValue(value || '');
+    }
+  }, [value, isEditing]);
+
+  const displayedValue = isEditing ? draftValue : value || '';
 
   useLayoutEffect(() => {
     const el = textareaRef.current;
     if (!el) return;
+    const prevStart = el.selectionStart;
+    const prevEnd = el.selectionEnd;
     el.style.height = 'auto';
     el.style.height = `${Math.max(64, el.scrollHeight)}px`;
-  }, [value]);
+    if (isEditing && document.activeElement === el && typeof prevStart === 'number') {
+      el.setSelectionRange(prevStart, prevEnd);
+    }
+  }, [displayedValue, isEditing]);
 
   useEffect(() => {
     if (isEditing && textareaRef.current) {
@@ -113,12 +147,19 @@ function AutoGrowTextarea({ value, onChange, placeholder }) {
     }
   }, [isEditing]);
 
+  const commitValue = (nextVal) => {
+    if (nextVal !== (value || '')) {
+      onChange({ target: { value: nextVal } });
+    }
+  };
+
   return (
     <div
       style={{ width: '100%', cursor: isEditing ? 'text' : 'grab' }}
       onDoubleClick={(e) => {
         e.stopPropagation();
         clickCoordsRef.current = { x: e.clientX, y: e.clientY };
+        setDraftValue(value || '');
         setIsEditing(true);
       }}
     >
@@ -139,11 +180,17 @@ function AutoGrowTextarea({ value, onChange, placeholder }) {
         tabIndex={isEditing ? 0 : -1}
         readOnly={!isEditing}
         placeholder={placeholder}
-        value={value}
-        onChange={onChange}
-        onBlur={() => setIsEditing(false)}
+        value={displayedValue}
+        onChange={(e) => {
+          setDraftValue(e.target.value);
+        }}
+        onBlur={() => {
+          commitValue(draftValue);
+          setIsEditing(false);
+        }}
         onKeyDown={(e) => {
           if (e.key === 'Escape') {
+            commitValue(draftValue);
             setIsEditing(false);
           }
         }}
