@@ -1,0 +1,833 @@
+{
+  "title": "test",
+  "updatedAt": "2026-12-07T14:36:01.744Z",
+  "patterns": [
+    {
+      "id": "pat_1796136531516",
+      "charName": "Аламонд",
+      "charTag": "ALAMOND"
+    },
+    {
+      "id": "pat_1796136818956",
+      "charName": "Бренен",
+      "charTag": "BRENEN"
+    },
+    {
+      "id": "pat_1795976445397",
+      "charName": "Геркан",
+      "charTag": "GERKAN"
+    }
+  ],
+  "tokens": {
+    "general": [
+      "<Boy/Girl>",
+      "<boy/girl>",
+      "<Brother/Sister>",
+      "<brother/sister>",
+      "<Class>",
+      "<class>",
+      "<Day/Night>",
+      "<day/night>",
+      "<FirstName>",
+      "<FullName>",
+      "<GameMonth>",
+      "<GameTime>",
+      "<GameYear>",
+      "<Good/Evil>",
+      "<good/evil>",
+      "<He/She>",
+      "<he/she>",
+      "<Him/Her>",
+      "<him/her>",
+      "<His/Her>",
+      "<his/hers>",
+      "<Lad/Lass>",
+      "<Lord/Lady>",
+      "<lord/lady>",
+      "<Male/Female>",
+      "<male/female>",
+      "<Man/Woman>",
+      "<man/woman>",
+      "<Master/Mistress>",
+      "<master/mistress>",
+      "<QuarterDay>",
+      "<quarterday>",
+      "<Race>",
+      "<race>",
+      "<Sir/Madam>",
+      "<sir/madam>",
+      "<StartAction>",
+      "<StartCheck>",
+      "<StartHighlight>",
+      "</Start>",
+      "<bitch/bastard>"
+    ],
+    "skill": [
+      "<CUSTOM3103>[Сочувствие животным]</Start>",
+      "<CUSTOM3103>[Оценка]</Start>",
+      "<CUSTOM3103>[Обман]</Start>",
+      "<CUSTOM3103>[Концетрация]</Start>",
+      "<CUSTOM3103>[Создание брони]</Start>",
+      "<CUSTOM3103>[Изготовление ловушек]</Start>",
+      "<CUSTOM3103>[Создание оружия]</Start>",
+      "<CUSTOM3103>[Обезвреживание ловушек]</Start>",
+      "<CUSTOM3103>[Дисциплина]</Start>",
+      "<CUSTOM3103>[Лечение]</Start>",
+      "<CUSTOM3103>[Маскировка]</Start>",
+      "<CUSTOM3103>[Запугивание]</Start>",
+      "<CUSTOM3103>[Тонкий слух]</Start>",
+      "<CUSTOM3103>[Знание]</Start>",
+      "<CUSTOM3103>[Тихое передвижение]</Start>",
+      "<CUSTOM3103>[Взлом замков]</Start>",
+      "<CUSTOM3103>[Парирование]</Start>",
+      "<CUSTOM3103>[Артистизм]</Start>",
+      "<CUSTOM3103>[Убеждение]</Start>",
+      "<CUSTOM3103>[Карманное воровство]</Start>",
+      "<CUSTOM3103>[Верховая езда]</Start>",
+      "<CUSTOM3103>[Поиск]</Start>",
+      "<CUSTOM3103>[Установка ловушек]</Start>",
+      "<CUSTOM3103>[Колдовство]</Start>",
+      "<CUSTOM3103>[Выслеживание]</Start>",
+      "<CUSTOM3103>[Насмешка]</Start>",
+      "<CUSTOM3103>[Акробатика]</Start>",
+      "<CUSTOM3103>[Использование магических устройств]</Start>"
+    ],
+    "ability": [
+      "<CUSTOM3103>[Сила]</Start>",
+      "<CUSTOM3103>[Ловкость]</Start>",
+      "<CUSTOM3103>[Телосложение]</Start>",
+      "<CUSTOM3103>[Интеллект]</Start>",
+      "<CUSTOM3103>[Мудрость]</Start>",
+      "<CUSTOM3103>[Харизма]</Start>"
+    ],
+    "spell": [
+      "[Spell: Magic Missile]",
+      "[Spell: Charm Person]",
+      "[Spell: Detect Magic]"
+    ],
+    "result": [
+      "<StartAction>[Успех]</Start>",
+      "<StartCheck>[Провал]</Start>"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "node_1796136500500",
+      "type": "npc",
+      "position": {
+        "x": 1250,
+        "y": 80
+      },
+      "data": {
+        "charName": "Аламонд",
+        "charTag": "ALAMOND",
+        "text": "Хорошо, что ты . Мы ждал тебя.",
+        "branchValue": "1"
+      }
+    },
+    {
+      "id": "node_1796136542788",
+      "type": "player",
+      "position": {
+        "x": 80,
+        "y": 361
+      },
+      "data": {
+        "condition": "",
+        "text": "А ты знаешь, что в третьей главе ты умрёшь, сука?"
+      }
+    },
+    {
+      "id": "node_1796136546115",
+      "type": "player",
+      "position": {
+        "x": 470,
+        "y": 361
+      },
+      "data": {
+        "condition": "Пачка пельменей в руках и пыво",
+        "text": "Я принес покушать."
+      }
+    },
+    {
+      "id": "node_1796136549340",
+      "type": "player",
+      "position": {
+        "x": 1640,
+        "y": 361
+      },
+      "data": {
+        "condition": "",
+        "text": "<CUSTOM3103>[Убеждение]</Start> На мой взгляд ты взял мало снэков, чел."
+      }
+    },
+    {
+      "id": "node_1796136786252",
+      "type": "npc",
+      "position": {
+        "x": 80,
+        "y": 641
+      },
+      "data": {
+        "charName": "Бренен",
+        "charTag": "BRENEN",
+        "text": "Слушай, мы просто чиллим, не надо никого убивать в третьей главе."
+      }
+    },
+    {
+      "id": "node_1796136849732",
+      "type": "player",
+      "position": {
+        "x": 80,
+        "y": 918
+      },
+      "data": {
+        "condition": "",
+        "text": "Да я даже и не думал"
+      }
+    },
+    {
+      "id": "node_1796136900988",
+      "type": "npc",
+      "position": {
+        "x": 1445,
+        "y": 641
+      },
+      "data": {
+        "charName": "Аламонд",
+        "charTag": "ALAMOND",
+        "text": "<StartAction>[Успех]</Start>"
+      }
+    },
+    {
+      "id": "node_1796136901148",
+      "type": "npc",
+      "position": {
+        "x": 2420,
+        "y": 641
+      },
+      "data": {
+        "charName": "Аламонд",
+        "charTag": "ALAMOND",
+        "text": "<StartCheck>[Провал]</Start>",
+        "color": "gray"
+      }
+    },
+    {
+      "id": "node_1796136958084",
+      "type": "npc",
+      "position": {
+        "x": 470,
+        "y": 641
+      },
+      "data": {
+        "charName": "Аламонд",
+        "charTag": "ALAMOND",
+        "text": "Да, всё забей, разливай давай. Выпью за своих умерших братьев."
+      }
+    },
+    {
+      "id": "node_1796136967180",
+      "type": "link",
+      "position": {
+        "x": 80,
+        "y": 1195
+      },
+      "data": {
+        "text": "",
+        "links": [
+          "test#node_1796136958084"
+        ]
+      }
+    },
+    {
+      "id": "node_1796137074492",
+      "type": "comment",
+      "position": {
+        "x": 470,
+        "y": 918
+      },
+      "data": {
+        "text": "Выливает пиво на прах Геркана"
+      }
+    },
+    {
+      "id": "node_1796137163075",
+      "type": "npc",
+      "position": {
+        "x": 1835,
+        "y": 918
+      },
+      "data": {
+        "charName": "Аламонд",
+        "charTag": "ALAMOND",
+        "text": "Да ты хилый"
+      }
+    },
+    {
+      "id": "node_1796137163451",
+      "type": "npc",
+      "position": {
+        "x": 1250,
+        "y": 1472
+      },
+      "data": {
+        "charName": "Бренен",
+        "charTag": "BRENEN",
+        "text": "Братан, снимай пельмени"
+      }
+    },
+    {
+      "id": "node_1796137164052",
+      "type": "npc",
+      "position": {
+        "x": 1250,
+        "y": 1195
+      },
+      "data": {
+        "charName": "Бренен",
+        "charTag": "BRENEN",
+        "text": ""
+      }
+    },
+    {
+      "id": "node_1796137164875",
+      "type": "npc",
+      "position": {
+        "x": 860,
+        "y": 918
+      },
+      "data": {
+        "charName": "Бренен",
+        "charTag": "BRENEN",
+        "text": ""
+      }
+    },
+    {
+      "id": "node_1796137285924",
+      "type": "npc",
+      "position": {
+        "x": 1250,
+        "y": 918
+      },
+      "data": {
+        "charName": "Геркан",
+        "charTag": "GERKAN",
+        "text": ""
+      }
+    },
+    {
+      "id": "node_1796137415316",
+      "type": "link",
+      "position": {
+        "x": 1250,
+        "y": 2026
+      },
+      "data": {
+        "text": "",
+        "links": [
+          "test#node_1796137164875"
+        ]
+      }
+    },
+    {
+      "id": "node_1796137421836",
+      "type": "player",
+      "position": {
+        "x": 1250,
+        "y": 1749
+      },
+      "data": {
+        "condition": "",
+        "text": "Оке сча"
+      }
+    },
+    {
+      "id": "node_1796137555932",
+      "type": "player",
+      "position": {
+        "x": 1835,
+        "y": 1195
+      },
+      "data": {
+        "condition": "",
+        "text": "<CUSTOM3103>[Сила]</Start> сча поборюсь с тобой на руках. Старый"
+      }
+    },
+    {
+      "id": "node_1796137624908",
+      "type": "npc",
+      "position": {
+        "x": 1640,
+        "y": 1472
+      },
+      "data": {
+        "charName": "Аламонд",
+        "charTag": "ALAMOND",
+        "text": "<StartAction>[Успех]</Start>",
+        "color": "green"
+      }
+    },
+    {
+      "id": "node_1796137625874",
+      "type": "npc",
+      "position": {
+        "x": 2030,
+        "y": 1472
+      },
+      "data": {
+        "charName": "Аламонд",
+        "charTag": "ALAMOND",
+        "text": "<StartCheck>[Провал]</Start> Ну ты слабак, конечно.",
+        "color": "red"
+      }
+    },
+    {
+      "id": "node_1796137651732",
+      "type": "npc",
+      "position": {
+        "x": 2030,
+        "y": 1749
+      },
+      "data": {
+        "charName": "Геркан",
+        "charTag": "GERKAN",
+        "text": "Слышь мелочь гоняешь? Я тебя сейчас, лысый, сам затаскаю."
+      }
+    },
+    {
+      "id": "node_1796137733881",
+      "type": "player",
+      "position": {
+        "x": 2030,
+        "y": 2026
+      },
+      "data": {
+        "condition": "",
+        "text": "<CUSTOM3103>[Харизма]</Start> А у меня хуй больше!"
+      }
+    },
+    {
+      "id": "node_1796137762068",
+      "type": "npc",
+      "position": {
+        "x": 2030,
+        "y": 2303
+      },
+      "data": {
+        "charName": "Аламонд",
+        "charTag": "ALAMOND",
+        "text": "Базару зиро"
+      }
+    },
+    {
+      "id": "node_1796137869444",
+      "type": "npc",
+      "position": {
+        "x": 1234.0801013617836,
+        "y": 2637.6513275386224
+      },
+      "data": {
+        "charName": "Аламонд",
+        "charTag": "ALAMOND",
+        "text": "",
+        "branchValue": "2"
+      }
+    },
+    {
+      "id": "node_1796137879836",
+      "type": "comment",
+      "position": {
+        "x": 1250,
+        "y": 2991
+      },
+      "data": {
+        "text": "Ты уже говорил с Аламондом "
+      }
+    },
+    {
+      "id": "node_1796211990507",
+      "type": "npc",
+      "position": {
+        "x": 1250,
+        "y": 3276
+      },
+      "data": {
+        "charName": "",
+        "charTag": "",
+        "text": ""
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "node_1796136500500",
+      "target": "node_1796136542788",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796136500500-node_1796136542788",
+      "selected": false
+    },
+    {
+      "source": "node_1796136500500",
+      "target": "node_1796136546115",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796136500500-node_1796136546115",
+      "selected": false
+    },
+    {
+      "source": "node_1796136500500",
+      "target": "node_1796136549340",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796136500500-node_1796136549340",
+      "selected": false
+    },
+    {
+      "source": "node_1796136542788",
+      "target": "node_1796136786252",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796136542788-node_1796136786252",
+      "selected": false
+    },
+    {
+      "source": "node_1796136786252",
+      "target": "node_1796136849732",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796136786252-node_1796136849732",
+      "selected": false
+    },
+    {
+      "source": "node_1796136549340",
+      "target": "node_1796136900988",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796136549340-node_1796136900988",
+      "selected": false
+    },
+    {
+      "source": "node_1796136549340",
+      "target": "node_1796136901148",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796136549340-node_1796136901148",
+      "selected": false
+    },
+    {
+      "source": "node_1796136546115",
+      "target": "node_1796136958084",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796136546115-node_1796136958084",
+      "selected": false
+    },
+    {
+      "source": "node_1796136849732",
+      "target": "node_1796136967180",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796136849732-node_1796136967180",
+      "selected": false
+    },
+    {
+      "source": "node_1796136958084",
+      "target": "node_1796137074492",
+      "targetHandle": "top",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796136958084-node_1796137074492top",
+      "selected": false
+    },
+    {
+      "source": "node_1796136900988",
+      "target": "node_1796137163075",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796136900988-node_1796137163075",
+      "selected": false
+    },
+    {
+      "source": "node_1796136900988",
+      "target": "node_1796137164875",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796136900988-node_1796137164875",
+      "selected": false
+    },
+    {
+      "source": "node_1796137285924",
+      "target": "node_1796137164052",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796137285924-node_1796137164052",
+      "selected": false
+    },
+    {
+      "source": "node_1796137164052",
+      "target": "node_1796137163451",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796137164052-node_1796137163451",
+      "selected": false
+    },
+    {
+      "source": "node_1796136900988",
+      "target": "node_1796137285924",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796136900988-node_1796137285924",
+      "selected": false
+    },
+    {
+      "source": "node_1796137163451",
+      "target": "node_1796137421836",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796137163451-node_1796137421836",
+      "selected": false
+    },
+    {
+      "source": "node_1796137421836",
+      "target": "node_1796137415316",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796137421836-node_1796137415316",
+      "selected": false
+    },
+    {
+      "source": "node_1796137163075",
+      "target": "node_1796137555932",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796137163075-node_1796137555932",
+      "selected": false
+    },
+    {
+      "source": "node_1796137555932",
+      "target": "node_1796137624908",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796137555932-node_1796137624908",
+      "selected": false
+    },
+    {
+      "source": "node_1796137555932",
+      "target": "node_1796137625874",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796137555932-node_1796137625874",
+      "selected": false
+    },
+    {
+      "source": "node_1796137625874",
+      "target": "node_1796137651732",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796137625874-node_1796137651732",
+      "selected": false
+    },
+    {
+      "source": "node_1796137651732",
+      "target": "node_1796137733881",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796137651732-node_1796137733881",
+      "selected": false
+    },
+    {
+      "source": "node_1796137733881",
+      "target": "node_1796137762068",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796137733881-node_1796137762068",
+      "selected": false
+    }
+  ]
+}
