@@ -1,0 +1,341 @@
+{
+  "title": "Кладбище",
+  "updatedAt": "2026-12-07T14:36:49.959Z",
+  "patterns": [
+    {
+      "id": "pat_1796650957647",
+      "charName": "Бренг",
+      "charTag": "BRENG"
+    }
+  ],
+  "tokens": {
+    "general": [
+      "<Boy/Girl>",
+      "<boy/girl>",
+      "<Brother/Sister>",
+      "<brother/sister>",
+      "<Class>",
+      "<class>",
+      "<Day/Night>",
+      "<day/night>",
+      "<FirstName>",
+      "<FullName>",
+      "<GameMonth>",
+      "<GameTime>",
+      "<GameYear>",
+      "<Good/Evil>",
+      "<good/evil>",
+      "<He/She>",
+      "<he/she>",
+      "<Him/Her>",
+      "<him/her>",
+      "<His/Her>",
+      "<his/hers>",
+      "<Lad/Lass>",
+      "<Lord/Lady>",
+      "<lord/lady>",
+      "<Male/Female>",
+      "<male/female>",
+      "<Man/Woman>",
+      "<man/woman>",
+      "<Master/Mistress>",
+      "<master/mistress>",
+      "<QuarterDay>",
+      "<quarterday>",
+      "<Race>",
+      "<race>",
+      "<Sir/Madam>",
+      "<sir/madam>",
+      "<StartAction>",
+      "<StartCheck>",
+      "<StartHighlight>",
+      "</Start>",
+      "<bitch/bastard>"
+    ],
+    "skill": [
+      "<CUSTOM3103>[Сочувствие животным]</Start>",
+      "<CUSTOM3103>[Оценка]</Start>",
+      "<CUSTOM3103>[Обман]</Start>",
+      "<CUSTOM3103>[Концетрация]</Start>",
+      "<CUSTOM3103>[Создание брони]</Start>",
+      "<CUSTOM3103>[Изготовление ловушек]</Start>",
+      "<CUSTOM3103>[Создание оружия]</Start>",
+      "<CUSTOM3103>[Обезвреживание ловушек]</Start>",
+      "<CUSTOM3103>[Дисциплина]</Start>",
+      "<CUSTOM3103>[Лечение]</Start>",
+      "<CUSTOM3103>[Маскировка]</Start>",
+      "<CUSTOM3103>[Запугивание]</Start>",
+      "<CUSTOM3103>[Тонкий слух]</Start>",
+      "<CUSTOM3103>[Знание]</Start>",
+      "<CUSTOM3103>[Тихое передвижение]</Start>",
+      "<CUSTOM3103>[Взлом замков]</Start>",
+      "<CUSTOM3103>[Парирование]</Start>",
+      "<CUSTOM3103>[Артистизм]</Start>",
+      "<CUSTOM3103>[Убеждение]</Start>",
+      "<CUSTOM3103>[Карманное воровство]</Start>",
+      "<CUSTOM3103>[Верховая езда]</Start>",
+      "<CUSTOM3103>[Поиск]</Start>",
+      "<CUSTOM3103>[Установка ловушек]</Start>",
+      "<CUSTOM3103>[Колдовство]</Start>",
+      "<CUSTOM3103>[Выслеживание]</Start>",
+      "<CUSTOM3103>[Насмешка]</Start>",
+      "<CUSTOM3103>[Акробатика]</Start>",
+      "<CUSTOM3103>[Использование магических устройств]</Start>"
+    ],
+    "ability": [
+      "<CUSTOM3103>[Сила]</Start>",
+      "<CUSTOM3103>[Ловкость]</Start>",
+      "<CUSTOM3103>[Телосложение]</Start>",
+      "<CUSTOM3103>[Интеллект]</Start>",
+      "<CUSTOM3103>[Мудрость]</Start>",
+      "<CUSTOM3103>[Харизма]</Start>"
+    ],
+    "spell": [
+      "[Spell: Magic Missile]",
+      "[Spell: Charm Person]",
+      "[Spell: Detect Magic]"
+    ],
+    "result": [
+      "<StartAction>[Успех]</Start>",
+      "<StartCheck>[Провал]</Start>"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "node_1796650883343",
+      "type": "npc",
+      "position": {
+        "x": 80,
+        "y": 80
+      },
+      "data": {
+        "charName": "Бренг",
+        "charTag": "BRENG",
+        "text": "Юноша, говори быстро и по делу, что тебе нужно?"
+      }
+    },
+    {
+      "id": "node_1796650990998",
+      "type": "player",
+      "position": {
+        "x": 80,
+        "y": 358
+      },
+      "data": {
+        "condition": "",
+        "text": "Меня отправил хамаярх, сказал, что вам нужна помощь."
+      }
+    },
+    {
+      "id": "node_1796651011569",
+      "type": "npc",
+      "position": {
+        "x": 80,
+        "y": 636
+      },
+      "data": {
+        "charName": "Бренг",
+        "charTag": "BRENG",
+        "text": "Легиону нужна не помощь, а лишние руки для решения локальных задач. На кладбище в пригороде два месяца назад завелась нежить. Участок был закрыт на карантин из-за введения чрезвычайного положения."
+      }
+    },
+    {
+      "id": "node_1796651038654",
+      "type": "npc",
+      "position": {
+        "x": 80,
+        "y": 971
+      },
+      "data": {
+        "charName": "Бренг",
+        "charTag": "BRENG",
+        "text": "Сегодня мне на стол лёг доклад. Селяне решили пробраться на кладбище и поискать там приключения. До вчерашнего дня это была моя головная боль, сегодня я передаю её тебе. И пусть ты устроил бойню в таверне “Убегающий в ночи”, но придётся ещё раз взять тебя для решения и этой задачи."
+      }
+    },
+    {
+      "id": "node_1796651068285",
+      "type": "npc",
+      "position": {
+        "x": 80,
+        "y": 1361
+      },
+      "data": {
+        "charName": "Бренг",
+        "charTag": "BRENG",
+        "text": "Возьмёшь Маркуса, отправитесь на кладбище. Там тебя будут ждать жрецы Келемвора. Твоя задача, найти селян и разобраться с нежитью. Снимаешь печать, оставишь покойников клерикам, а сам действуешь быстро и решительно. Я благодарен тебе за то, что ы нашёл и убил вампира, но наша репутация сильно пострадала из-за шумихи вокруг этого дела. Как окажешься на месте. Не дай жрецам сделать всё самим – они должны болтаться у тебя на хвосте. У тебя есть вопросы?"
+      }
+    },
+    {
+      "id": "node_1796651582400",
+      "type": "player",
+      "position": {
+        "x": 80,
+        "y": 1842
+      },
+      "data": {
+        "condition": "",
+        "text": "Почему никто из легионеров не взялся за эту работу?"
+      }
+    },
+    {
+      "id": "node_1796651606432",
+      "type": "npc",
+      "position": {
+        "x": 80,
+        "y": 2120
+      },
+      "data": {
+        "charName": "Бренг",
+        "charTag": "BRENG",
+        "text": "Взялся? Легионеры выполняют приказы. Никто ни за что не берется."
+      }
+    },
+    {
+      "id": "node_1796651724451",
+      "type": "player",
+      "position": {
+        "x": 80,
+        "y": 2401
+      },
+      "data": {
+        "condition": "",
+        "text": "Значит вы никого не отправляли на это задание?"
+      }
+    },
+    {
+      "id": "node_1796651751913",
+      "type": "npc",
+      "position": {
+        "x": 80,
+        "y": 2679
+      },
+      "data": {
+        "charName": "Бренг",
+        "charTag": "BRENG",
+        "text": "Все верно. Таким занимаются либо келемвориты, либо искатели. Нежить просыпается каждые пять-семь лет и не представляет никакого интереса."
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "node_1796650883343",
+      "target": "node_1796650990998",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796650883343-node_1796650990998"
+    },
+    {
+      "source": "node_1796650990998",
+      "target": "node_1796651011569",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796650990998-node_1796651011569"
+    },
+    {
+      "source": "node_1796651011569",
+      "target": "node_1796651038654",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796651011569-node_1796651038654"
+    },
+    {
+      "source": "node_1796651038654",
+      "target": "node_1796651068285",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796651038654-node_1796651068285"
+    },
+    {
+      "source": "node_1796651068285",
+      "target": "node_1796651582400",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796651068285-node_1796651582400"
+    },
+    {
+      "source": "node_1796651582400",
+      "target": "node_1796651606432",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796651582400-node_1796651606432"
+    },
+    {
+      "source": "node_1796651606432",
+      "target": "node_1796651724451",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796651606432-node_1796651724451"
+    },
+    {
+      "source": "node_1796651724451",
+      "target": "node_1796651751913",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796651724451-node_1796651751913"
+    }
+  ]
+}
