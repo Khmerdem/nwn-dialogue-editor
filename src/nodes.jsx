@@ -12,13 +12,43 @@ const charCountStyle = {
   fontFamily: 'monospace',
 };
 
+function placeCaretAtPoint(el, clientX, clientY) {
+  if (!el) return;
+  el.focus();
+
+  try {
+    if (document.caretPositionFromPoint) {
+      const pos = document.caretPositionFromPoint(clientX, clientY);
+      if (pos && typeof pos.offset === 'number') {
+        el.setSelectionRange(pos.offset, pos.offset);
+        return;
+      }
+    }
+    if (document.caretRangeFromPoint) {
+      const range = document.caretRangeFromPoint(clientX, clientY);
+      if (range && typeof range.startOffset === 'number') {
+        el.setSelectionRange(range.startOffset, range.startOffset);
+      }
+    }
+  } catch {
+    // fallback: курсор остаётся в позиции по умолчанию
+  }
+}
+
 function DoubleClickInput({ value, onChange, placeholder, style }) {
   const [isEditing, setIsEditing] = useState(false);
   const inputRef = useRef(null);
+  const clickCoordsRef = useRef(null);
 
   useEffect(() => {
     if (isEditing && inputRef.current) {
-      inputRef.current.focus();
+      const coords = clickCoordsRef.current;
+      if (coords) {
+        placeCaretAtPoint(inputRef.current, coords.x, coords.y);
+        clickCoordsRef.current = null;
+      } else {
+        inputRef.current.focus();
+      }
     }
   }, [isEditing]);
 
@@ -27,6 +57,7 @@ function DoubleClickInput({ value, onChange, placeholder, style }) {
       style={{ flex: 1, minWidth: 0, cursor: isEditing ? 'text' : 'grab' }}
       onDoubleClick={(e) => {
         e.stopPropagation();
+        clickCoordsRef.current = { x: e.clientX, y: e.clientY };
         setIsEditing(true);
       }}
     >
@@ -61,6 +92,7 @@ function DoubleClickInput({ value, onChange, placeholder, style }) {
 function AutoGrowTextarea({ value, onChange, placeholder }) {
   const [isEditing, setIsEditing] = useState(false);
   const textareaRef = useRef(null);
+  const clickCoordsRef = useRef(null);
 
   useLayoutEffect(() => {
     const el = textareaRef.current;
@@ -71,7 +103,13 @@ function AutoGrowTextarea({ value, onChange, placeholder }) {
 
   useEffect(() => {
     if (isEditing && textareaRef.current) {
-      textareaRef.current.focus();
+      const coords = clickCoordsRef.current;
+      if (coords) {
+        placeCaretAtPoint(textareaRef.current, coords.x, coords.y);
+        clickCoordsRef.current = null;
+      } else {
+        textareaRef.current.focus();
+      }
     }
   }, [isEditing]);
 
@@ -80,6 +118,7 @@ function AutoGrowTextarea({ value, onChange, placeholder }) {
       style={{ width: '100%', cursor: isEditing ? 'text' : 'grab' }}
       onDoubleClick={(e) => {
         e.stopPropagation();
+        clickCoordsRef.current = { x: e.clientX, y: e.clientY };
         setIsEditing(true);
       }}
     >
