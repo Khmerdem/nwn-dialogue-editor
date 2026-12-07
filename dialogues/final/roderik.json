@@ -1,6 +1,6 @@
 {
   "title": "roderik",
-  "updatedAt": "2026-12-02T13:54:54.493Z",
+  "updatedAt": "2026-12-07T16:51:27.076Z",
   "patterns": [
     {
       "id": "pat_1796219193893",
@@ -110,13 +110,13 @@
       "id": "node_e_0",
       "type": "npc",
       "position": {
-        "x": 1836.259921049895,
-        "y": 49.76189480252304
+        "x": 2420,
+        "y": 80
       },
       "data": {
         "charName": "Родерик",
         "charTag": "RODERIK",
-        "text": "Ох, так и знал, что нас кто-то сдаст.",
+        "text": "И кто вас сюда привел? ",
         "branchValue": "1"
       }
     },
@@ -124,13 +124,13 @@
       "id": "node_e_1",
       "type": "npc",
       "position": {
-        "x": 1835,
-        "y": 361
+        "x": 2420,
+        "y": 362
       },
       "data": {
         "charName": "Маркус",
         "charTag": "MARKUS",
-        "text": "Если ответишь на наши вопросы, сохраним тебе жизнь, выбор за тобой.",
+        "text": "Вопросы задаём мы.",
         "branchValue": null
       }
     },
@@ -138,13 +138,13 @@
       "id": "node_e_2",
       "type": "npc",
       "position": {
-        "x": 1835,
-        "y": 641
+        "x": 2420,
+        "y": 640
       },
       "data": {
         "charName": "Родерик",
         "charTag": "RODERIK",
-        "text": "Чтоб вас Бездна поглотила, ничего вам не скажу!",
+        "text": "Ну давай, посмотрим, что у тебя получится.",
         "branchValue": null
       }
     },
@@ -157,7 +157,7 @@
       },
       "data": {
         "condition": "",
-        "text": "<CUSTOM3103>[Запугивание]</Start> Будешь молчать, мы тебе все кости переломаем."
+        "text": "<CUSTOM3103>[Запугивание]</Start> Видишь этот нож? Я сейчас поковыряюсь у тебя в глазнице, посмотрим развяжется ли язык."
       }
     },
     {
@@ -165,12 +165,12 @@
       "type": "npc",
       "position": {
         "x": 1055,
-        "y": 1198
+        "y": 1253
       },
       "data": {
         "charName": "Родерик",
         "charTag": "RODERIK",
-        "text": "<StartAction>[Успех]</Start> Не надо! Я скажу что вам надо, не трогайте меня.",
+        "text": "<StartAction>[Успех]</Start> Хм, ладно, так чего ты хочешь?",
         "color": "green",
         "branchValue": null
       }
@@ -180,7 +180,7 @@
       "type": "player",
       "position": {
         "x": 1055,
-        "y": 1478
+        "y": 1531
       },
       "data": {
         "condition": "",
@@ -192,7 +192,7 @@
       "type": "npc",
       "position": {
         "x": 1055,
-        "y": 1755
+        "y": 1809
       },
       "data": {
         "charName": "Родерик",
@@ -206,7 +206,7 @@
       "type": "player",
       "position": {
         "x": 80,
-        "y": 2035
+        "y": 2090
       },
       "data": {
         "condition": "",
@@ -218,7 +218,7 @@
       "type": "npc",
       "position": {
         "x": 80,
-        "y": 2312
+        "y": 2368
       },
       "data": {
         "charName": "Родерик",
@@ -232,7 +232,7 @@
       "type": "player",
       "position": {
         "x": 470,
-        "y": 2035
+        "y": 2090
       },
       "data": {
         "condition": "",
@@ -244,7 +244,7 @@
       "type": "npc",
       "position": {
         "x": 470,
-        "y": 2312
+        "y": 2368
       },
       "data": {
         "charName": "Родерик",
@@ -258,7 +258,7 @@
       "type": "npc",
       "position": {
         "x": 470,
-        "y": 2592
+        "y": 2649
       },
       "data": {
         "charName": "Маркус",
@@ -272,7 +272,7 @@
       "type": "npc",
       "position": {
         "x": 470,
-        "y": 2901
+        "y": 2959
       },
       "data": {
         "charName": "Родерик",
@@ -286,7 +286,7 @@
       "type": "player",
       "position": {
         "x": 470,
-        "y": 3178
+        "y": 3237
       },
       "data": {
         "condition": "",
@@ -298,7 +298,7 @@
       "type": "npc",
       "position": {
         "x": 470,
-        "y": 3455
+        "y": 3515
       },
       "data": {
         "charName": "Родерик",
@@ -312,7 +312,7 @@
       "type": "player",
       "position": {
         "x": 1250,
-        "y": 2035
+        "y": 2090
       },
       "data": {
         "condition": "",
@@ -324,7 +324,7 @@
       "type": "npc",
       "position": {
         "x": 1250,
-        "y": 2312
+        "y": 2368
       },
       "data": {
         "charName": "Родерик",
@@ -338,7 +338,7 @@
       "type": "npc",
       "position": {
         "x": 1250,
-        "y": 2592
+        "y": 2649
       },
       "data": {
         "charName": "Маркус",
@@ -352,7 +352,7 @@
       "type": "npc",
       "position": {
         "x": 1250,
-        "y": 2901
+        "y": 2959
       },
       "data": {
         "charName": "Родерик",
@@ -366,7 +366,7 @@
       "type": "player",
       "position": {
         "x": 1250,
-        "y": 3178
+        "y": 3237
       },
       "data": {
         "condition": "",
@@ -378,7 +378,7 @@
       "type": "npc",
       "position": {
         "x": 1250,
-        "y": 3455
+        "y": 3515
       },
       "data": {
         "charName": "Родерик",
@@ -392,7 +392,7 @@
       "type": "player",
       "position": {
         "x": 1250,
-        "y": 3732
+        "y": 3793
       },
       "data": {
         "condition": "",
@@ -404,7 +404,7 @@
       "type": "npc",
       "position": {
         "x": 1250,
-        "y": 4041
+        "y": 4103
       },
       "data": {
         "charName": "Родерик",
@@ -418,7 +418,7 @@
       "type": "player",
       "position": {
         "x": 2030,
-        "y": 2035
+        "y": 2090
       },
       "data": {
         "condition": "",
@@ -430,7 +430,7 @@
       "type": "npc",
       "position": {
         "x": 2030,
-        "y": 2312
+        "y": 2368
       },
       "data": {
         "charName": "Родерик",
@@ -444,7 +444,7 @@
       "type": "player",
       "position": {
         "x": 1055,
-        "y": 4318
+        "y": 4381
       },
       "data": {
         "condition": "",
@@ -456,7 +456,7 @@
       "type": "npc",
       "position": {
         "x": 1055,
-        "y": 4595
+        "y": 4659
       },
       "data": {
         "charName": "Маркус",
@@ -470,7 +470,7 @@
       "type": "npc",
       "position": {
         "x": 1055,
-        "y": 4872
+        "y": 4937
       },
       "data": {
         "charName": "Родерик",
@@ -484,7 +484,7 @@
       "type": "player",
       "position": {
         "x": 1055,
-        "y": 5149
+        "y": 5215
       },
       "data": {
         "condition": "",
@@ -496,7 +496,7 @@
       "type": "npc",
       "position": {
         "x": 1055,
-        "y": 5426
+        "y": 5493
       },
       "data": {
         "charName": "Родерик",
@@ -510,7 +510,7 @@
       "type": "player",
       "position": {
         "x": 860,
-        "y": 5703
+        "y": 5771
       },
       "data": {
         "condition": "",
@@ -522,7 +522,7 @@
       "type": "npc",
       "position": {
         "x": 860,
-        "y": 5980
+        "y": 6049
       },
       "data": {
         "charName": "Маркус",
@@ -536,7 +536,7 @@
       "type": "player",
       "position": {
         "x": 1250,
-        "y": 5703
+        "y": 5771
       },
       "data": {
         "condition": "",
@@ -548,7 +548,7 @@
       "type": "npc",
       "position": {
         "x": 1250,
-        "y": 5980
+        "y": 6049
       },
       "data": {
         "charName": "Маркус",
@@ -562,7 +562,7 @@
       "type": "link",
       "position": {
         "x": 2030,
-        "y": 2592
+        "y": 2649
       },
       "data": {
         "links": [
@@ -578,7 +578,7 @@
       "type": "link",
       "position": {
         "x": 1640,
-        "y": 4318
+        "y": 4381
       },
       "data": {
         "links": [
@@ -593,7 +593,7 @@
       "type": "link",
       "position": {
         "x": 470,
-        "y": 3732
+        "y": 3793
       },
       "data": {
         "links": [
@@ -609,7 +609,7 @@
       "type": "link",
       "position": {
         "x": 80,
-        "y": 2592
+        "y": 2649
       },
       "data": {
         "links": [
@@ -625,12 +625,12 @@
       "type": "npc",
       "position": {
         "x": 2420,
-        "y": 1198
+        "y": 1253
       },
       "data": {
         "charName": "Родерик",
         "charTag": "RODERIK",
-        "text": "<StartCheck>[Провал]</Start> Стоя здесь, в крови моих братьев я вам не сдамся.",
+        "text": "<StartCheck>[Провал]</Start> Тогда чего ты ждешь?",
         "color": "red",
         "branchValue": null
       }
@@ -639,7 +639,7 @@
       "id": "node_r_2",
       "type": "player",
       "position": {
-        "x": 3395,
+        "x": 4370,
         "y": 918
       },
       "data": {
@@ -651,8 +651,8 @@
       "id": "node_e_3",
       "type": "npc",
       "position": {
-        "x": 3395,
-        "y": 1198
+        "x": 4370,
+        "y": 1253
       },
       "data": {
         "charName": "Маркус",
@@ -665,8 +665,8 @@
       "id": "node_r_3",
       "type": "player",
       "position": {
-        "x": 3395,
-        "y": 1478
+        "x": 4370,
+        "y": 1531
       },
       "data": {
         "condition": "",
@@ -677,13 +677,13 @@
       "id": "node_e_4",
       "type": "npc",
       "position": {
-        "x": 3395,
-        "y": 1755
+        "x": 4370,
+        "y": 1809
       },
       "data": {
         "charName": "Родерик",
         "charTag": "RODERIK",
-        "text": "Чёрта с два скажу.",
+        "text": "Ничего не скажу.",
         "branchValue": null
       }
     },
@@ -691,8 +691,8 @@
       "id": "node_r_4",
       "type": "player",
       "position": {
-        "x": 3395,
-        "y": 2035
+        "x": 4175,
+        "y": 2090
       },
       "data": {
         "condition": "",
@@ -703,8 +703,8 @@
       "id": "node_e_5",
       "type": "npc",
       "position": {
-        "x": 3395,
-        "y": 2312
+        "x": 4175,
+        "y": 2368
       },
       "data": {
         "charName": "Родерик",
@@ -717,8 +717,8 @@
       "id": "node_r_6",
       "type": "player",
       "position": {
-        "x": 3200,
-        "y": 2592
+        "x": 3980,
+        "y": 2649
       },
       "data": {
         "condition": "",
@@ -729,8 +729,8 @@
       "id": "node_r_5",
       "type": "player",
       "position": {
-        "x": 3590,
-        "y": 2592
+        "x": 4370,
+        "y": 2649
       },
       "data": {
         "condition": "",
@@ -742,7 +742,7 @@
       "type": "link",
       "position": {
         "x": 2420,
-        "y": 1478
+        "y": 1531
       },
       "data": {
         "links": [
@@ -754,7 +754,7 @@
       "id": "node_r_7",
       "type": "player",
       "position": {
-        "x": 2810,
+        "x": 3590,
         "y": 918
       },
       "data": {
@@ -766,8 +766,8 @@
       "id": "node_e_6",
       "type": "npc",
       "position": {
-        "x": 2810,
-        "y": 1198
+        "x": 3590,
+        "y": 1253
       },
       "data": {
         "charName": "Родерик",
@@ -780,8 +780,8 @@
       "id": "node_link_e_6_0",
       "type": "link",
       "position": {
-        "x": 2810,
-        "y": 1478
+        "x": 3590,
+        "y": 1531
       },
       "data": {
         "links": [
@@ -795,7 +795,7 @@
       "type": "comment",
       "position": {
         "x": 1250,
-        "y": 6257
+        "y": 6327
       },
       "data": {
         "text": "Маркус убивает Родерика"
@@ -806,7 +806,7 @@
       "type": "comment",
       "position": {
         "x": 860,
-        "y": 6257
+        "y": 6327
       },
       "data": {
         "text": "Оставили его живым"
@@ -816,8 +816,8 @@
       "id": "node_1796219623301",
       "type": "comment",
       "position": {
-        "x": 3735.7504272460938,
-        "y": 915.2499389648438
+        "x": 2420,
+        "y": 7645
       },
       "data": {
         "text": "Добавь вариант в котором во время избиения герой может пожалеть его и вовремя остановить Маркуса"
@@ -827,11 +827,86 @@
       "id": "node_1796219640629",
       "type": "comment",
       "position": {
-        "x": 2221,
-        "y": 70
+        "x": 2420,
+        "y": 7175
       },
       "data": {
         "text": "1) Сделать наводку на Ювелира. Чтобы у героев действительно была причина пойти к нему;\n2) Убрать Пафосное \"Стоя здесь на крови моих братьев\". Он не ультрамарин и не рыцарь.\n3) Добавь герою разные варианты отыгрыша.\n4) Добавить ветку (отдельную внутри этого диалога) Если герой решил оставить Родерика живым, но заетм все равно кликнул на него еще раз."
+      }
+    },
+    {
+      "id": "node_1796660795021",
+      "type": "player",
+      "position": {
+        "x": 4760,
+        "y": 2090
+      },
+      "data": {
+        "condition": "",
+        "text": "Попробуем что-нибудь еще.\n"
+      }
+    },
+    {
+      "id": "node_1796661251618",
+      "type": "npc",
+      "position": {
+        "x": 2420,
+        "y": 6832
+      },
+      "data": {
+        "charName": "Родерик",
+        "charTag": "RODERIK",
+        "text": "Я всё сказал. Катитесь отсюда."
+      }
+    },
+    {
+      "id": "node_1796661265358",
+      "type": "comment",
+      "position": {
+        "x": 2420,
+        "y": 6612
+      },
+      "data": {
+        "text": "Ты кликнул по Родерику после допроса"
+      }
+    },
+    {
+      "id": "node_1796661431336",
+      "type": "player",
+      "position": {
+        "x": 2810,
+        "y": 918
+      },
+      "data": {
+        "condition": "",
+        "text": "<CUSTOM3103>[Сила]</Start> Видишь кулак? Недавно я расколол одному ублюдку череп. Твой проверять на прочность будем?"
+      }
+    },
+    {
+      "id": "node_1796661712944",
+      "type": "link",
+      "position": {
+        "x": 2810,
+        "y": 1253
+      },
+      "data": {
+        "text": "",
+        "links": [
+          "roderik#node_e_8",
+          "roderik#node_e_7"
+        ]
+      }
+    },
+    {
+      "id": "node_1796661985015",
+      "type": "player",
+      "position": {
+        "x": 3200,
+        "y": 918
+      },
+      "data": {
+        "condition": "",
+        "text": "<CUSTOM3103>[Мудрость]</Start> Давай так, мы можем тебя отпустить или убить без какого-либо суда. Скажешь что нужно и мы уйдем, не скажешь - пеняй на себя. Выбирать тебе."
       }
     }
   ],
@@ -1044,7 +1119,8 @@
       "markerEnd": {
         "type": "arrowclosed",
         "color": "#94a3b8"
-      }
+      },
+      "selected": false
     },
     {
       "id": "edge_imp_15_node_r_14_node_e_14",
@@ -1059,7 +1135,8 @@
       "markerEnd": {
         "type": "arrowclosed",
         "color": "#94a3b8"
-      }
+      },
+      "selected": false
     },
     {
       "id": "edge_imp_16_node_e_13_node_r_14",
@@ -1074,7 +1151,8 @@
       "markerEnd": {
         "type": "arrowclosed",
         "color": "#94a3b8"
-      }
+      },
+      "selected": false
     },
     {
       "id": "edge_imp_17_node_e_12_node_e_13",
@@ -1089,7 +1167,8 @@
       "markerEnd": {
         "type": "arrowclosed",
         "color": "#94a3b8"
-      }
+      },
+      "selected": false
     },
     {
       "id": "edge_imp_18_node_e_11_node_e_12",
@@ -1344,7 +1423,8 @@
       "markerEnd": {
         "type": "arrowclosed",
         "color": "#94a3b8"
-      }
+      },
+      "selected": false
     },
     {
       "id": "edge_imp_35_node_e_5_node_r_6",
@@ -1479,7 +1559,8 @@
       "markerEnd": {
         "type": "arrowclosed",
         "color": "#94a3b8"
-      }
+      },
+      "selected": false
     },
     {
       "id": "edge_imp_44_node_e_2_node_r_8",
@@ -1494,7 +1575,8 @@
       "markerEnd": {
         "type": "arrowclosed",
         "color": "#94a3b8"
-      }
+      },
+      "selected": false
     },
     {
       "id": "edge_imp_45_node_e_6_node_link_e_6_0",
@@ -1617,6 +1699,97 @@
         "color": "#94a3b8"
       },
       "id": "xy-edge__node_e_20-node_1796219549589top"
+    },
+    {
+      "source": "node_e_4",
+      "target": "node_1796660795021",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_e_4-node_1796660795021"
+    },
+    {
+      "source": "node_1796661265358",
+      "sourceHandle": "left",
+      "target": "node_1796661251618",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796661265358left-node_1796661251618"
+    },
+    {
+      "source": "node_e_2",
+      "target": "node_1796661431336",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_e_2-node_1796661431336"
+    },
+    {
+      "source": "node_1796661431336",
+      "target": "node_1796661712944",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796661431336-node_1796661712944"
+    },
+    {
+      "source": "node_e_2",
+      "target": "node_1796661985015",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_e_2-node_1796661985015"
+    },
+    {
+      "source": "node_1796661985015",
+      "target": "node_1796661712944",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796661985015-node_1796661712944"
     }
   ]
 }
