@@ -1,11 +1,16 @@
 {
   "title": "Кладбище",
-  "updatedAt": "2026-12-24T15:32:12.533Z",
+  "updatedAt": "2026-12-24T15:29:33.977Z",
   "patterns": [
     {
-      "id": "pat_1796650957647",
-      "charName": "Бренг",
-      "charTag": "BRENG"
+      "id": "pat_1796219205124",
+      "charName": "Маркус",
+      "charTag": "MARKUS"
+    },
+    {
+      "id": "pat_1797372605926",
+      "charName": "Онтор Аскен",
+      "charTag": ""
     }
   ],
   "tokens": {
@@ -105,8 +110,8 @@
       "id": "node_1796650883343",
       "type": "npc",
       "position": {
-        "x": 80,
-        "y": 80
+        "x": 665,
+        "y": 1519
       },
       "data": {
         "charName": "Бренг",
@@ -118,8 +123,8 @@
       "id": "node_1796650990998",
       "type": "player",
       "position": {
-        "x": 80,
-        "y": 358
+        "x": 665,
+        "y": 1797
       },
       "data": {
         "condition": "",
@@ -130,8 +135,8 @@
       "id": "node_1796651011569",
       "type": "npc",
       "position": {
-        "x": 80,
-        "y": 636
+        "x": 665,
+        "y": 2075
       },
       "data": {
         "charName": "Бренг",
@@ -143,8 +148,8 @@
       "id": "node_1796651038654",
       "type": "npc",
       "position": {
-        "x": 80,
-        "y": 971
+        "x": 665,
+        "y": 2410
       },
       "data": {
         "charName": "Бренг",
@@ -156,8 +161,8 @@
       "id": "node_1796651068285",
       "type": "npc",
       "position": {
-        "x": 80,
-        "y": 1361
+        "x": 665,
+        "y": 2800
       },
       "data": {
         "charName": "Бренг",
@@ -169,8 +174,8 @@
       "id": "node_1796651582400",
       "type": "player",
       "position": {
-        "x": 80,
-        "y": 1842
+        "x": 665,
+        "y": 3281
       },
       "data": {
         "condition": "",
@@ -181,8 +186,8 @@
       "id": "node_1796651606432",
       "type": "npc",
       "position": {
-        "x": 80,
-        "y": 2120
+        "x": 658.4439367138168,
+        "y": 3573.805624140405
       },
       "data": {
         "charName": "Бренг",
@@ -194,8 +199,8 @@
       "id": "node_1796651724451",
       "type": "player",
       "position": {
-        "x": 80,
-        "y": 2401
+        "x": 665,
+        "y": 3840
       },
       "data": {
         "condition": "",
@@ -206,13 +211,438 @@
       "id": "node_1796651751913",
       "type": "npc",
       "position": {
-        "x": 80,
-        "y": 2679
+        "x": 665,
+        "y": 4118
       },
       "data": {
         "charName": "Бренг",
         "charTag": "BRENG",
-        "text": "Все верно. Таким занимаются либо келемвориты, либо искатели. Нежить просыпается каждые пять-семь лет и не представляет никакого интереса."
+        "text": "Все верно. Таким занимаются либо келемвориты, либо искатели. Нежить просыпается каждые пять-семь лет и не представляет никакого интереса. Сложность ситуации состоит в том, что город был закрыт. У тебя есть вопросы?"
+      }
+    },
+    {
+      "id": "node_1797370788726",
+      "type": "player",
+      "position": {
+        "x": 790,
+        "y": 4571
+      },
+      "data": {
+        "condition": "",
+        "text": "Что значит “шумиха вокруг этого дела”, мы же спасли город, разве нет?"
+      }
+    },
+    {
+      "id": "node_1797370881771",
+      "type": "npc",
+      "position": {
+        "x": 860,
+        "y": 4824
+      },
+      "data": {
+        "charName": "Бренг",
+        "charTag": "BRENG",
+        "text": "Порядок, юноша, держится не только на соблюдении законов, но и на страхе перед наказанием. То, что в городе поселился вампир повергло горожан в шок. Да, это Портовый район, а вампир был крайне опытным преступником, не секрет, что они выпивали в его заведении и ничего не замечали. Но это никого не волнует. Легион одержал победу на поле боя, но упустил победу в сердцах горожан. И это не в последнюю очередь твоя заслуга."
+      }
+    },
+    {
+      "id": "node_1797370901663",
+      "type": "player",
+      "position": {
+        "x": 1250,
+        "y": 4471
+      },
+      "data": {
+        "condition": "",
+        "text": "Жрецы Келемвора нам не друзья?"
+      }
+    },
+    {
+      "id": "node_1797370920391",
+      "type": "npc",
+      "position": {
+        "x": 1250,
+        "y": 4824
+      },
+      "data": {
+        "charName": "Бренг",
+        "charTag": "BRENG",
+        "text": "Кладбище – их зона ответственности, но наша территория. Легион решает кто куда получает доступ. Ирония состоит в том, что если они решат проблему, то станут героями. Если мы, то горожане отнесутся к этому спокойно. Потому что это наша работа. А горожане должны быть спокойны. Быть легионером почётно, это благородное занятие для гражданина. И в то же время это неблагодарная, опасная и грязная работа. Ты уже успел в этом убедиться. Никто не имеет права претендовать на наши занятия. Так что мы должны быть первыми."
+      }
+    },
+    {
+      "id": "node_1797370989848",
+      "type": "npc",
+      "position": {
+        "x": 860,
+        "y": 5619
+      },
+      "data": {
+        "charName": "Бренг",
+        "charTag": "BRENG",
+        "text": "- Да. Делай что хочешь, вертись как будет угодно. И всё же не подведи меня. Приступай к работе."
+      }
+    },
+    {
+      "id": "node_1797371053174_0_sgig",
+      "type": "player",
+      "position": {
+        "x": 860,
+        "y": 5341
+      },
+      "data": {
+        "condition": "",
+        "text": "У вас есть для меня наставление?"
+      }
+    },
+    {
+      "id": "node_1797371074395",
+      "type": "player",
+      "position": {
+        "x": 275,
+        "y": 4471
+      },
+      "data": {
+        "condition": "",
+        "text": "<CUSTOM3103>[Убеждение]</Start>На мой взгляд наша награда была недостаточна. Мы проделали огромную работу, а я так и ничего не получил. Мне нужна компенсация за прошлые труды. Мы проделали огромную работу."
+      }
+    },
+    {
+      "id": "node_1797371144008",
+      "type": "npc",
+      "position": {
+        "x": 80,
+        "y": 4824
+      },
+      "data": {
+        "charName": "Бренг",
+        "charTag": "BRENG",
+        "text": "<StartAction>[Успех]</Start> Хм, я согласен. Вот твоя награда, но больше ко мне не подходи с подобным. Плачу из своего кошелька."
+      }
+    },
+    {
+      "id": "node_1797371264988",
+      "type": "npc",
+      "position": {
+        "x": 470,
+        "y": 4824
+      },
+      "data": {
+        "charName": "Бренг",
+        "charTag": "BRENG",
+        "text": "<StartCheck>[Провал]</Start> Твоя свобода - вот главная компенсация. Теперь же иди и выполняй распоряжение. Пока я не разочаровался в своем решении."
+      }
+    },
+    {
+      "id": "node_1797371427644",
+      "type": "comment",
+      "position": {
+        "x": 665,
+        "y": 5965
+      },
+      "data": {
+        "text": "Если подойти к Бренгу после разговора"
+      }
+    },
+    {
+      "id": "node_1797371445788",
+      "type": "npc",
+      "position": {
+        "x": 665,
+        "y": 6185
+      },
+      "data": {
+        "charName": "Бренг",
+        "charTag": "BRENG",
+        "text": "Тебе следует заняться делом, а не отвлекать меня от работы. Выйди отсюда."
+      }
+    },
+    {
+      "id": "node_1797371662919",
+      "type": "comment",
+      "position": {
+        "x": 1843,
+        "y": 56
+      },
+      "data": {
+        "text": "Герой пришел к Маркусу после разговора с Бренгом"
+      }
+    },
+    {
+      "id": "node_1797371695751",
+      "type": "npc",
+      "position": {
+        "x": 1843,
+        "y": 276
+      },
+      "data": {
+        "charName": "Маркус",
+        "charTag": "MARKUS",
+        "text": "Почему-то я знал, что мы еще увидимся. Ты решил меня навестить или есть какое-то дело?\n"
+      }
+    },
+    {
+      "id": "node_1797371833701",
+      "type": "player",
+      "position": {
+        "x": 1843,
+        "y": 575
+      },
+      "data": {
+        "condition": "",
+        "text": "Бренг отправил меня с поручением для нас. На кладбище в пригороде, нужно разобраться с нежитью. С нами будут жрецы Келемвора."
+      }
+    },
+    {
+      "id": "node_1797371867227",
+      "type": "npc",
+      "position": {
+        "x": 1843,
+        "y": 874
+      },
+      "data": {
+        "charName": "Маркус",
+        "charTag": "MARKUS",
+        "text": "А мне какое дело? Я на пенсии, дружище, меня из легиона выкинули."
+      }
+    },
+    {
+      "id": "node_1797371896668",
+      "type": "link",
+      "position": {
+        "x": 80,
+        "y": 5341
+      },
+      "data": {
+        "text": "",
+        "links": [
+          "Кладбище#node_1797371053174_0_sgig"
+        ]
+      }
+    },
+    {
+      "id": "node_1797372018694",
+      "type": "player",
+      "position": {
+        "x": 1843,
+        "y": 1152
+      },
+      "data": {
+        "condition": "",
+        "text": "Маркус, мне нужна твоя помощь. Ты пойдешь со мной?"
+      }
+    },
+    {
+      "id": "node_1797372168894",
+      "type": "npc",
+      "position": {
+        "x": 1845.6984551079697,
+        "y": 1446.7509321017428
+      },
+      "data": {
+        "charName": "Маркус",
+        "charTag": "MARKUS",
+        "text": "Пойми меня правильно, <FirstName>, мне все это уже по боку. Я пойду с тобой и мой меч к твоим услугам. Вот только к Бренгу я больше не наймусь. Хватит с меня. Веди на место."
+      }
+    },
+    {
+      "id": "node_1797372422427",
+      "type": "comment",
+      "position": {
+        "x": 2646.5539049350086,
+        "y": 379.84012432986356
+      },
+      "data": {
+        "text": "Герои в Пригороде"
+      }
+    },
+    {
+      "id": "node_1797372458088",
+      "type": "npc",
+      "position": {
+        "x": 2647.8998403442724,
+        "y": 578.6100159655729
+      },
+      "data": {
+        "charName": "Маркус",
+        "charTag": "MARKUS",
+        "text": "Я думаю, что нам нужно опросить местных. Давай узнаем у селян что тут вообще происходит.\n"
+      }
+    },
+    {
+      "id": "node_1797372490903",
+      "type": "player",
+      "position": {
+        "x": 2502.1519883340125,
+        "y": 865.1035843610636
+      },
+      "data": {
+        "condition": "",
+        "text": "Думаю это не будет лишним.\n"
+      }
+    },
+    {
+      "id": "node_1797372529494",
+      "type": "player",
+      "position": {
+        "x": 2859.058258449442,
+        "y": 870.893213519107
+      },
+      "data": {
+        "condition": "",
+        "text": "Не хочу тратить на это время."
+      }
+    },
+    {
+      "id": "node_1797372568674",
+      "type": "comment",
+      "position": {
+        "x": 3765,
+        "y": 596
+      },
+      "data": {
+        "text": "Разговоры с селянами"
+      }
+    },
+    {
+      "id": "node_1797372583559",
+      "type": "npc",
+      "position": {
+        "x": 3733,
+        "y": 807.9999999999999
+      },
+      "data": {
+        "charName": "Онтор Аскен",
+        "charTag": "",
+        "text": "Здравствуйте, судари легионеры. Чего вам?"
+      }
+    },
+    {
+      "id": "node_1797372650240",
+      "type": "npc",
+      "position": {
+        "x": 3757.3121097891167,
+        "y": 1105.8252687449435
+      },
+      "data": {
+        "charName": "Маркус",
+        "charTag": "MARKUS",
+        "text": "На кладбище нежить. Мы пришли разобраться. Сначала давай познакомимся. Как тебя звать и кто ты?\n"
+      }
+    },
+    {
+      "id": "node_1797372724800",
+      "type": "npc",
+      "position": {
+        "x": 3722.118987185157,
+        "y": 1414.1969433795373
+      },
+      "data": {
+        "charName": "Онтор Аскен",
+        "charTag": "",
+        "text": "Я, судари, Онтор Аскен. Плотник я, сын Харба. Рад, что наконец-то кого-то прислали."
+      }
+    },
+    {
+      "id": "node_1797372787296",
+      "type": "player",
+      "position": {
+        "x": 3722.0000000000005,
+        "y": 1692.9999999999998
+      },
+      "data": {
+        "condition": "",
+        "text": "Тебе есть что нам сообщить о деле на кладбище?\n"
+      }
+    },
+    {
+      "id": "node_1797372809946",
+      "type": "npc",
+      "position": {
+        "x": 3702.422495331842,
+        "y": 1928.7557119695603
+      },
+      "data": {
+        "charName": "Онтор Аскен",
+        "charTag": "",
+        "text": "Ну, как сказать. Недавно мы доски меняли в ограждении. А там кто-то на кладбище-то шастал."
+      }
+    },
+    {
+      "id": "node_1797372940762",
+      "type": "player",
+      "position": {
+        "x": 3725.4411297871384,
+        "y": 2190.738145663565
+      },
+      "data": {
+        "condition": "",
+        "text": "Как они выглядели?"
+      }
+    },
+    {
+      "id": "node_1797372960642",
+      "type": "npc",
+      "position": {
+        "x": 3759.530730284636,
+        "y": 2456.5567194187784
+      },
+      "data": {
+        "charName": "Онтор Аскен",
+        "charTag": "",
+        "text": "Дак, я сказать не могу, к закату уже работали. Их не много было. Трое где-то на них балахоны были. Я подумал жрецов пустили. А они вон у ворот стоят."
+      }
+    },
+    {
+      "id": "node_1797373321277",
+      "type": "npc",
+      "position": {
+        "x": 3677.4759487406295,
+        "y": 2813.319608834475
+      },
+      "data": {
+        "charName": "Маркус",
+        "charTag": "MARKUS",
+        "text": "Что за балахоны?"
+      }
+    },
+    {
+      "id": "node_1797373341331",
+      "type": "npc",
+      "position": {
+        "x": 3705.6051233917274,
+        "y": 3071.2719554697296
+      },
+      "data": {
+        "charName": "Онтор Аскен",
+        "charTag": "",
+        "text": "Да мне почем знать. Может вообще привидилось."
+      }
+    },
+    {
+      "id": "node_1797373375046",
+      "type": "npc",
+      "position": {
+        "x": 3668.6551843797383,
+        "y": 3347.398594118621
+      },
+      "data": {
+        "charName": "Маркус",
+        "charTag": "MARKUS",
+        "text": "Бывай."
+      }
+    },
+    {
+      "id": "node_1797373399460",
+      "type": "npc",
+      "position": {
+        "x": 3629,
+        "y": 3622
+      },
+      "data": {
+        "charName": "Онтор Аскен",
+        "charTag": "",
+        "text": "Боги вам в помощь, судари."
       }
     }
   ],
@@ -336,6 +766,494 @@
         "color": "#94a3b8"
       },
       "id": "xy-edge__node_1796651724451-node_1796651751913"
+    },
+    {
+      "source": "node_1796651751913",
+      "target": "node_1797370788726",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796651751913-node_1797370788726"
+    },
+    {
+      "source": "node_1797370788726",
+      "target": "node_1797370881771",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1797370788726-node_1797370881771"
+    },
+    {
+      "source": "node_1796651751913",
+      "target": "node_1797370901663",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796651751913-node_1797370901663"
+    },
+    {
+      "source": "node_1797370901663",
+      "target": "node_1797370920391",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1797370901663-node_1797370920391"
+    },
+    {
+      "source": "node_1796651751913",
+      "target": "node_1797371074395",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1796651751913-node_1797371074395"
+    },
+    {
+      "source": "node_1797371074395",
+      "target": "node_1797371144008",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1797371074395-node_1797371144008"
+    },
+    {
+      "source": "node_1797371074395",
+      "target": "node_1797371264988",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1797371074395-node_1797371264988"
+    },
+    {
+      "source": "node_1797370881771",
+      "target": "node_1797371053174_0_sgig",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1797370881771-node_1797371053174_0_sgig"
+    },
+    {
+      "source": "node_1797370920391",
+      "target": "node_1797371053174_0_sgig",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1797370920391-node_1797371053174_0_sgig"
+    },
+    {
+      "source": "node_1797371053174_0_sgig",
+      "target": "node_1797370989848",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1797371053174_0_sgig-node_1797370989848"
+    },
+    {
+      "source": "node_1797371695751",
+      "target": "node_1797371833701",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1797371695751-node_1797371833701",
+      "selected": false
+    },
+    {
+      "source": "node_1797371833701",
+      "target": "node_1797371867227",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1797371833701-node_1797371867227",
+      "selected": false
+    },
+    {
+      "source": "node_1797371264988",
+      "target": "node_1797371896668",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1797371264988-node_1797371896668"
+    },
+    {
+      "source": "node_1797371144008",
+      "target": "node_1797371896668",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1797371144008-node_1797371896668"
+    },
+    {
+      "source": "node_1797371427644",
+      "sourceHandle": "bottom",
+      "target": "node_1797371445788",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1797371427644bottom-node_1797371445788"
+    },
+    {
+      "source": "node_1797371867227",
+      "target": "node_1797372018694",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1797371867227-node_1797372018694",
+      "selected": false
+    },
+    {
+      "source": "node_1797371662919",
+      "sourceHandle": "bottom",
+      "target": "node_1797371695751",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1797371662919bottom-node_1797371695751",
+      "selected": false
+    },
+    {
+      "source": "node_1797372018694",
+      "target": "node_1797372168894",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1797372018694-node_1797372168894"
+    },
+    {
+      "source": "node_1797372422427",
+      "sourceHandle": "bottom",
+      "target": "node_1797372458088",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1797372422427bottom-node_1797372458088"
+    },
+    {
+      "source": "node_1797372458088",
+      "target": "node_1797372490903",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1797372458088-node_1797372490903"
+    },
+    {
+      "source": "node_1797372458088",
+      "target": "node_1797372529494",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1797372458088-node_1797372529494"
+    },
+    {
+      "source": "node_1797372568674",
+      "sourceHandle": "bottom",
+      "target": "node_1797372583559",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1797372568674bottom-node_1797372583559"
+    },
+    {
+      "source": "node_1797372583559",
+      "target": "node_1797372650240",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1797372583559-node_1797372650240"
+    },
+    {
+      "source": "node_1797372650240",
+      "target": "node_1797372724800",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1797372650240-node_1797372724800"
+    },
+    {
+      "source": "node_1797372724800",
+      "target": "node_1797372787296",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1797372724800-node_1797372787296"
+    },
+    {
+      "source": "node_1797372787296",
+      "target": "node_1797372809946",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1797372787296-node_1797372809946"
+    },
+    {
+      "source": "node_1797372809946",
+      "target": "node_1797372940762",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1797372809946-node_1797372940762"
+    },
+    {
+      "source": "node_1797372940762",
+      "target": "node_1797372960642",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1797372940762-node_1797372960642"
+    },
+    {
+      "source": "node_1797372960642",
+      "target": "node_1797373321277",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1797372960642-node_1797373321277"
+    },
+    {
+      "source": "node_1797373321277",
+      "target": "node_1797373341331",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1797373321277-node_1797373341331"
+    },
+    {
+      "source": "node_1797373341331",
+      "target": "node_1797373375046",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1797373341331-node_1797373375046"
+    },
+    {
+      "source": "node_1797373375046",
+      "target": "node_1797373399460",
+      "type": "smoothstep",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#94a3b8"
+      },
+      "id": "xy-edge__node_1797373375046-node_1797373399460"
     }
   ]
 }
